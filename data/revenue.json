@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T14:26:44Z",
+ "generated": "2026-11-30T13:50:35Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -113,6 +113,9 @@
   },
   "2026-11-27": {
    "GBP": 1.312147
+  },
+  "2026-11-29": {
+   "AUD": 0.666844
   }
  },
  "periods": [
@@ -537,7 +540,7 @@
  ],
  "open": {
   "start": "2026-11-01",
-  "through": "2026-11-28",
+  "through": "2026-11-29",
   "missing": [],
   "days": {
    "2026-11-01": [
@@ -1843,7 +1846,49 @@
      "usd": 13.58
     }
    ],
-   "2026-11-28": []
+   "2026-11-28": [],
+   "2026-11-29": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Automation Core",
+     "sku": "com.centricfiber.cosmica.automation_core",
+     "currency": "USD",
+     "units": 1,
+     "amount": 3.39,
+     "usd": 3.39
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Deluxe Upgrade",
+     "sku": "com.centricfiber.cosmica.deluxe_upgrade",
+     "currency": "AUD",
+     "units": 1,
+     "amount": 7.72,
+     "usd": 5.15
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Time Warp 8h",
+     "sku": "com.centricfiber.cosmica.timewarp_8h",
+     "currency": "AUD",
+     "units": 1,
+     "amount": 2.31,
+     "usd": 1.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 6.79,
+     "usd": 6.79
+    }
+   ]
   }
  },
  "play": {
