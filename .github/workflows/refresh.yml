@@ -7,12 +7,19 @@ name: Refresh portfolio data
 on:
   # Once a day, at 08:10 America/Chicago.
   #
-  # Apple publishes the previous day's sales report between 05:34 and 05:50
-  # Pacific - measured from this repo's own history rather than from Apple's
-  # documentation - which is 07:34 to 07:50 Central year round, since the two
-  # zones shift together. So 08:10 leaves about twenty minutes of margin.
-  # On a morning Apple runs late the job simply finds nothing new and the
-  # page waits a day, because there is no second attempt any more.
+  # Apple publishes the previous day's sales report in a band, not at a fixed
+  # time. Measured across 50 days of this repo's own build history, by
+  # bracketing each report day between the last build that lacked it and the
+  # first that held it: never earlier than 05:28 Pacific, usually between
+  # about 05:30 and 06:00, and occasionally far later - on 2026-10-19 it was
+  # still absent at 07:50. Central is the same band shifted two hours, since
+  # the two zones change over together: roughly 07:30 to 08:00 on a normal
+  # morning.
+  #
+  # 08:10 Central is 06:10 Pacific, so it clears a typical morning by ten to
+  # forty minutes and will miss a late one. A miss is not a failure: the job
+  # finds nothing new and the page waits a day, because there is no second
+  # attempt any more. The Refresh button on the page is the recovery.
   #
   # GitHub cron is UTC only and knows nothing of daylight saving, so one
   # wall-clock time needs two entries, each restricted to the months its
