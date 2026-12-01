@@ -1,6 +1,6 @@
 {
   "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "ci": {
     "6784340038": {
       "ios": true,
@@ -141,9 +141,9 @@
     {
       "app": "6817339425",
       "date": "2026-11-17",
-      "title": "Confirm the Jingle Parade event card shows as upcoming",
+      "title": "Jingle Parade event card (event now live)",
       "who": "auto",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6817339425",
@@ -213,14 +213,14 @@
       "date": "2026-12-01",
       "title": "Jingle Parade event live (to Dec 25)",
       "who": "auto",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6832097718",
       "date": "2026-12-01",
       "title": "Holiday Workshop event live (to Jan 1)",
       "who": "auto",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6784340038",
@@ -421,9 +421,9 @@
     {
       "app": "6836013729",
       "date": "2026-11-20",
-      "title": "Play App content forms, then closed test (12 testers x 14 days)",
+      "title": "Play App content forms + closed test released",
       "who": "you",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6836925909",
@@ -703,6 +703,27 @@
       "date": "2026-11-30",
       "title": "New TestFlight build from main (tracking prompt + review-prompt gate)",
       "who": "auto",
+      "status": "done"
+    },
+    {
+      "app": "6821057970",
+      "date": "2026-12-01",
+      "title": "1.2.2 LIVE (ad fill fix)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6821057970",
+      "date": "2026-12-08",
+      "title": "Compare ad fill for 1.2.2's first live week",
+      "who": "auto",
+      "status": "todo"
+    },
+    {
+      "app": "6836013729",
+      "date": "2026-12-15",
+      "title": "Android: apply for production access after the 14-day closed test",
+      "who": "you",
       "status": "todo"
     }
   ]
