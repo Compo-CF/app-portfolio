@@ -5,7 +5,7 @@ name: Refresh portfolio data
 # which runs from a separate machine.
 
 on:
-  # Once a day, at 08:10 America/Chicago.
+  # Once a day, at 09:00 America/Chicago.
   #
   # Apple publishes the previous day's sales report in a band, not at a fixed
   # time. Measured across 50 days of this repo's own build history, by
@@ -16,10 +16,15 @@ on:
   # the two zones change over together: roughly 07:30 to 08:00 on a normal
   # morning.
   #
-  # 08:10 Central is 06:10 Pacific, so it clears a typical morning by ten to
-  # forty minutes and will miss a late one. A miss is not a failure: the job
-  # finds nothing new and the page waits a day, because there is no second
-  # attempt any more. The Refresh button on the page is the recovery.
+  # 09:00 Central is 07:00 Pacific, which clears every one of those 50 days
+  # except 2026-10-19. An earlier 08:10 was tried first and gave only ten to
+  # forty minutes over a typical morning, which the tail of that band eats.
+  # Waiting the extra fifty minutes costs nothing - the page is read during
+  # the day, not at 08:15 - and buys most of the late mornings.
+  #
+  # A miss is still possible and is not a failure: the job finds nothing new
+  # and the page waits a day, because there is no second attempt any more.
+  # The Refresh button on the page is the recovery.
   #
   # GitHub cron is UTC only and knows nothing of daylight saving, so one
   # wall-clock time needs two entries, each restricted to the months its
@@ -53,10 +58,15 @@ on:
   #    page is the way to force it.
   #
   #    :00 and :30 are the most contended minutes of any hour, being where
-  #    every cron in the world points, so this sits at :10 to avoid them.
+  #    every cron in the world points, and this sits on :00 anyway. That is
+  #    a deliberate trade: clearing Apple's late mornings is worth more than
+  #    the few minutes a quieter minute might save, given the delay above is
+  #    measured in hours when it bites at all. Moving to :05 would keep the
+  #    Apple margin and duck the worst of the contention, if it ever looks
+  #    like it matters.
   schedule:
-    - cron: '10 14 * 11,12,1,2 *'  # 08:10 CST (UTC-6), November to February
-    - cron: '10 13 * 3-10 *'       # 08:10 CDT (UTC-5), March to October
+    - cron: '0 15 * 11,12,1,2 *'  # 09:00 CST (UTC-6), November to February
+    - cron: '0 14 * 3-10 *'       # 09:00 CDT (UTC-5), March to October
   workflow_dispatch:
     inputs:
       backfill_days:
