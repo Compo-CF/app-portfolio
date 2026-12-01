@@ -29,13 +29,24 @@ on:
   #    reason, and the old 14:30 slot did silently go missing more than
   #    once. With a single slot a dropped run means the page stays a day
   #    stale, and the Refresh button on the page is the way to recover.
-  #  * Runs land two to five hours after their cron time - queue load at
-  #    GitHub's end, added to the cron time rather than replacing it. :00 and
-  #    :30 are the busiest minutes of any hour because that is where every
-  #    cron in the world points, so this sits at :10 to stay off them. The
-  #    cron time is therefore a floor, not an appointment: in practice the
-  #    run lands late morning Central, which is why the twenty minutes of
-  #    margin above is the pessimistic case rather than the usual one.
+  #  * Scheduled runs land late, and the delay has been far larger than the
+  #    margin discussed above. Measured from this workflow's own run history
+  #    under this schedule: every run from 2026-11-13 to 2026-11-29 fired
+  #    five to eleven and a half hours after its cron time, arriving between
+  #    early afternoon and early evening Central rather than at breakfast.
+  #    On 2026-11-30 that stopped as abruptly as it started and the runs
+  #    since have fired within eleven minutes of the cron.
+  #
+  #    The cause sits at GitHub's end - scheduled workflows are best-effort
+  #    and are delayed or dropped under load - so nothing here controls it.
+  #    Read the cron as the earliest the run can begin, never as when the
+  #    page updates. The figures are correct either way, since Apple
+  #    published hours earlier; what a long delay costs is a page that
+  #    still shows yesterday at lunchtime, and the Refresh button on the
+  #    page is the way to force it.
+  #
+  #    :00 and :30 are the most contended minutes of any hour, being where
+  #    every cron in the world points, so this sits at :10 to avoid them.
   schedule:
     - cron: '10 14 * 11,12,1,2 *'  # 08:10 CST (UTC-6), November to February
     - cron: '10 13 * 3-10 *'       # 08:10 CDT (UTC-5), March to October
