@@ -1,6 +1,6 @@
 {
   "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "ci": {
     "6784340038": {
       "ios": true,
@@ -63,6 +63,10 @@
       "android": null
     },
     "6836989068": {
+      "ios": true,
+      "android": null
+    },
+    "6841112809": {
       "ios": true,
       "android": null
     }
@@ -136,7 +140,7 @@
       "date": "2026-11-18",
       "title": "Android closed test: recruit 12+ testers to start the 14-day clock",
       "who": "you",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6817339425",
@@ -192,7 +196,7 @@
       "date": "2026-11-25",
       "title": "Apple Ads test runs Nov 25 - Dec 2",
       "who": "auto",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6784340038",
@@ -239,9 +243,9 @@
     {
       "app": "6832097718",
       "date": "2026-12-05",
-      "title": "Android: apply for production access, first production release",
+      "title": "Android: production access granted, first production release LIVE (1.2.1)",
       "who": "you",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6784340038",
@@ -725,6 +729,41 @@
       "title": "Android: apply for production access after the 14-day closed test",
       "who": "you",
       "status": "todo"
+    },
+    {
+      "app": "6797896315",
+      "date": "2026-12-02",
+      "title": "4.0.0 Glow-up LIVE (painted pups, mascot, new board, icon and font)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6785576912",
+      "date": "2026-12-02",
+      "title": "2.1.3 LIVE (map follows you again while walking, walk stats)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6785576912",
+      "date": "2026-12-05",
+      "title": "Real GPS walk to confirm the map follows in 2.1.3",
+      "who": "you",
+      "status": "todo"
+    },
+    {
+      "app": "6832097718",
+      "date": "2026-12-02",
+      "title": "Google Play production 1.2.1 LIVE (full rollout)",
+      "who": "google",
+      "status": "done"
+    },
+    {
+      "app": "6841112809",
+      "date": "2026-12-01",
+      "title": "1.0.0 LIVE",
+      "who": "apple",
+      "status": "done"
     }
   ]
 }
