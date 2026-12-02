@@ -1,13 +1,19 @@
 {
- "generated": "2026-12-01T15:14:58+00:00",
+ "generated": "2026-12-02T12:42:34+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
    "tracks": {
-    "alpha": {
-     "name": "1.1.2",
+    "production": {
+     "name": "44 (1.2.1)",
      "status": "completed",
-     "versionCode": "37",
+     "versionCode": "44",
+     "fraction": null
+    },
+    "alpha": {
+     "name": "1.2.1",
+     "status": "completed",
+     "versionCode": "44",
      "fraction": null
     },
     "internal": {
