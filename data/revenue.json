@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T14:14:07Z",
+ "generated": "2026-12-02T15:06:19Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -119,6 +119,9 @@
   },
   "2026-11-30": {
    "EUR": 1.089396
+  },
+  "2026-12-01": {
+   "CAD": 0.70141
   }
  },
  "periods": [
@@ -543,7 +546,7 @@
  ],
  "open": {
   "start": "2026-11-01",
-  "through": "2026-11-30",
+  "through": "2026-12-01",
   "missing": [],
   "days": {
    "2026-11-01": [
@@ -1912,6 +1915,48 @@
      "units": 1,
      "amount": 6.79,
      "usd": 6.79
+    }
+   ],
+   "2026-12-01": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Offline 7d",
+     "sku": "com.centricfiber.cosmica.offline_7day",
+     "currency": "CAD",
+     "units": 1,
+     "amount": 3.39,
+     "usd": 2.38
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Huge",
+     "sku": "com.centricfiber.cosmica.shards_pack_huge",
+     "currency": "CAD",
+     "units": 3,
+     "amount": 50.97,
+     "usd": 35.75
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Time Warp 24h",
+     "sku": "com.centricfiber.cosmica.timewarp_24h",
+     "currency": "CAD",
+     "units": 2,
+     "amount": 11.88,
+     "usd": 8.33
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "CAD",
+     "units": 1,
+     "amount": 8.49,
+     "usd": 5.95
     }
    ]
   }
