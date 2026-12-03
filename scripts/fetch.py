@@ -855,6 +855,12 @@ def main():
         print(f"  fx: {len(missed)} day(s) still unconverted: "
               + ", ".join(f"{d} {sorted(c)}" for d, c in sorted(missed.items())[:5]))
 
+    # Confirmed bank deposits, kept by hand (data/deposits.json). The page
+    # shows them in place of the estimated deposit for the same period.
+    dep_file = ROOT / "data" / "deposits.json"
+    deposits = (json.loads(dep_file.read_text(encoding="utf-8")).get("deposits", [])
+                if dep_file.exists() else [])
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
         json.dumps({
@@ -864,6 +870,7 @@ def main():
             "payouts": payouts,
             "fx": rates,
             "settled": settled,
+            "deposits": deposits,
             "play": play_feed,
             "apps": apps,
         }, indent=1),

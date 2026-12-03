@@ -895,6 +895,18 @@ const moneyMode = () => {
  *  can show what is coming. Neither has been paid, and a chart of money
  *  received must not contain money nobody has received.
  */
+/** Apple deposits confirmed by the bank (data/deposits.json, entered by
+ *  hand). Matched to a settled period by its fiscal label, so the confirmed
+ *  amount and date replace the expected ones for that period. */
+function confirmedApple(data) {
+  const list = (data.deposits || []).filter((d) => d.payer === "apple" && d.amount > 0);
+  const ends = {};
+  for (const s of data.settled || []) ends[s.period] = s.end;
+  const byEnd = {};
+  for (const d of list) if (ends[d.period]) byEnd[ends[d.period]] = d;
+  return { list, byEnd };
+}
+
 function receivedSeries(data) {
   const periods = (data.settled || []).length
     ? (data.settled || []).map((x) => ({ end: x.end, amount: x.apple }))
@@ -902,12 +914,15 @@ function receivedSeries(data) {
         .map((x) => ({ end: x.end, amount: x.amount }));
   const today = new Date().toISOString().slice(0, 10);
   const out = {};
+  const conf = confirmedApple(data);
   for (const x of periods) {
     if (!(x.amount >= APPLE_MIN_USD)) continue;
+    if (conf.byEnd[x.end]) continue;     // the bank's figure replaces it below
     const day = addDays(x.end, PAY_LAG_DAYS);
     if (day > today) continue;           // due, not yet paid
     out[day] = (out[day] || 0) + x.amount;
   }
+  for (const c of conf.list) out[c.date] = (out[c.date] || 0) + c.amount;
   return out;
 }
 
@@ -1530,7 +1545,12 @@ function deposits(data) {
       }))
     : (data.payouts || []).filter((p) => p.currency === "USD");
   const paid = periods.filter((p) => p.amount >= APPLE_MIN_USD);
-  for (const p of paid) put(addDays(p.end, PAY_LAG_DAYS), { ...p, src: "apple" });
+  const conf = confirmedApple(data);
+  for (const p of paid) {
+    const c = conf.byEnd[p.end];
+    if (c) put(c.date, { ...p, src: "apple", confirmed: true, reported: p.amount, amount: c.amount, foreign: 0 });
+    else put(addDays(p.end, PAY_LAG_DAYS), { ...p, src: "apple" });
+  }
 
   if (paid.length) {
     const daily = proceedsUSD(data.apps || [], data.fx).usd;
@@ -1607,7 +1627,7 @@ function renderDeposits(data) {
 
   const { len } = monthParts(DEP_MONTH);
   const cells = [];
-  let monthTotal = 0, monthEst = 0, allPast = true;
+  let monthTotal = 0, monthEst = 0, allPast = true, allConfirmed = true;
   for (let n = 1; n <= len; n++) {
     const d = `${DEP_MONTH}-${String(n).padStart(2, "0")}`;
     const here = due[d] || [];
@@ -1617,6 +1637,7 @@ function renderDeposits(data) {
     monthTotal += amount;
     const landed = d <= today;
     if (reported.length && !landed) allPast = false;
+    if (reported.some((p) => !p.confirmed)) allConfirmed = false;
     const val = (p) => (isReported(p) ? p.amount : p.src === "apple" ? p.estimate : p.amount);
     for (const p of est) if (val(p) != null) monthEst += val(p);
 
@@ -1626,6 +1647,10 @@ function renderDeposits(data) {
 
     const tips = here.map((p) => {
       const v = val(p);
+      if (p.confirmed) {
+        return `Apple deposited ${money2(p.amount)} — confirmed received (${span(p)};`
+          + ` Apple's report converted at ECB rates said ${money2(p.reported)})`;
+      }
       if (isReported(p)) {
         const approx = (p.foreign || 0) >= 0.005;
         return `Apple ${approx ? "≈" : ""}${money2(p.amount)} ${landed ? "should have landed" : "expected"}`
@@ -1646,6 +1671,7 @@ function renderDeposits(data) {
     const lines = here.map((p) => {
       const v = val(p);
       const cssSrc = p.src === "apple" ? "ios" : p.src;
+      if (p.confirmed) return `<span class="src ios">${money2(v)} &#10003;</span>`;
       if (isReported(p)) return `<span class="src ios">${(p.foreign || 0) >= 0.005 ? "≈" : ""}${money2(v)}</span>`;
       return `<span class="src ${cssSrc}">${v == null ? '<i class="wait">expected</i>'
         // Whole dollars with a tilde: a guess does not earn cents, and the
@@ -1681,6 +1707,7 @@ function renderDeposits(data) {
     totalHtml: monthTotal === 0 && monthEst > 0
       ? `<b>&mdash;</b> nothing reported, about ${money2(monthEst)} estimated`
       : `<b>${money2(monthTotal)}</b> ${monthTotal === 0 ? "due this month"
+          : allConfirmed ? "received this month"
           : allPast ? "due by now this month" : "expected this month"}${monthEst > 0
           ? ` <span class="conv">+ about ${money2(monthEst)} estimated</span>` : ""}`,
     cells,
@@ -1691,7 +1718,8 @@ function renderDeposits(data) {
       Central Bank's rate on the period's last day, so the deposit will differ by a
       few dollars. Dated ${PAY_LAG_DAYS} days after each period closes (the observed
       pattern; Apple's terms promise only "within 45 days").
-      <b>${money2(paidSoFar)}</b> from Apple should have landed so far.
+      <b>${money2(paidSoFar)}</b> from Apple should have landed so far; a figure
+      with &#10003; is a deposit confirmed at the bank, at the amount actually received.
       Figures marked ~ (whole dollars, dashed cells) are our estimates, not anything a payer has published,
       and are kept out of the month total: Apple periods not yet reported (sales so
       far in the period from the daily report, plus the last two weeks' rate for the

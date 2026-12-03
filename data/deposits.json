@@ -1,0 +1,6 @@
+{
+ "_note": "Money that actually reached the bank, entered by hand when a payment lands. payer: apple | ads | play. period: the Apple fiscal label it settles (FY-PP). fetch.py copies this into portfolio.json as 'deposits'; the page shows these in place of the estimated deposit for that period.",
+ "deposits": [
+  {"date": "2026-12-03", "payer": "apple", "amount": 486.25, "period": "2027-01"}
+ ]
+}
