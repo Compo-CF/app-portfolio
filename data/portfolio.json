@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T15:06:13+00:00",
+ "generated": "2026-12-03T18:52:38+00:00",
  "admob": {
   "2026-06-03": 0.0,
   "2026-06-04": 0.0,
@@ -182,7 +182,7 @@
   "2026-11-30": 0.95,
   "2026-12-01": 0.85,
   "2026-12-02": 1.39,
-  "2026-12-03": 0.28
+  "2026-12-03": 0.78
  },
  "admobUnlinked": {},
  "payouts": [
@@ -3197,7 +3197,7 @@
     "2026-11-30": 0.93,
     "2026-12-01": 0.82,
     "2026-12-02": 1.29,
-    "2026-12-03": 0.28
+    "2026-12-03": 0.78
    },
    "countries": {
     "2026-07-06": {
@@ -11139,6 +11139,172 @@
      "version": "21",
      "state": "VALID",
      "uploaded": "2026-11-20"
+    }
+   ]
+  },
+  {
+   "id": "6841112809",
+   "name": "Golden Mend: Kintsugi",
+   "url": "https://apps.apple.com/app/id6841112809",
+   "downloads": {
+    "2026-11-26": 0,
+    "2026-11-27": 0,
+    "2026-11-28": 0,
+    "2026-11-29": 0,
+    "2026-11-30": 0,
+    "2026-12-01": 1,
+    "2026-12-02": 1
+   },
+   "downloadsBasis": "pacific",
+   "downloadsProvisional": [],
+   "downloadsGapsFromSales": [],
+   "downloadsAnalyticsFrom": null,
+   "downloadsUtc": {},
+   "downloadsSales": {
+    "2026-11-26": 0,
+    "2026-11-27": 0,
+    "2026-11-28": 0,
+    "2026-11-29": 0,
+    "2026-11-30": 0,
+    "2026-12-01": 1,
+    "2026-12-02": 1
+   },
+   "analytics": {},
+   "revenue": {},
+   "iaps": 11,
+   "iapUnits": {},
+   "ads": {
+    "2026-12-02": 0.02
+   },
+   "countries": {
+    "2026-12-01": {
+     "US": 1
+    },
+    "2026-12-02": {
+     "CA": 1
+    }
+   },
+   "android": null,
+   "rating": null,
+   "storeRatingHistory": {},
+   "reviewRating": null,
+   "reviewRatingHistory": {},
+   "reviews": [],
+   "versions": [
+    {
+     "version": "1.0.1",
+     "state": "READY_FOR_SALE",
+     "created": "2026-12-02"
+    },
+    {
+     "version": "1.0.0",
+     "state": "READY_FOR_SALE",
+     "created": "2026-11-30"
+    }
+   ],
+   "builds": [
+    {
+     "version": "21",
+     "state": "VALID",
+     "uploaded": "2026-12-02",
+     "marketing": "1.0.1",
+     "attached": "1.0.1"
+    },
+    {
+     "version": "16",
+     "state": "VALID",
+     "uploaded": "2026-11-30"
+    },
+    {
+     "version": "14",
+     "state": "VALID",
+     "uploaded": "2026-11-30"
+    },
+    {
+     "version": "13",
+     "state": "VALID",
+     "uploaded": "2026-11-30"
+    },
+    {
+     "version": "12",
+     "state": "VALID",
+     "uploaded": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "6842473170",
+   "name": "Redline Rider",
+   "url": "https://apps.apple.com/app/id6842473170",
+   "downloads": {
+    "2026-11-26": 0,
+    "2026-11-27": 0,
+    "2026-11-28": 0,
+    "2026-11-29": 0,
+    "2026-11-30": 0,
+    "2026-12-01": 0,
+    "2026-12-02": 0
+   },
+   "downloadsBasis": "pacific",
+   "downloadsProvisional": [],
+   "downloadsGapsFromSales": [],
+   "downloadsAnalyticsFrom": null,
+   "downloadsUtc": {},
+   "downloadsSales": {
+    "2026-11-26": 0,
+    "2026-11-27": 0,
+    "2026-11-28": 0,
+    "2026-11-29": 0,
+    "2026-11-30": 0,
+    "2026-12-01": 0,
+    "2026-12-02": 0
+   },
+   "analytics": {},
+   "revenue": {},
+   "iaps": 7,
+   "iapUnits": {},
+   "ads": {},
+   "countries": {},
+   "android": null,
+   "rating": null,
+   "storeRatingHistory": {},
+   "reviewRating": null,
+   "reviewRatingHistory": {},
+   "reviews": [],
+   "versions": [
+    {
+     "version": "1.0.0",
+     "state": "READY_FOR_SALE",
+     "created": "2026-12-03"
+    }
+   ],
+   "builds": [
+    {
+     "version": "12",
+     "state": "VALID",
+     "uploaded": "2026-12-03",
+     "marketing": "1.1.0",
+     "attached": null
+    },
+    {
+     "version": "11",
+     "state": "VALID",
+     "uploaded": "2026-12-03"
+    },
+    {
+     "version": "9",
+     "state": "VALID",
+     "uploaded": "2026-12-03"
+    },
+    {
+     "version": "8",
+     "state": "VALID",
+     "uploaded": "2026-12-03"
+    },
+    {
+     "version": "6",
+     "state": "VALID",
+     "uploaded": "2026-12-03"
     }
    ]
   }
