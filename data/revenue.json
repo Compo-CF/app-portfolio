@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:44:01Z",
+ "generated": "2026-12-03T15:06:17Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -27,6 +27,9 @@
    "AUD": 0.666844,
    "NOK": 0.102545,
    "CZK": 0.044841
+  },
+  "2026-12-02": {
+   "EUR": 1.0856
   }
  },
  "periods": [
@@ -878,7 +881,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-01",
+  "through": "2026-12-02",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -985,6 +988,28 @@
      "units": 1,
      "amount": 8.49,
      "usd": 5.95
+    }
+   ],
+   "2026-12-02": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Deluxe Upgrade",
+     "sku": "com.centricfiber.cosmica.deluxe_upgrade",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 7.14,
+     "usd": 7.75
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 11.04,
+     "usd": 11.04
     }
    ]
   }
