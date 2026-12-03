@@ -1,6 +1,6 @@
 {
   "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "ci": {
     "6784340038": {
       "ios": true,
@@ -239,6 +239,20 @@
       "title": "Apple Ads test day-7 review",
       "who": "auto",
       "status": "todo"
+    },
+    {
+      "app": "6841112809",
+      "date": "2026-12-02",
+      "title": "1.0.1 (season collection pinned to the top) in App Review",
+      "who": "apple",
+      "status": "todo"
+    },
+    {
+      "app": "6836989068",
+      "date": "2026-12-03",
+      "title": "1.1.0 LIVE: design pass, Find a Good Day, first in-app purchase",
+      "who": "apple",
+      "status": "done"
     },
     {
       "app": "6832097718",
