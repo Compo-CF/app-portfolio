@@ -67,6 +67,9 @@ APPS = {
     "wanderdeck": ("6836925909", "Wanderdeck"),
     "goldenmend": ("6841112809", "Golden Mend"),
     "redlinerider": ("6842473170", "Redline Rider"),
+    # Free church app (bundle com.compofelice.goodshepherd); listed so the
+    # daily registry check is clean and any future tip resolves to a name.
+    "goodshepherd": ("6804512540", "Good Shepherd The Woodlands"),
 }
 
 
