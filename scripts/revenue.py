@@ -65,6 +65,8 @@ APPS = {
     "tongshu": ("6836989068", "Tong Shu"),
     # Not released yet; listed so its first sales resolve to a name.
     "wanderdeck": ("6836925909", "Wanderdeck"),
+    "goldenmend": ("6841112809", "Golden Mend"),
+    "redlinerider": ("6842473170", "Redline Rider"),
 }
 
 
