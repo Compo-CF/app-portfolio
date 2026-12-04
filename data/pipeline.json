@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T15:41:02+00:00",
+ "generated": "2026-12-04T16:45:17+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -158,8 +158,15 @@
   },
   "6784340038": {
    "package": "com.compofelice.cosmica",
-   "tracks": {},
-   "error": "not on Play yet"
+   "tracks": {
+    "internal": {
+     "name": "1 (4.0.7)",
+     "status": "completed",
+     "versionCode": "1",
+     "fraction": null
+    }
+   },
+   "unanswered": 0
   },
   "6836989068": {
    "package": "com.compofelice.tongshu",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T02:18:51Z",
+ "generated": "2026-12-04T16:45:02Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -30,6 +30,10 @@
   },
   "2026-12-02": {
    "EUR": 1.0856
+  },
+  "2026-12-03": {
+   "GBP": 1.298196,
+   "CAD": 0.701262
   }
  },
  "periods": [
@@ -881,7 +885,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-02",
+  "through": "2026-12-03",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1010,6 +1014,58 @@
      "units": 1,
      "amount": 11.04,
      "usd": 11.04
+    }
+   ],
+   "2026-12-03": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Automation Core",
+     "sku": "com.centricfiber.cosmica.automation_core",
+     "currency": "CAD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 2.97
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "CAD",
+     "units": 1,
+     "amount": 3.39,
+     "usd": 2.38
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 9.17,
+     "usd": 11.9
+    },
+    {
+     "appId": "6830660705",
+     "app": "Ghostline",
+     "product": "Pit Club Yearly",
+     "sku": "com.centricfiber.ghostline.club_yearly",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 14.12,
+     "usd": 18.33
     }
    ]
   }
