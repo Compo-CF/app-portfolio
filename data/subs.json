@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-02T21:24:27Z",
+ "generated": "2026-12-04T02:19:02Z",
  "apple": {
-  "through": "2026-12-01",
+  "through": "2026-12-02",
   "state": {
    "2026-11-15": {
     "6830662100": {
@@ -180,6 +180,20 @@
      "intro": 0,
      "grace": 0
     }
+   },
+   "2026-12-02": {
+    "6830662100": {
+     "active": 0,
+     "trial": 0,
+     "intro": 0,
+     "grace": 0
+    },
+    "6830664380": {
+     "active": 0,
+     "trial": 1,
+     "intro": 0,
+     "grace": 0
+    }
    }
   },
   "events": {
@@ -216,7 +230,7 @@
   "unavailable": []
  },
  "play": {
-  "through": "2026-10-31",
+  "through": "2026-11-30",
   "derived": true,
   "months": {
    "2026-10": {
@@ -224,6 +238,14 @@
      "charges": 1,
      "days": [
       "2026-10-23"
+     ]
+    }
+   },
+   "2026-11": {
+    "stier_plus_monthly": {
+     "charges": 1,
+     "days": [
+      "2026-11-23"
      ]
     }
    }
