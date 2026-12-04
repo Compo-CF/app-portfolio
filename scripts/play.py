@@ -49,6 +49,8 @@ PACKAGES = {
     "com.compofelice.cosmica": "6784340038",
     # Kotlin/Compose port built 2026-12-04 (CI signed AAB); no Play app yet.
     "com.compofelice.tongshu": "6836989068",
+    # Kotlin/Compose port built 2026-12-04 (CI signed AAB); no Play app yet.
+    "com.compofelice.alchemica": "6821057970",
 }
 
 BUCKET = os.environ.get("PLAY_BUCKET", "pubsite_prod_6691100777752209003")
