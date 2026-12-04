@@ -53,6 +53,8 @@ PACKAGES = {
     "com.compofelice.alchemica": "6821057970",
     # Kotlin/Compose twin built 2026-12-04 (CI signed AAB, parity-checked vs iOS); no Play app yet.
     "com.compofelice.pupdoku": "6797896315",
+    # Play app created 2026-12-04; internal testing (vc26, 1.0.1).
+    "com.compofelice.goldenmend": "6841112809",
 }
 
 BUCKET = os.environ.get("PLAY_BUCKET", "pubsite_prod_6691100777752209003")
