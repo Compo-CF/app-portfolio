@@ -1,6 +1,6 @@
 {
   "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "ci": {
     "6784340038": {
       "ios": true,
@@ -67,6 +67,10 @@
       "android": null
     },
     "6841112809": {
+      "ios": true,
+      "android": null
+    },
+    "6842473170": {
       "ios": true,
       "android": null
     }
@@ -242,10 +246,10 @@
     },
     {
       "app": "6841112809",
-      "date": "2026-12-02",
-      "title": "1.0.1 (season collection pinned to the top) in App Review",
+      "date": "2026-12-04",
+      "title": "1.0.1 (season collection pinned to the top) LIVE",
       "who": "apple",
-      "status": "todo"
+      "status": "done"
     },
     {
       "app": "6836989068",
@@ -776,6 +780,27 @@
       "app": "6841112809",
       "date": "2026-12-01",
       "title": "1.0.0 LIVE",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6841112809",
+      "date": "2026-12-04",
+      "title": "Lunar New Year In-App Event approved (Jan 27 - Feb 24)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6842473170",
+      "date": "2026-12-03",
+      "title": "1.0.0 LIVE",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6842473170",
+      "date": "2026-12-04",
+      "title": "1.1.0 Sundown Canyon + soundtrack LIVE",
       "who": "apple",
       "status": "done"
     }
