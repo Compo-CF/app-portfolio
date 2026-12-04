@@ -32,6 +32,7 @@ PLAY = {
     "6784340038": "com.compofelice.cosmica",
     "6836989068": "com.compofelice.tongshu",
     "6821057970": "com.compofelice.alchemica",
+    "6797896315": "com.compofelice.pupdoku",
 }
 
 # Apps with an App Store record that fetch.py leaves out because they have not
