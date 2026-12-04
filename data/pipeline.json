@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T02:19:04+00:00",
+ "generated": "2026-12-04T13:45:01+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -130,15 +130,15 @@
    "package": "com.compofelice.loopandbloom",
    "tracks": {
     "alpha": {
-     "name": "37 (1.0.1)",
+     "name": "1.0.1",
      "status": "completed",
-     "versionCode": "37",
+     "versionCode": "39",
      "fraction": null
     },
     "internal": {
      "name": "1.0.1",
      "status": "completed",
-     "versionCode": "37",
+     "versionCode": "39",
      "fraction": null
     }
    },
@@ -146,6 +146,23 @@
   },
   "6836925909": {
    "package": "com.compofelice.wanderdeck",
+   "tracks": {
+    "internal": {
+     "name": "31 (1.0.3)",
+     "status": "completed",
+     "versionCode": "31",
+     "fraction": null
+    }
+   },
+   "unanswered": 0
+  },
+  "6784340038": {
+   "package": "com.compofelice.cosmica",
+   "tracks": {},
+   "error": "not on Play yet"
+  },
+  "6836989068": {
+   "package": "com.compofelice.tongshu",
    "tracks": {},
    "error": "not on Play yet"
   }
