@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T21:51:37+00:00",
+ "generated": "2026-12-05T14:35:20+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -27,8 +27,15 @@
   },
   "6830660705": {
    "package": "com.compofelice.ghostline",
-   "tracks": {},
-   "error": "not on Play yet"
+   "tracks": {
+    "internal": {
+     "name": "1.0.7",
+     "status": "completed",
+     "versionCode": "48",
+     "fraction": null
+    }
+   },
+   "unanswered": 0
   },
   "6785576912": {
    "package": "com.compofelice.woodlandstrailguide_flutter",
