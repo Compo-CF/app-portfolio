@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T15:04:32Z",
+ "generated": "2026-12-06T15:04:37Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -34,6 +34,12 @@
   "2026-12-03": {
    "GBP": 1.298196,
    "CAD": 0.701262
+  },
+  "2026-12-05": {
+   "GBP": 1.294884,
+   "EUR": 1.0801,
+   "BRL": 0.175331,
+   "AUD": 0.656814
   }
  },
  "periods": [
@@ -885,7 +891,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-04",
+  "through": "2026-12-05",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1078,6 +1084,88 @@
      "units": 1,
      "amount": 11.04,
      "usd": 11.04
+    }
+   ],
+   "2026-12-05": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "2x Boost 24h",
+     "sku": "com.centricfiber.cosmica.boost_2x_24hr",
+     "currency": "BRL",
+     "units": 1,
+     "amount": 9.58,
+     "usd": 1.68
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Automation Core",
+     "sku": "com.centricfiber.cosmica.automation_core",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 2.82,
+     "usd": 3.65
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "AUD",
+     "units": 1,
+     "amount": 6.17,
+     "usd": 4.05
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.58
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "BRL",
+     "units": 1,
+     "amount": 59.34,
+     "usd": 10.4
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 9.17,
+     "usd": 11.87
     }
    ]
   }
