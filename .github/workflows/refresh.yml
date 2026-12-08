@@ -290,7 +290,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.pages_retry.outputs.page_url }}
     steps:
       # ref matters: the default checkout is github.sha, the commit the run
       # started from, which is one behind the data the refresh job has just
@@ -310,5 +310,19 @@ jobs:
         with:
           path: '.'
 
+      # deploy-pages looks the artifact up by listing this run's artifacts,
+      # and that list can lag the upload by a few seconds: twice on
+      # 2026-12-07 it found 0 artifacts straight after a successful upload.
+      # Re-running the job does not help - the first attempt's artifact is
+      # still there, so the re-run finds two and refuses. Retry here instead,
+      # within the same attempt, after giving the listing time to catch up.
       - id: pages
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 30
+
+      - id: pages_retry
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@v4
