@@ -111,6 +111,64 @@
   .stat i.trend.up{color:var(--good)}
   .stat i.trend.down{color:var(--bad)}
   .stat i.trend small{font-weight:400;color:var(--faint);font-size:11px}
+
+  /* ---- Trends tab: stock-market style charts (trends.js) ---- */
+  .tcard{border-left-color:var(--line)}
+  .thead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+         align-items:flex-start}
+  .tquote{text-align:right}
+  .tquote b{display:block;font-size:28px;letter-spacing:-.6px;line-height:1.1;
+            font-variant-numeric:tabular-nums}
+  .tquote b small{font-size:13px;font-weight:500;color:var(--faint);margin-left:2px}
+  .tchg{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--faint)}
+  .tchg small{font-weight:400;color:var(--faint)}
+  .tchg.up{color:var(--good)} .tchg.down{color:var(--bad)}
+  .tplot{display:grid;grid-template-columns:52px 1fr;margin:14px 0 6px}
+  .tcanvas{position:relative;height:200px;touch-action:none;cursor:crosshair}
+  .tcanvas svg{width:100%;height:100%;display:block;overflow:visible}
+  .tline{fill:none;stroke-width:2.25;vector-effect:non-scaling-stroke;
+         stroke-linejoin:round;stroke-linecap:round}
+  .tline.up{stroke:var(--good)} .tline.down{stroke:var(--bad)}
+  .tfill{stroke:none;opacity:.1}
+  .tfill.up{fill:var(--good)} .tfill.down{fill:var(--bad)}
+  .tgrid{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+  .tbase{stroke:var(--faint);stroke-width:1;stroke-dasharray:4 4;
+         vector-effect:non-scaling-stroke;opacity:.8}
+  .tdot{position:absolute;width:9px;height:9px;border-radius:50%;
+        transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--card);background:var(--faint)}
+  .tdot.up{background:var(--good)} .tdot.down{background:var(--bad)}
+  .thair{position:absolute;inset:0;pointer-events:none}
+  .thair > i{position:absolute;top:0;bottom:0;width:1px;background:var(--soft);opacity:.6}
+  .thair > b{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ink);
+           transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--card)}
+  .ttip{position:absolute;top:4px;background:var(--card);border:1px solid var(--line);
+        border-radius:8px;padding:5px 8px;font-size:12px;white-space:nowrap;
+        font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .ttip small{color:var(--faint)}
+  .tstats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--faint);
+          border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+  .tstats b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .tsmooth{margin:18px 0 14px}
+  .twatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;
+          background:var(--card);margin-bottom:22px}
+  .trow{display:grid;grid-template-columns:minmax(0,1.6fr) 130px minmax(0,.8fr) minmax(0,1.2fr);
+        gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);
+        font-size:13.5px}
+  .trow:last-child{border-bottom:0}
+  .trow.thead2{color:var(--faint);font-size:11px;text-transform:uppercase;
+               letter-spacing:.07em;font-weight:700}
+  .trow .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .trow .tnum{text-align:right;font-variant-numeric:tabular-nums}
+  .trow.thead2 span:nth-child(n+3){text-align:right}
+  .tspark{width:120px;height:32px;display:block}
+  .tspark polyline{fill:none;stroke-width:1.75;vector-effect:non-scaling-stroke;
+                   stroke-linejoin:round;stroke:var(--faint)}
+  .tspark.up polyline{stroke:var(--good)} .tspark.down polyline{stroke:var(--bad)}
+  @media (max-width:560px){
+    .trow{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr)}
+    .trow > span:nth-child(3){display:none}
+    .tspark{width:80px}
+  }
   .months{border:1px solid var(--line);border-radius:12px;overflow:hidden;
           background:var(--card)}
   .mrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));
@@ -339,6 +397,8 @@
   <div class="tabs" role="tablist" aria-label="Portfolio views">
     <button role="tab" id="tab-installs" aria-controls="panel-installs"
             aria-selected="true">Installs</button>
+    <button role="tab" id="tab-trends" aria-controls="panel-trends"
+            aria-selected="false">Trends</button>
     <button role="tab" id="tab-cumulative" aria-controls="panel-cumulative"
             aria-selected="false">Cumulative</button>
     <button role="tab" id="tab-paydaily" aria-controls="panel-paydaily"
@@ -360,6 +420,10 @@
   <div role="tabpanel" id="panel-installs" aria-labelledby="tab-installs">
     <div class="totals" id="totals"></div>
     <div id="apps"></div>
+  </div>
+  <!-- Stock-market style trend charts. trends.js. -->
+  <div role="tabpanel" id="panel-trends" aria-labelledby="tab-trends" hidden>
+    <div id="trends"></div>
   </div>
   <div role="tabpanel" id="panel-cumulative" aria-labelledby="tab-cumulative" hidden>
     <div id="cumulative"></div>
@@ -2356,6 +2420,7 @@ function renderRangeControl() {
       renderPayDaily(DATA);
       renderPayCumulative(DATA);
       renderRatings(DATA.apps);
+      if (typeof renderTrends === "function") renderTrends(DATA);
     });
   });
 }
@@ -2835,6 +2900,7 @@ function render(d) {
   renderReviews(d.apps);
   renderMap(d.apps);
   renderRatings(d.apps);
+  if (typeof renderTrends === "function") renderTrends(d);
 
   renderAppCards(d.apps);
 }
@@ -2999,6 +3065,7 @@ load()
   });
 </script>
 <script src="revenue.js"></script>
+<script src="trends.js"></script>
 <script src="subs.js"></script>
 <script src="pipeline.js"></script>
 </body>
