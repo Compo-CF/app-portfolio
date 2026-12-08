@@ -288,13 +288,24 @@
 
     /* Engagement & retention */
     const active = U("activeDevices"), sess = U("sessions"), secs = U("sessionSeconds");
-    const inst = U("installs"), dels = U("deletions");
+    // Installs and deletions only from the apps that also report sessions, so
+    // retention and deletion rate compare like with like: an app with
+    // installs but no session report would otherwise read as 0% retained.
+    const sessApps = apps.filter((a) => Object.keys((a.usage || {}).activeDevices || {}).length);
+    const US = (k) => sumApps(sessApps, (a) => (a.usage || {})[k]);
+    const inst = US("installs"), dels = US("deletions");
     const eFloor = firstKey(active), eTo = lastKey(active);
     if (eTo) {
       const eFrom = later(from, eFloor);
+      // Apple publishes session and install/deletion reports only for apps
+      // with enough analytics-sharing users, so these charts cover a subset.
+      // Name it, or a single app's figures read as the portfolio's.
+      const short = (n) => n.split(":")[0];
+      const covered = apps.filter((a) => Object.keys((a.usage || {}).activeDevices || {}).length).map((a) => short(a.name));
+      const who = ` · ${covered.length === 1 ? `${covered[0]} only` : covered.join(", ")}: Apple reports usage only for apps with enough analytics-sharing users`;
       // Retention for install day X = devices active on X+age ÷ installs on X.
       const cohort = (age) => {
-        const r = U(`r${age}`), num = {}, den = {};
+        const r = US(`r${age}`), num = {}, den = {};
         const lastInstall = addDays(eTo, -age);
         for (const [x, n] of Object.entries(inst)) {
           if (x > lastInstall) continue;
@@ -303,17 +314,17 @@
         return movingRatio(num, den, eFrom, earlier(lastInstall, eTo), eFloor);
       };
       add("engagement", "Engagement & retention",
-        chart({ title: "Active devices", note: "Devices that opened any app, per day (App Store apps, iOS)",
+        chart({ title: "Active devices", note: "Devices that opened the app, per day (iOS)" + who,
           points: movingAvg(active, eFrom, eTo, eFloor), show: count, per: "/day", minBase: 5 })
-        + chart({ title: "Sessions per active device", note: "How often a player comes back in a day",
+        + chart({ title: "Sessions per active device", note: "How often a player comes back in a day" + who,
           points: movingRatio(sess, active, eFrom, eTo, eFloor), show: (n) => n.toFixed(2), minBase: 0.5 })
-        + chart({ title: "Average session length", note: "Total session time ÷ sessions",
+        + chart({ title: "Average session length", note: "Total session time ÷ sessions" + who,
           points: movingRatio(secs, sess, eFrom, eTo, eFloor, 1 / 60), show: mins, minBase: 0.5 })
-        + chart({ title: "Day-1 retention", note: "Share of installs active the next day (estimate, by install day)",
+        + chart({ title: "Day-1 retention", note: "Share of new installs active the next day, by install day. Only analytics-sharing users count as active, so it reads lower than App Analytics: watch the direction" + who,
           points: cohort(1), show: pct, showDelta: pts, minBase: Infinity })
-        + chart({ title: "Day-7 retention", note: "Share of installs active 7 days later (estimate, by install day)",
+        + chart({ title: "Day-7 retention", note: "Share of new installs active 7 days later, by install day. Same caveat as day 1" + who,
           points: cohort(7), show: pct, showDelta: pts, minBase: Infinity })
-        + chart({ title: "Deletion rate", note: "App deletions ÷ installs (incl. redownloads). Lower is better",
+        + chart({ title: "Deletion rate", note: "App deletions ÷ new installs (first-time + redownloads; updates excluded). Lower is better" + who,
           points: movingRatio(dels, inst, eFrom, eTo, eFloor), show: pct, showDelta: pts, minBase: Infinity, invert: true }));
     } else {
       add("engagement", "Engagement & retention", waiting("Active devices, sessions, retention, deletions",

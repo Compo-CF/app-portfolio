@@ -667,7 +667,9 @@ def main():
     def _usage_for(app_id):
         try:
             ongoing, _snap = analytics.ensure_requests(client, app_id)
-            first = force or not meta[app_id].get("usageHistory")
+            # usageHistory2: bumped 2026-12-08 when updates stopped counting as
+            # installs, so every app re-reads its full window once.
+            first = force or not meta[app_id].get("usageHistory2")
             since = None if first else (today - timedelta(days=4)).isoformat()
             return app_id, analytics.usage(client, app_id, ongoing, since=since), first
         except requests.RequestException as e:
@@ -679,7 +681,7 @@ def main():
             for metric, day_vals in got.items():
                 usage[app_id].setdefault(metric, {}).update(day_vals)
             if got and first:
-                meta[app_id]["usageHistory"] = True
+                meta[app_id]["usageHistory2"] = True
     print(f"  usage: {sum(1 for u in usage.values() if u)} app(s) with funnel/session data")
 
     # Ad requests, fills and impressions per app (admob.stats_by_app), for

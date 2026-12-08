@@ -244,6 +244,13 @@ def _parse_usage(kind, raw, app_id):
         elif kind == "installs":
             event = (row.get("Event") or "").strip().lower()
             key = {"install": "installs", "delete": "deletions"}.get(event)
+            # "Install" events also carry Manual update and Auto-download
+            # (another device of the same Apple ID). Only real new installs
+            # count, or updates inflate the retention denominator: Cosmica,
+            # Dec 4-6, 146 of 413 "installs" were manual updates.
+            dtype = (row.get("Download Type") or "").strip().lower()
+            if key == "installs" and dtype not in ("first-time download", "redownload"):
+                key = None
             if key:
                 d[key] = d.get(key, 0) + _num(row, "Counts")
         elif kind == "sessions":
