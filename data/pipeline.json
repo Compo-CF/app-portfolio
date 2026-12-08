@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T19:03:37+00:00",
+ "generated": "2026-12-08T04:58:25+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -30,7 +30,7 @@
    "tracks": {
     "alpha": {
      "name": "48 (1.0.7)",
-     "status": "draft",
+     "status": "completed",
      "versionCode": "48",
      "fraction": null
     },
@@ -179,9 +179,9 @@
    "package": "com.compofelice.cosmica",
    "tracks": {
     "alpha": {
-     "name": "1 (4.0.7)",
+     "name": "4.0.7",
      "status": "completed",
-     "versionCode": "1",
+     "versionCode": "2",
      "fraction": null
     },
     "internal": {
