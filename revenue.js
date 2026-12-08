@@ -139,8 +139,13 @@
       : "first period";
     const all = sum(periods, totalOf);
     const units = sum(latest.rows, (r) => r.units);
+    // Trend arrows come from index.html's trendTag; absent (an older page or
+    // a test harness), the tiles simply go without.
+    const arrow = (cur, prev, words) =>
+      (typeof trendTag === "function" ? trendTag(cur, prev, usd, words) : "");
     const stats = [
-      [`${approx(latest)}${usd(lt)}`, `${monthName(latest)} proceeds`, change],
+      [`${approx(latest)}${usd(lt)}`, `${monthName(latest)} proceeds`, change, "",
+        prior ? arrow(lt, totalOf(prior), `vs ${monthName(prior)}`) : ""],
       [`${usd(all)}`, "All periods", `${periods.length} fiscal periods since ${day(periods[0].start)} ${periods[0].start.slice(0, 4)}`],
       [String(units), `Purchases, ${monthName(latest)}`, `${usd(lt / Math.max(units, 1))} per purchase`],
       [`${((sum(latest.rows.filter((r) => r.app === apps[0]), (r) => r.usd) / lt) * 100).toFixed(0)}%`,
@@ -157,10 +162,12 @@
       stats.unshift([`${approx(OPEN)}${usd(ot)}`,
         `${range(OPEN.start, OPEN.end)}, unsettled`,
         `${usd(perDay(OPEN, ot))}/day vs ${usd(perDay(latest, lt))} in ${monthName(latest)}`,
-        "prov"]);
+        "prov",
+        // Per day, since the open window is shorter than a settled period.
+        arrow(perDay(OPEN, ot), perDay(latest, lt), `a day vs ${monthName(latest)}`)]);
     }
-    let html = `<div class="totals">${stats.map(([v, l, e, c]) =>
-      `<div class="stat${c ? " " + c : ""}"><b>${v}</b><span>${l}</span><em>${e}</em></div>`).join("")}</div>`;
+    let html = `<div class="totals">${stats.map(([v, l, e, c, t]) =>
+      `<div class="stat${c ? " " + c : ""}"><b>${v}</b>${t || ""}<span>${l}</span><em>${e}</em></div>`).join("")}</div>`;
 
     /* ---- bars per period ---- */
     // The unsettled days ride along at the end, drawn dashed. Leaving them out

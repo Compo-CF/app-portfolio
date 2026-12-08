@@ -103,6 +103,14 @@
   .rev q{color:var(--ink)}
   .stat em{display:block;font-style:normal;color:var(--faint);font-size:11px;
            margin-top:5px;line-height:1.35;letter-spacing:0;text-transform:none}
+  /* Up or down against the window before it. Colour says which way; the
+     arrow and the signed delta say it again for anyone who cannot see it. */
+  .stat i.trend{display:block;font-style:normal;font-size:12px;font-weight:600;
+                margin:1px 0 4px;font-variant-numeric:tabular-nums;
+                letter-spacing:0;text-transform:none;color:var(--faint)}
+  .stat i.trend.up{color:var(--good)}
+  .stat i.trend.down{color:var(--bad)}
+  .stat i.trend small{font-weight:400;color:var(--faint);font-size:11px}
   .months{border:1px solid var(--line);border-radius:12px;overflow:hidden;
           background:var(--card)}
   .mrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));
@@ -686,6 +694,54 @@ function chart(series, days, show = fmt, marks = [], play = null, bars = false) 
 const sumLast = (series, days) =>
   Object.keys(series).sort().slice(-days).reduce((n, k) => n + series[k], 0);
 
+/* ---- trend arrows on the KPI tiles ---------------------------------------
+ *
+ * A tile's number against the same-length window just before it: "7 days" is
+ * the last 7 days vs the 7 before those. Calendar days, not the last N keys
+ * of a series: purchase series are sparse (a sale every few days), and "the
+ * last 30 keys" of one can reach back four months.
+ *
+ * Both windows end on DATA_END, the last day Apple's reports cover, so a
+ * window is never cut short by a report that has not landed yet. A window
+ * whose earlier half starts before DATA_START (the first day the dashboard
+ * has) gets no arrow: comparing against days we never fetched would call
+ * every metric "up".
+ *
+ * Signed amounts, not percentages: from small bases a percentage is noise. */
+let DATA_START = null, DATA_END = null;
+const shiftDay = (d, n) =>
+  new Date(Date.parse(d + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+
+/** Sum of a daily series over the `days` days ending on `end`, inclusive. */
+function windowSum(series, days, end = DATA_END) {
+  if (!end) return sumLast(series || {}, days);
+  const lo = shiftDay(end, -days);
+  let n = 0;
+  for (const [k, v] of Object.entries(series || {})) if (k > lo && k <= end) n += v;
+  return n;
+}
+
+/** The arrow itself, given the two numbers and how to print them. */
+function trendTag(cur, prev, show, words) {
+  if (cur == null || prev == null || !isFinite(cur) || !isFinite(prev)) return "";
+  const d = cur - prev;
+  const same = show(Math.abs(cur)) === show(Math.abs(prev)) || Math.abs(d) < 1e-9;
+  const dir = same ? "flat" : d > 0 ? "up" : "down";
+  const arrow = { up: "▲", down: "▼", flat: "▬" }[dir];
+  const amount = same ? "no change" : `${d > 0 ? "+" : "−"}${show(Math.abs(d))}`;
+  const label = { up: "Trending up", down: "Trending down", flat: "Flat" }[dir];
+  return `<i class="trend ${dir}" title="${label}: ${show(cur)} now, ${show(prev)} ${
+    words.replace(/^vs /, "")}">`
+    + `${arrow} ${amount} <small>${words}</small></i>`;
+}
+
+/** Arrow for a "last N days" tile: this window vs the N days before it. */
+function periodTrend(series, days, show, end = DATA_END) {
+  if (!end || !DATA_START || shiftDay(end, -2 * days + 1) < DATA_START) return "";
+  return trendTag(windowSum(series, days, end), windowSum(series, days, shiftDay(end, -days)),
+    show, `vs prior ${days} days`);
+}
+
 /** What an app earned, or why it earned nothing.
  *
  *  Three distinct states, and collapsing them is how a dashboard lies. An app
@@ -983,8 +1039,8 @@ function renderPayDaily(data) {
   if (!host || !tiles) return;
 
   const [from, to] = rangeSpan(apps);
-  const stat = (label, v, note) =>
-    `<div class="stat"><b>${v}</b><span>${label}</span>${
+  const stat = (label, v, note, trend) =>
+    `<div class="stat"><b>${v}</b>${trend || ""}<span>${label}</span>${
       note ? `<em>${note}</em>` : ""}</div>`;
 
   if (moneyMode() === "received") {
@@ -999,7 +1055,14 @@ function renderPayDaily(data) {
         days.length === 1 ? "" : "s"}`)
       + stat("Last payment", last ? money2(got[last]) : "&mdash;", last || "none yet")
       + stat("In this range", money2(here.reduce((x, d) => x + got[d], 0)),
-             rangeWords(from, to))
+             rangeWords(from, to), (() => {
+               // Against the same number of days just before the range.
+               if (!from || !to) return "";
+               const n = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
+               if (!DATA_START || shiftDay(from, -n) < DATA_START) return "";
+               return trendTag(windowSum(got, n, to), windowSum(got, n, shiftDay(from, -1)),
+                               money2, `vs prior ${n} days`);
+             })())
       + stat("Paid by", "Apple only", "AdMob has never reached its $100 threshold");
 
     host.innerHTML = `
@@ -1020,11 +1083,11 @@ function renderPayDaily(data) {
   const all = proceedsUSD(apps, data.fx).usd;
   const units = combined(apps, (a) => a.iapUnits);
   tiles.innerHTML =
-    stat("Earned, 7 days", money2(sumLast(all, 7)))
-    + stat("Earned, 30 days", money2(sumLast(all, 30)))
-    + stat("Earned, 365 days", money2(sumLast(all, 365)))
-    + stat("Purchases, 30 days", fmt(sumLast(units, 30)),
-           "in-app purchases and subscriptions");
+    stat("Earned, 7 days", money2(windowSum(all, 7)), "", periodTrend(all, 7, money2))
+    + stat("Earned, 30 days", money2(windowSum(all, 30)), "", periodTrend(all, 30, money2))
+    + stat("Earned, 365 days", money2(windowSum(all, 365)), "", periodTrend(all, 365, money2))
+    + stat("Purchases, 30 days", fmt(windowSum(units, 30)),
+           "in-app purchases and subscriptions", periodTrend(units, 30, fmt));
 
   // Only apps that have taken money, from purchases or from ads. Ad income is
   // per app since 2026-11-23 (AdMob's own store links, admob.earnings_by_app)
@@ -1841,17 +1904,33 @@ function renderPayouts(data) {
   const monthsToPayout = adsPerMonth > 0
     ? Math.ceil((ADMOB_THRESHOLD - adsEarned) / adsPerMonth) : null;
 
-  const tile = (label, value, note) => `
-    <div class="stat"><b>${value}</b><span>${label}</span>
+  const tile = (label, value, note, trend) => `
+    <div class="stat"><b>${value}</b>${trend || ""}<span>${label}</span>
       ${note ? `<em>${note}</em>` : ""}</div>`;
+
+  // The run rate against the 90 days before it, both windows ending today
+  // like the rate itself. No arrow until there are 180 days of history.
+  const today = new Date().toISOString().slice(0, 10);
+  const merged = { ...appleDaily };
+  for (const [k, v] of Object.entries(adsDaily)) merged[k] = (merged[k] || 0) + v;
+  const rateTrend = (scale) => {
+    if (!DATA_START || shiftDay(today, -179) < DATA_START) return "";
+    return trendTag(windowSum(merged, 90, today) / 90 * scale,
+                    windowSum(merged, 90, shiftDay(today, -90)) / 90 * scale,
+                    money2, "vs prior 90 days");
+  };
+  const lastMonthTotal = (m) => (apple[m] || 0) + (ads[m] || 0);
+  const beforeFull = complete[complete.length - 2];
 
   host.innerHTML = `
     <div class="totals">
-      ${tile("Per week", money2(perDay * 7), "last 90 days")}
-      ${tile("Per month", money2(perDay * 30), "last 90 days")}
+      ${tile("Per week", money2(perDay * 7), "last 90 days", rateTrend(7))}
+      ${tile("Per month", money2(perDay * 30), "last 90 days", rateTrend(30))}
       ${tile(lastFull ? `${lastFull} earned` : "Last full month",
-             money2((apple[lastFull] || 0) + (ads[lastFull] || 0)),
-             "Apple pays this about a month after the month closes")}
+             money2(lastMonthTotal(lastFull)),
+             "Apple pays this about a month after the month closes",
+             beforeFull ? trendTag(lastMonthTotal(lastFull), lastMonthTotal(beforeFull),
+                                   money2, `vs ${beforeFull}`) : "")}
       ${tile("AdMob toward payout", money2(adsEarned),
              adsEarned >= ADMOB_THRESHOLD
                ? "over the $100 threshold"
@@ -2682,7 +2761,12 @@ function render(d) {
   // Apple publishes a day's sales report the following morning, so the most
   // recent day covered always trails the build. Stating both separates "the
   // job has not run" from "Apple has not published".
-  const covered = Object.keys(combined(d.apps, (a) => a.downloads)).sort().pop();
+  const dlDays = Object.keys(combined(d.apps, (a) => a.downloads)).sort();
+  const covered = dlDays[dlDays.length - 1];
+  // The trend arrows compare windows ending on the last covered day and never
+  // reach back past the first day fetched.
+  DATA_START = dlDays[0] || null;
+  DATA_END = covered || null;
 
   // Google is its own horizon, and a slower one. Play's install export is
   // published 3-7 days in arrears, so on any given day the Android figures
@@ -2715,12 +2799,31 @@ function render(d) {
        rated.reduce((n, a) => n + a.rating.count, 0)).toFixed(2)
     : "—";
 
+  // The store average now vs 30 days ago, from the daily snapshots, over only
+  // the apps that had a rating then too: an app gaining its first ratings
+  // would otherwise read as the portfolio's average moving.
+  const ratingTrend = (() => {
+    if (!DATA_END || !rated.length) return "";
+    const cut = shiftDay(DATA_END, -30);
+    let s0 = 0, c0 = 0, s1 = 0, c1 = 0;
+    for (const a of rated) {
+      const h = a.storeRatingHistory || {};
+      const day = Object.keys(h).filter((k) => k <= cut).sort().pop();
+      if (!day || !h[day].count) continue;
+      s0 += h[day].avg * h[day].count; c0 += h[day].count;
+      s1 += a.rating.average * a.rating.count; c1 += a.rating.count;
+    }
+    return c0 && c1
+      ? trendTag(s1 / c1, s0 / c0, (n) => n.toFixed(2), "vs 30 days ago") : "";
+  })();
+
   $("#totals").innerHTML = [
-    ["App Store, 7 days", fmt(sumLast(all, 7))],
-    ["App Store, 30 days", fmt(sumLast(all, 30))],
-    ["App Store, 365 days", fmt(sumLast(all, 365))],
-    ["Average store rating", avg],
-  ].map(([label, v]) => `<div class="stat"><b>${v}</b><span>${label}</span></div>`).join("");
+    ["App Store, 7 days", fmt(windowSum(all, 7)), periodTrend(all, 7, fmt)],
+    ["App Store, 30 days", fmt(windowSum(all, 30)), periodTrend(all, 30, fmt)],
+    ["App Store, 365 days", fmt(windowSum(all, 365)), periodTrend(all, 365, fmt)],
+    ["Average store rating", avg, ratingTrend],
+  ].map(([label, v, t]) =>
+    `<div class="stat"><b>${v}</b>${t || ""}<span>${label}</span></div>`).join("");
 
   renderCalendar(d);
   renderDeposits(d);
