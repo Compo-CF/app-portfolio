@@ -218,13 +218,15 @@ def installs():
             # Critter Conga went unreported after reaching production.
             unmapped.add(m.group("pkg"))
             continue
-        entry = out.setdefault(app_id, {"installs": {}, "active": {}})
+        entry = out.setdefault(app_id, {"installs": {}, "active": {}, "uninstalls": {}})
         for row in _rows(blob):
             day = (row.get("Date") or "").strip()
             if not day:
                 continue
             entry["installs"][day] = _int(row, "Daily User Installs")
             entry["active"][day] = _int(row, "Active Device Installs")
+            # People, to match Daily User Installs (2026-12-07).
+            entry["uninstalls"][day] = _int(row, "Daily User Uninstalls")
 
     if unmapped:
         print("  play: reports exist for packages this dashboard does not map, "
@@ -233,8 +235,46 @@ def installs():
         print("  play: add them to PACKAGES in scripts/play.py")
 
     for entry in out.values():
-        entry["installs"] = dict(sorted(entry["installs"].items()))
-        entry["active"] = dict(sorted(entry["active"].items()))
+        for k in list(entry):
+            entry[k] = dict(sorted(entry[k].items()))
+    return out
+
+
+_CRASH_NAME = re.compile(r"crashes_(?P<pkg>[\w.]+)_(?P<month>\d{6})_overview\.csv$")
+
+
+def crashes(months=6):
+    """Per app: {"crashes": {day: n}, "anrs": {day: n}} from Play's crash
+    reports (stats/crashes/crashes_<package>_<YYYYMM>_overview.csv).
+
+    Addressed by name like installs, so listing permission is not needed.
+    Returns {} when the bucket cannot be read; the caller keeps its history.
+    """
+    try:
+        from google.cloud import storage
+        client = storage.Client(project=PROJECT) if PROJECT else storage.Client()
+    except Exception as e:                           # noqa: BLE001
+        print(f"  play crashes: no credentials ({type(e).__name__})")
+        return {}
+    bucket = client.bucket(BUCKET)
+    today = date.today()
+    out = {}
+    for package, app_id in PACKAGES.items():
+        for back in range(months):
+            year, month = divmod((today.year * 12 + today.month - 1) - back, 12)
+            blob = bucket.blob(f"stats/crashes/crashes_{package}_{year}{month + 1:02d}_overview.csv")
+            try:
+                if not blob.exists():
+                    continue
+                rows = _rows(blob)
+            except Exception:                        # noqa: BLE001
+                return out
+            entry = out.setdefault(app_id, {"crashes": {}, "anrs": {}})
+            for row in rows:
+                day = (row.get("Date") or "").strip()
+                if day:
+                    entry["crashes"][day] = _int(row, "Daily Crashes")
+                    entry["anrs"][day] = _int(row, "Daily ANRs")
     return out
 
 

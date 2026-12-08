@@ -30,6 +30,7 @@ stoppedDueToInactivity, and ensure_requests replaces it.
 import csv
 import gzip
 import io
+from datetime import date
 
 import requests
 
@@ -163,6 +164,152 @@ def _instance_totals(client, instance_id, app_id):
         for day, n in _parse_segment(raw, app_id).items():
             totals[day] = totals.get(day, 0) + n
     return totals
+
+
+# ---------------------------------------------------------------------------
+# Store funnel and engagement (2026-12-07)
+#
+# The same report requests carry far more than downloads. Three standard
+# reports are read, each one daily and restated the same way the downloads
+# report is (later instances replace the days they cover):
+#
+#   App Store Discovery and Engagement Standard (APP_STORE_ENGAGEMENT)
+#       Event = Impression | Page view, with Counts and Unique Counts.
+#       Unique Counts is what App Analytics shows as impressions/page views.
+#   App Store Installation and Deletion Standard (APP_USAGE)
+#       Event = Install | Delete. Installs here include redownloads, which
+#       makes them the right denominator for retention below.
+#   App Sessions Standard (APP_USAGE)
+#       Sessions, Total Session Duration (seconds), Unique Devices, and the
+#       App Download Date of the devices in each row.
+#
+# Retention is derived, not reported. A sessions row dated D whose download
+# date is X says that many devices that installed on X were active on D. Kept
+# as r1/r7/r28[D]; the page divides by installs on D - age. Unique Devices are
+# summed across rows, which can count a device twice if it changed app
+# version mid-day: close enough for a trend, and the page says it is an
+# estimate.
+#
+# Apple's "App Crashes" report exists but holds no instances for any app on
+# this account (checked 2026-12-07), so crashes come from Google Play only.
+
+USAGE_REPORTS = {
+    # key: (category, words that must all appear in the report name)
+    "engagement": ("APP_STORE_ENGAGEMENT", ("discovery", "engagement", "standard")),
+    "installs": ("APP_USAGE", ("installation", "deletion", "standard")),
+    "sessions": ("APP_USAGE", ("sessions", "standard")),
+}
+RETENTION_AGES = (1, 7, 28)
+
+
+def _report_ids(client, request_id, category, words):
+    out = []
+    for item in client.get_all(f"analyticsReportRequests/{request_id}/reports",
+                               {"filter[category]": category}):
+        name = ((item.get("attributes") or {}).get("name") or "").lower()
+        if all(w in name for w in words):
+            out.append(item["id"])
+    return out
+
+
+def _num(row, col):
+    try:
+        return float((row.get(col) or "0").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def _usage_rows(raw, app_id):
+    text = raw.decode("utf-8-sig", "replace")
+    first = text.split("\n", 1)[0]
+    delim = "\t" if first.count("\t") > first.count(",") else ","
+    for row in csv.DictReader(io.StringIO(text), delimiter=delim):
+        if (row.get("App Apple Identifier") or "").strip() not in ("", app_id):
+            continue
+        day = (row.get("Date") or "").strip()[:10]
+        if day:
+            yield day, row
+
+
+def _parse_usage(kind, raw, app_id):
+    """{date: {metric: value}} for one segment of one report kind."""
+    out = {}
+    for day, row in _usage_rows(raw, app_id):
+        d = out.setdefault(day, {})
+        if kind == "engagement":
+            event = (row.get("Event") or "").strip().lower()
+            key = {"impression": "impressions", "page view": "pageViews"}.get(event)
+            if key:
+                d[key] = d.get(key, 0) + _num(row, "Unique Counts")
+        elif kind == "installs":
+            event = (row.get("Event") or "").strip().lower()
+            key = {"install": "installs", "delete": "deletions"}.get(event)
+            if key:
+                d[key] = d.get(key, 0) + _num(row, "Counts")
+        elif kind == "sessions":
+            d["sessions"] = d.get("sessions", 0) + _num(row, "Sessions")
+            d["sessionSeconds"] = d.get("sessionSeconds", 0) + _num(row, "Total Session Duration")
+            devices = _num(row, "Unique Devices")
+            d["activeDevices"] = d.get("activeDevices", 0) + devices
+            got = (row.get("App Download Date") or "").strip()[:10]
+            if got:
+                try:
+                    age = (date.fromisoformat(day) - date.fromisoformat(got)).days
+                except ValueError:
+                    age = None
+                if age in RETENTION_AGES:
+                    k = f"r{age}"
+                    d[k] = d.get(k, 0) + devices
+    return out
+
+
+def usage(client, app_id, request_ids, since=None):
+    """Per-day funnel and engagement figures for one app.
+
+    Returns {metric: {date: value}} with metrics impressions, pageViews,
+    installs, deletions, sessions, sessionSeconds, activeDevices, r1, r7, r28.
+    A report kind that yields nothing leaves its metrics out, so the caller's
+    merge keeps whatever history it already holds.
+    """
+    by_day = {}
+    for kind, (category, words) in USAGE_REPORTS.items():
+        instances = []
+        for rid in request_ids:
+            for report_id in _report_ids(client, rid, category, words):
+                for inst in client.get_all(f"analyticsReports/{report_id}/instances",
+                                           {"filter[granularity]": "DAILY"}):
+                    pdate = ((inst.get("attributes") or {}).get("processingDate") or "")[:10]
+                    if since and pdate and pdate < since:
+                        continue
+                    instances.append((pdate, inst["id"]))
+        kind_days = {}
+        for _, inst_id in sorted(instances):
+            inst_days = {}
+            for seg in client.get_all(f"analyticsReportInstances/{inst_id}/segments"):
+                url = (seg.get("attributes") or {}).get("url")
+                if not url:
+                    continue
+                r = requests.get(url, timeout=120)
+                if r.status_code != 200:
+                    continue
+                try:
+                    raw = gzip.decompress(r.content)
+                except OSError:
+                    raw = r.content
+                for day, vals in _parse_usage(kind, raw, app_id).items():
+                    tgt = inst_days.setdefault(day, {})
+                    for k, v in vals.items():
+                        tgt[k] = tgt.get(k, 0) + v
+            # A later instance restates whole days, so it replaces them.
+            kind_days.update(inst_days)
+        for day, vals in kind_days.items():
+            by_day.setdefault(day, {}).update(vals)
+
+    out = {}
+    for day, vals in by_day.items():
+        for k, v in vals.items():
+            out.setdefault(k, {})[day] = int(round(v))
+    return {k: dict(sorted(v.items())) for k, v in out.items()}
 
 
 def first_time_downloads(client, app_id, request_ids, since=None):

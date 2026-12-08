@@ -380,8 +380,13 @@ def main():
                         for a in prev.get("apps", [])}
             prev_utc = {a["id"]: (a.get("downloadsUtc") or {}) for a in prev.get("apps", [])}
             prev_meta = {a["id"]: (a.get("analytics") or {}) for a in prev.get("apps", [])}
+            prev_usage = {a["id"]: (a.get("usage") or {}) for a in prev.get("apps", [])}
+            prev_adstats = {a["id"]: (a.get("adStats") or {}) for a in prev.get("apps", [])}
         except (ValueError, KeyError):
             existing, prev_utc, prev_meta = {}, {}, {}
+            prev_usage, prev_adstats = {}, {}
+    else:
+        prev_usage, prev_adstats = {}, {}
     series = {app_id: dict(existing.get(app_id, {})) for app_id, _ in APPS}
 
     prev_rev = {}
@@ -464,13 +469,22 @@ def main():
         android[app_id] = {
             "installs": dict(held.get("installs") or {}),
             "active": dict(held.get("active") or {}),
+            "uninstalls": dict(held.get("uninstalls") or {}),
+            "crashes": dict(held.get("crashes") or {}),
+            "anrs": dict(held.get("anrs") or {}),
             "revenue": {c: dict(d) for c, d in (held.get("revenue") or {}).items()},
         }
     for app_id, entry in play.installs().items():
         if app_id not in android:
             continue
-        android[app_id]["installs"].update(entry["installs"])
-        android[app_id]["active"].update(entry["active"])
+        for k in ("installs", "active", "uninstalls"):
+            android[app_id][k].update(entry.get(k) or {})
+    # Crashes and ANRs (app-not-responding), Android only: Apple's crash
+    # report is empty for every app on this account.
+    for app_id, entry in play.crashes().items():
+        if app_id in android:
+            android[app_id]["crashes"].update(entry["crashes"])
+            android[app_id]["anrs"].update(entry["anrs"])
 
     # Play money, kept per currency per day exactly as Apple's is, because
     # Google settles in the merchant currency and one app can earn in more
@@ -638,6 +652,43 @@ def main():
             # Network trouble here must not cost the rest of the refresh.
             print(f"  analytics: {app_id} skipped this run ({e})")
 
+    # Store funnel, deletions, sessions and retention cohorts from the same
+    # report requests (analytics.usage). Merged onto what is held, metric by
+    # metric, so a run that reads nothing never erases history. The first run
+    # for an app reads every ongoing instance (Apple keeps about five weeks);
+    # later runs read the last 4 processing days, which covers Apple's
+    # restatements. Apps run in parallel: each one is ~15 sequential report
+    # downloads and the whole set took ~15 minutes one at a time.
+    from concurrent.futures import ThreadPoolExecutor
+
+    usage = {app_id: {k: dict(v) for k, v in (prev_usage.get(app_id) or {}).items()}
+             for app_id, _ in APPS}
+
+    def _usage_for(app_id):
+        try:
+            ongoing, _snap = analytics.ensure_requests(client, app_id)
+            first = force or not meta[app_id].get("usageHistory")
+            since = None if first else (today - timedelta(days=4)).isoformat()
+            return app_id, analytics.usage(client, app_id, ongoing, since=since), first
+        except requests.RequestException as e:
+            print(f"  usage: {app_id} skipped this run ({e})")
+            return app_id, {}, False
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for app_id, got, first in pool.map(_usage_for, [a for a, _ in APPS]):
+            for metric, day_vals in got.items():
+                usage[app_id].setdefault(metric, {}).update(day_vals)
+            if got and first:
+                meta[app_id]["usageHistory"] = True
+    print(f"  usage: {sum(1 for u in usage.values() if u)} app(s) with funnel/session data")
+
+    # Ad requests, fills and impressions per app (admob.stats_by_app), for
+    # fill rate and earnings per thousand impressions. Same merge rule.
+    adstats = {app_id: dict(prev_adstats.get(app_id) or {}) for app_id, _ in APPS}
+    for app_id, day_vals in (admob.stats_by_app(play.PACKAGES) or {}).items():
+        if app_id in adstats:
+            adstats[app_id].update(day_vals)
+
     # Storefronts worth asking: every country any app has ever been
     # downloaded in (nobody can rate an app they never installed), the US
     # always, and anywhere a rating was found before in case the download
@@ -753,6 +804,11 @@ def main():
             "iapUnits": dict(sorted(iap_units[app_id].items())),
             # AdMob estimated earnings for this app (iOS + Android), USD per day.
             "ads": dict(sorted((app_ads.get(app_id) or {}).items())),
+            # AdMob requests / matched / impressions per day (iOS + Android).
+            "adStats": dict(sorted(adstats[app_id].items())),
+            # App Analytics funnel and engagement, {metric: {day: n}}.
+            # See analytics.usage for what each metric is.
+            "usage": {k: dict(sorted(v.items())) for k, v in usage[app_id].items()},
             "countries": dict(sorted(countries[app_id].items())),
             # Android lives beside iOS rather than in a parallel app list, and
             # stays absent for apps that are not on Play at all — an empty

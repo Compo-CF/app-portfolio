@@ -235,6 +235,61 @@ def earnings_by_app(packages, days=120):
     return {"apps": apps, "unlinked": unlinked}
 
 
+def stats_by_app(packages, days=120):
+    """Ad requests, matched requests and impressions per app per day.
+
+    For fill rate (matched / requests) and earnings per thousand impressions,
+    which separate "more players" from "better-paying ads". Mapped to App
+    Store ids exactly as earnings_by_app is; unlinked apps are skipped.
+
+    Returns {app_store_id: {"YYYY-MM-DD": {"req": n, "matched": n, "imp": n}}}
+    or {} when AdMob is not configured or refuses.
+    """
+    publisher = os.environ.get("ADMOB_PUBLISHER_ID")
+    token = _access_token()
+    if not (publisher and token):
+        return {}
+    ids, _names = _app_ids(publisher, token, packages)
+    end = date.today()
+    start = end - timedelta(days=days)
+    metrics = ["AD_REQUESTS", "MATCHED_REQUESTS", "IMPRESSIONS"]
+    body = {"reportSpec": {
+        "dateRange": {
+            "startDate": {"year": start.year, "month": start.month, "day": start.day},
+            "endDate": {"year": end.year, "month": end.month, "day": end.day},
+        },
+        "dimensions": ["DATE", "APP"],
+        "metrics": metrics,
+    }}
+    try:
+        r = requests.post(f"{API}/accounts/{publisher}/networkReport:generate",
+                          json=body, timeout=60, headers={"Authorization": f"Bearer {token}"})
+    except requests.RequestException as e:
+        print(f"  admob stats: unreachable ({type(e).__name__})")
+        return {}
+    if r.status_code != 200:
+        print(f"  admob stats: report refused ({r.status_code}) {_error_message(r)[:160]}")
+        return {}
+    short = {"AD_REQUESTS": "req", "MATCHED_REQUESTS": "matched", "IMPRESSIONS": "imp"}
+    out = {}
+    for chunk in r.json():
+        row = chunk.get("row")
+        if not row:
+            continue
+        dims = row.get("dimensionValues", {})
+        day = (dims.get("DATE") or {}).get("value")
+        store_id = ids.get((dims.get("APP") or {}).get("value"))
+        if not day or not store_id:
+            continue
+        key = f"{day[:4]}-{day[4:6]}-{day[6:]}"
+        cell = out.setdefault(store_id, {}).setdefault(key, {"req": 0, "matched": 0, "imp": 0})
+        for m in metrics:
+            v = (row.get("metricValues", {}).get(m) or {}).get("integerValue")
+            if v is not None:
+                cell[short[m]] += int(v)
+    return out
+
+
 if __name__ == "__main__":
     data = earnings()
     if not data:

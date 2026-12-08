@@ -1,0 +1,29 @@
+{
+  "_about": "Paid acquisition ledger, maintained by hand (no Apple Search Ads API is wired and the ASC key does not cover it; no Meta ads token in this repo). One entry per campaign or readout: totals over start..end, which the Trends tab spreads evenly per day. installs null = not known yet. Add a line when a campaign is read; the refresh Action never touches this file.",
+  "campaigns": [
+    {"app": "6784340038", "channel": "Apple Search Ads", "name": "Cosmica First Ad",
+     "start": "2026-08-03", "end": "2026-10-26", "spend": 288.24, "installs": 53,
+     "note": "12 weeks, paused 2026-10-26 ($5.44 CPI)"},
+    {"app": "6797896315", "channel": "Apple Search Ads", "name": "Pupdoku - Search Results - US",
+     "start": "2026-10-19", "end": "2026-10-25", "spend": 2.84, "installs": 0,
+     "note": "Search Match was off: starved"},
+    {"app": "6817339425", "channel": "Apple Search Ads", "name": "Critter Conga - Launch Test",
+     "start": "2026-11-02", "end": "2026-11-08", "spend": 20.98, "installs": 1,
+     "note": "1,294 impressions, 16 taps"},
+    {"app": "6821057970", "channel": "Apple Search Ads", "name": "Alchemica - Launch Test",
+     "start": "2026-11-03", "end": "2026-11-09", "spend": 16.90, "installs": 4,
+     "note": "901 impressions, 11 taps"},
+    {"app": "6773501518", "channel": "Apple Search Ads", "name": "S-Tier launch-test week",
+     "start": "2026-11-03", "end": "2026-11-09", "spend": 11.01, "installs": 1,
+     "note": "4 taps"},
+    {"app": "6797896315", "channel": "Apple Search Ads", "name": "Pupdoku launch-test week",
+     "start": "2026-11-03", "end": "2026-11-09", "spend": 6.79, "installs": 0,
+     "note": "6 taps"},
+    {"app": "6773332173", "channel": "Apple Search Ads", "name": "Fishing launch-test week",
+     "start": "2026-11-03", "end": "2026-11-09", "spend": 5.47, "installs": 2,
+     "note": "2 taps"},
+    {"app": "6784340038", "channel": "Meta", "name": "Cosmica Meta traffic test",
+     "start": "2026-11-30", "end": "2026-12-02", "spend": 17.96, "installs": null,
+     "note": "83 link clicks to the studio page; read through Dec 2 only, test ran to Dec 7 ($70 cap)"}
+  ]
+}
