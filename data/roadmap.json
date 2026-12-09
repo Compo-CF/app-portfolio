@@ -1,6 +1,6 @@
 {
   "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "ci": {
     "6784340038": {
       "ios": true,
@@ -71,6 +71,18 @@
       "android": null
     },
     "6842473170": {
+      "ios": true,
+      "android": null
+    },
+    "6844751796": {
+      "ios": true,
+      "android": null
+    },
+    "6844774332": {
+      "ios": true,
+      "android": null
+    },
+    "6844750655": {
       "ios": true,
       "android": null
     }
@@ -866,6 +878,62 @@
       "title": "Android: apply for production access after the 14-day closed test",
       "who": "you",
       "status": "todo"
+    },
+    {
+      "app": "6784340038",
+      "date": "2026-12-09",
+      "title": "4.0.8 LIVE (ad attribution SDK, tracking-permission gated)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6784340038",
+      "date": "2026-12-09",
+      "title": "4.0.9 submitted: banner no longer covers the upgrade list on small iPhones",
+      "who": "auto",
+      "status": "done"
+    },
+    {
+      "app": "6830660705",
+      "date": "2026-12-09",
+      "title": "1.0.8 LIVE (shop and starter-offer improvements)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6797896315",
+      "date": "2026-12-09",
+      "title": "4.0.1 LIVE (new name, icon, keywords and screenshots)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6836989068",
+      "date": "2026-12-09",
+      "title": "1.1.1 LIVE (Plus upgrade improvements)",
+      "who": "apple",
+      "status": "done"
+    },
+    {
+      "app": "6844751796",
+      "date": "2026-12-08",
+      "title": "1.0.0 submitted to App Review",
+      "who": "auto",
+      "status": "done"
+    },
+    {
+      "app": "6844774332",
+      "date": "2026-12-08",
+      "title": "1.0.0 submitted to App Review",
+      "who": "auto",
+      "status": "done"
+    },
+    {
+      "app": "6844750655",
+      "date": "2026-12-09",
+      "title": "1.0.0 submitted to App Review",
+      "who": "auto",
+      "status": "done"
     }
   ]
 }
