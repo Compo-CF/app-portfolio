@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:09:14Z",
+ "generated": "2026-12-09T14:55:25Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -897,7 +897,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-07",
+  "through": "2026-12-08",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1266,6 +1266,28 @@
      "units": 1,
      "amount": 121.72,
      "usd": 12.31
+    }
+   ],
+   "2026-12-08": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 11.04,
+     "usd": 11.04
     }
    ]
   }
