@@ -67,6 +67,11 @@ APPS = {
     "wanderdeck": ("6836925909", "Wanderdeck"),
     "goldenmend": ("6841112809", "Golden Mend"),
     "redlinerider": ("6842473170", "Redline Rider"),
+    # In review when added (2026-12-10); listed so first sales resolve to a name.
+    # Rally Club bundle is com.centricfiber.rallyclub, the other two com.compofelice.
+    "rallyclub": ("6844751796", "Rally Club"),
+    "fibertycoon": ("6844750655", "Fiber Tycoon"),
+    "hyperscale": ("6844774332", "Hyperscale"),
     # Free church app (bundle com.compofelice.goodshepherd); listed so the
     # daily registry check is clean and any future tip resolves to a name.
     "goodshepherd": ("6804512540", "Good Shepherd The Woodlands"),

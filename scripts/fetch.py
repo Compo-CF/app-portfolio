@@ -67,6 +67,9 @@ APPS = [
     ("6836925909", "Wanderdeck: Solitaire Tour"),
     ("6841112809", "Golden Mend: Kintsugi"),
     ("6842473170", "Redline Rider"),
+    ("6844751796", "Rally Club: Idle Tennis"),
+    ("6844750655", "Fiber Tycoon: Idle ISP"),
+    ("6844774332", "Hyperscale: Idle Data Center"),
 ]
 
 
