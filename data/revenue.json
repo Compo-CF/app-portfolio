@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:07:06Z",
+ "generated": "2026-12-12T15:05:45Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -50,6 +50,9 @@
   "2026-12-10": {
    "EUR": 1.085505,
    "GBP": 1.30127
+  },
+  "2026-12-11": {
+   "IDR": 5.4e-05
   }
  },
  "periods": [
@@ -901,7 +904,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-10",
+  "through": "2026-12-11",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1356,6 +1359,18 @@
      "units": 2,
      "amount": 2.78,
      "usd": 3.02
+    }
+   ],
+   "2026-12-11": [
+    {
+     "appId": "6836989068",
+     "app": "Tong Shu",
+     "product": "Tong Shu Plus",
+     "sku": "com.centricfiber.tongshu.plus",
+     "currency": "IDR",
+     "units": 1,
+     "amount": 75811.0,
+     "usd": 4.09
     }
    ]
   }
