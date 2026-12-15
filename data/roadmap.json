@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -969,6 +969,20 @@
    "title": "1.0.9 LIVE (Play tester fixes, cross-promo v2); Android Alpha 1.0.9 live",
    "who": "apple",
    "status": "done"
+  },
+  {
+   "app": "6817339425",
+   "date": "2026-12-14",
+   "title": "1.2.0 LIVE",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6773501518",
+   "date": "2026-12-15",
+   "title": "3.2 rejected by App Review; fix and resubmit",
+   "who": "you",
+   "status": "todo"
   }
  ]
 }
