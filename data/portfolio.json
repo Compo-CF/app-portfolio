@@ -654,6 +654,13 @@
    "payer": "apple",
    "amount": 486.25,
    "period": "2027-01"
+  },
+  {
+   "date": "2026-12-15",
+   "payer": "play",
+   "amount": 2.54,
+   "period": null,
+   "covers": "2026-11 (calendar month; Google pays ~15th for the prior month)"
   }
  ],
  "play": {

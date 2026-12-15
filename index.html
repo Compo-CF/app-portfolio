@@ -1715,7 +1715,18 @@ function deposits(data) {
   const playThrough = (data.play || {}).revenueThrough;
   const gp = monthlyPayouts(play, playThrough,
     { min: PLAY_MIN_USD, payDay: 15, horizonYm: addMonths(horizonYm, 1), window: 30 });
-  for (const p of gp.payouts) if (p.day <= horizonEnd) put(p.day, { ...p, src: "play" });
+  // Play payments confirmed at the bank (data/deposits.json, payer "play")
+  // replace the modelled payment for the same month, at the bank's date and
+  // amount. A confirmed one with no modelled match is still shown.
+  const playConf = (data.deposits || []).filter((d) => d.payer === "play" && d.amount > 0);
+  const usedConf = new Set();
+  for (const p of gp.payouts) {
+    if (p.day > horizonEnd) continue;
+    const c = playConf.find((d) => d.date.slice(0, 7) === p.day.slice(0, 7));
+    if (c) { usedConf.add(c); put(c.date, { ...p, src: "play", confirmed: true, estimate: p.amount, amount: c.amount }); }
+    else put(p.day, { ...p, src: "play" });
+  }
+  for (const c of playConf) if (!usedConf.has(c)) put(c.date, { src: "play", confirmed: true, amount: c.amount, start: null, end: null });
 
   out._meta = { ads, play: gp, horizonEnd };
   return out;
@@ -1750,7 +1761,7 @@ function renderDeposits(data) {
   if (DEP_MONTH > last) DEP_MONTH = last;
   if (DEP_MONTH < first) DEP_MONTH = first;
 
-  const isReported = (p) => p.src === "apple" && !p.pending;
+  const isReported = (p) => p.confirmed || (p.src === "apple" && !p.pending);
   const NAME = { apple: "Apple", ads: "AdMob", play: "Google Play" };
   const span = (p) => {
     if (p.period) {
@@ -1786,6 +1797,10 @@ function renderDeposits(data) {
 
     const tips = here.map((p) => {
       const v = val(p);
+      if (p.confirmed && p.src === "play") {
+        return `Google Play deposited ${money2(p.amount)} — confirmed received`
+          + (p.start ? ` (${span(p)}; our model estimated ${money2(p.estimate)})` : "");
+      }
       if (p.confirmed) {
         return `Apple deposited ${money2(p.amount)} — confirmed received (${span(p)};`
           + ` Apple's report converted at ECB rates said ${money2(p.reported)})`;
@@ -1810,7 +1825,7 @@ function renderDeposits(data) {
     const lines = here.map((p) => {
       const v = val(p);
       const cssSrc = p.src === "apple" ? "ios" : p.src;
-      if (p.confirmed) return `<span class="src ios">${money2(v)} &#10003;</span>`;
+      if (p.confirmed) return `<span class="src ${cssSrc}">${money2(v)} &#10003;</span>`;
       if (isReported(p)) return `<span class="src ios">${(p.foreign || 0) >= 0.005 ? "≈" : ""}${money2(v)}</span>`;
       return `<span class="src ${cssSrc}">${v == null ? '<i class="wait">expected</i>'
         // Whole dollars with a tilde: a guess does not earn cents, and the
