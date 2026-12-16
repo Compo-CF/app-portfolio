@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -983,6 +983,27 @@
    "title": "3.2 rejected by App Review; fix and resubmit",
    "who": "you",
    "status": "todo"
+  },
+  {
+   "app": "6832097718",
+   "date": "2026-12-16",
+   "title": "1.2.2 LIVE",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6836989068",
+   "date": "2026-12-16",
+   "title": "1.1.2 LIVE",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-16",
+   "title": "Android 4.1.0 promoted to the closed test",
+   "who": "auto",
+   "status": "done"
   }
  ]
 }
