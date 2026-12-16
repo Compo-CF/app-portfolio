@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T15:27:51+00:00",
+ "generated": "2026-12-16T12:48:10+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -161,9 +161,9 @@
    "package": "com.compofelice.wanderdeck",
    "tracks": {
     "alpha": {
-     "name": "31 (1.0.3)",
+     "name": "1.0.4",
      "status": "completed",
-     "versionCode": "31",
+     "versionCode": "40",
      "fraction": null
     },
     "internal": {
@@ -179,15 +179,15 @@
    "package": "com.compofelice.cosmica",
    "tracks": {
     "alpha": {
-     "name": "4.0.7",
+     "name": "4.1.0",
      "status": "completed",
-     "versionCode": "2",
+     "versionCode": "5",
      "fraction": null
     },
     "internal": {
-     "name": "1 (4.0.7)",
+     "name": "4.1.0",
      "status": "completed",
-     "versionCode": "1",
+     "versionCode": "5",
      "fraction": null
     }
    },
