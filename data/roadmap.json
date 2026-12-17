@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -1003,6 +1003,20 @@
    "date": "2026-12-16",
    "title": "Android 4.1.0 promoted to the closed test",
    "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-17",
+   "title": "4.1.0 LIVE: ad pacing + one-time bundle offer",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6823629432",
+   "date": "2026-12-17",
+   "title": "1.1.0 LIVE: Settings, streak, Discovery Book, Game Center",
+   "who": "apple",
    "status": "done"
   }
  ]
