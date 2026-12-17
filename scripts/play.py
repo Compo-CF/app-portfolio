@@ -586,7 +586,7 @@ def sales(after=None):
             h = reader.fieldnames
             print("  play: sales columns: " + ", ".join(h or ["(none)"]))
             c_day = col(h, "order charged date", "transaction date")
-            c_pkg = col(h, "product id", "package name")
+            c_pkg = col(h, "package id", "product id", "package name")
             c_sku = col(h, "sku id")
             c_title = col(h, "product title")
             c_kind = col(h, "product type")
