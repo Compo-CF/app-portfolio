@@ -537,6 +537,105 @@ def earnings():
     return {"through": through, "apps": apps, "products": products}
 
 
+def sales(after=None):
+    """Play's sales report for the days the monthly earnings file has not reached.
+
+    Earnings (above) are net of Google's fee but arrive once a month, early the
+    month after, so the current month is always missing from them. Google also
+    writes sales/salesreport_YYYYMM.zip, updated within a day or two, with one
+    row per order. Its money is the buyer's item price (before Google's fee and
+    without tax), so it is gross, kept apart from the net earnings and labelled
+    so on the page. Only days after `after` (the earnings "through") are kept,
+    so nothing is counted twice.
+
+    Returns {"through": iso_day, "products": {app_id: {sku: item}}} or {}.
+    """
+    try:
+        from google.cloud import storage
+        client = storage.Client(project=PROJECT) if PROJECT else storage.Client()
+        blobs = [b for b in client.list_blobs(BUCKET, prefix="sales/")
+                 if b.name.lower().endswith(".zip")]
+    except Exception as e:                           # noqa: BLE001
+        print(f"  play: sales report unavailable ({type(e).__name__}: {str(e)[:90]})")
+        return {}
+    if after:
+        first = after[:4] + after[5:7]
+        blobs = [b for b in blobs if (re.search(r"(\d{6})", b.name) or [None, "999999"])[1] >= first]
+    print(f"  play: sales files {', '.join(b.name for b in blobs) or '(none)'}")
+
+    def col(headers, *cands):
+        low = {(h or "").strip().lower(): h for h in headers or []}
+        return next((low[c] for c in cands if c in low), None)
+
+    products, last = {}, None
+    for blob in sorted(blobs, key=lambda b: b.name):
+        try:
+            archive = zipfile.ZipFile(io.BytesIO(blob.download_as_bytes()))
+        except (zipfile.BadZipFile, OSError) as e:
+            print(f"  play: {blob.name} unreadable as a zip ({type(e).__name__})")
+            continue
+        for member in archive.namelist():
+            if not member.lower().endswith(".csv"):
+                continue
+            raw = archive.read(member)
+            text = next((raw.decode(enc) for enc in ("utf-8-sig", "utf-16")
+                         if _decodes(raw, enc)), None)
+            if text is None:
+                continue
+            reader = csv.DictReader(io.StringIO(text))
+            h = reader.fieldnames
+            print("  play: sales columns: " + ", ".join(h or ["(none)"]))
+            c_day = col(h, "order charged date", "transaction date")
+            c_pkg = col(h, "product id", "package name")
+            c_sku = col(h, "sku id")
+            c_title = col(h, "product title")
+            c_kind = col(h, "product type")
+            c_cur = col(h, "currency of sale", "buyer currency")
+            c_amt = col(h, "item price", "charged amount")
+            c_stat = col(h, "financial status")
+            if not (c_day and c_pkg and c_amt):
+                print(f"  play: {member} lacks date/package/price columns; skipped")
+                continue
+            for row in reader:
+                app_id = PACKAGES.get((row.get(c_pkg) or "").strip())
+                day = _day(row.get(c_day))
+                if not app_id or not day or (after and day <= after):
+                    continue
+                status = (row.get(c_stat) or "").strip().lower() if c_stat else "charged"
+                if "refund" in status or "cancel" in status:
+                    sign = -1
+                elif status in ("charged", "") or "charg" in status:
+                    sign = 1
+                else:
+                    continue
+                sku = (row.get(c_sku) or "").strip() if c_sku else "?"
+                item = products.setdefault(app_id, {}).setdefault(sku, {
+                    "sku": sku, "title": (row.get(c_title) or "").strip() if c_title else "",
+                    "kind": (row.get(c_kind) or "").strip() if c_kind else "",
+                    "units": 0, "currency": {}, "byDay": {}})
+                cur = (row.get(c_cur) or "USD").strip().upper() if c_cur else "USD"
+                d = item["currency"].setdefault(cur, {})
+                d[day] = round(d.get(day, 0.0) + sign * _money(row.get(c_amt)), 6)
+                item["units"] += sign
+                item["byDay"][day] = item["byDay"].get(day, 0) + sign
+                last = max(last or day, day)
+    n = sum(i["units"] for a in products.values() for i in a.values())
+    print(f"  play: sales report after {after or '-'}: {n} order(s), last {last or '-'}")
+    # "through" is the newest file's update day, not the last sale, so a
+    # quiet week still reads as covered.
+    newest = max((b.updated for b in blobs), default=None)
+    return {"through": newest.date().isoformat() if newest else last,
+            "products": products}
+
+
+def _decodes(raw, enc):
+    try:
+        raw.decode(enc)
+        return True
+    except (UnicodeDecodeError, UnicodeError):
+        return False
+
+
 if __name__ == "__main__":
     data = installs()
     if not data:

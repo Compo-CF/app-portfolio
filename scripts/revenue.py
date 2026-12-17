@@ -386,6 +386,21 @@ def main():
         v for d in r["currency"].values() for v in d.values()))
     play_block = ({"through": play_rev.get("through"), "products": play_items}
                   if play_items else prev.get("play"))
+    # The current month, from Play's sales report: gross item price (before
+    # Google's fee), only for days after the net earnings run out.
+    try:
+        recent = play.sales((play_block or {}).get("through")) or {}
+    except Exception as e:                           # noqa: BLE001
+        print(f"revenue: Play sales report unavailable ({type(e).__name__})")
+        recent = {}
+    if recent and play_block is not None:
+        rows = [{**item, "appId": app_id, "app": names.get(app_id, app_id)}
+                for app_id, items in (recent.get("products") or {}).items()
+                for item in items.values()]
+        play_block = {**play_block, "recentGross": {
+            "through": recent.get("through"), "products": rows}}
+    elif play_block is not None and (prev.get("play") or {}).get("recentGross"):
+        play_block = {**play_block, "recentGross": prev["play"]["recentGross"]}
 
     out = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "fx": {d: v for d, v in rates.items() if d in wanted},
