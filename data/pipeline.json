@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T15:30:21+00:00",
+ "generated": "2026-12-19T13:38:36+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -142,6 +142,12 @@
   "6836013729": {
    "package": "com.compofelice.loopandbloom",
    "tracks": {
+    "production": {
+     "name": "39 (1.0.1)",
+     "status": "completed",
+     "versionCode": "39",
+     "fraction": null
+    },
     "alpha": {
      "name": "1.0.1",
      "status": "completed",
