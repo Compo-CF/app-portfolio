@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T15:06:08Z",
+ "generated": "2026-12-20T15:04:31Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -56,6 +56,9 @@
   },
   "2026-12-12": {
    "GBP": 1.295723
+  },
+  "2026-12-19": {
+   "CAD": 0.692665
   }
  },
  "periods": [
@@ -907,7 +910,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-18",
+  "through": "2026-12-19",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1456,6 +1459,28 @@
      "units": 1,
      "amount": 4.24,
      "usd": 4.24
+    }
+   ],
+   "2026-12-19": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 11.04,
+     "usd": 11.04
+    },
+    {
+     "appId": "6836989068",
+     "app": "Tong Shu",
+     "product": "Tong Shu Plus",
+     "sku": "com.centricfiber.tongshu.plus",
+     "currency": "CAD",
+     "units": 1,
+     "amount": 5.94,
+     "usd": 4.11
     }
    ]
   }
