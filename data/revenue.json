@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T15:04:31Z",
+ "generated": "2026-12-21T15:06:32Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -59,6 +59,9 @@
   },
   "2026-12-19": {
    "CAD": 0.692665
+  },
+  "2026-12-20": {
+   "GBP": 1.279656
   }
  },
  "periods": [
@@ -910,7 +913,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-19",
+  "through": "2026-12-20",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1481,6 +1484,48 @@
      "units": 1,
      "amount": 5.94,
      "usd": 4.11
+    }
+   ],
+   "2026-12-20": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Deluxe Upgrade",
+     "sku": "com.centricfiber.cosmica.deluxe_upgrade",
+     "currency": "USD",
+     "units": 1,
+     "amount": 8.49,
+     "usd": 8.49
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Small",
+     "sku": "com.centricfiber.cosmica.shards_pack_small",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 1.41,
+     "usd": 1.8
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Small",
+     "sku": "com.centricfiber.cosmica.shards_pack_small",
+     "currency": "USD",
+     "units": 1,
+     "amount": 1.69,
+     "usd": 1.69
     }
    ]
   }
