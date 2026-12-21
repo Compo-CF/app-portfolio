@@ -70,6 +70,7 @@ APPS = [
     ("6844751796", "Rally Club: Idle Tennis"),
     ("6844750655", "Fiber Tycoon: Idle ISP"),
     ("6844774332", "Hyperscale: Idle Data Center"),
+    ("6848838570", "Farebox: Real City Transit"),
 ]
 
 

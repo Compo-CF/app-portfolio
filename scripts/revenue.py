@@ -72,6 +72,7 @@ APPS = {
     "rallyclub": ("6844751796", "Rally Club"),
     "fibertycoon": ("6844750655", "Fiber Tycoon"),
     "hyperscale": ("6844774332", "Hyperscale"),
+    "farebox": ("6848838570", "Farebox"),
     # Free church app (bundle com.compofelice.goodshepherd); listed so the
     # daily registry check is clean and any future tip resolves to a name.
     "goodshepherd": ("6804512540", "Good Shepherd The Woodlands"),
