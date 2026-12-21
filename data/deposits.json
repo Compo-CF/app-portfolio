@@ -13,6 +13,13 @@
    "amount": 2.54,
    "period": null,
    "covers": "2026-11 (calendar month; Google pays ~15th for the prior month)"
+  },
+  {
+   "date": "2026-12-21",
+   "payer": "ads",
+   "amount": 129.29,
+   "period": null,
+   "covers": "AdMob first payout: all earnings Jun 2026 - Nov 30 2026 (est. $128.20); crossed the $100 threshold in Nov, paid ~21st of the following month"
   }
  ]
 }
