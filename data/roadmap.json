@@ -1449,6 +1449,48 @@
    "title": "New Android ports, tests and builds are paused; live and already-submitted Play apps continue",
    "who": "you",
    "status": "blocked"
+  },
+  {
+   "app": "6832097718",
+   "date": "2026-12-22",
+   "title": "Android: new Google Play listing text submitted",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6836013729",
+   "date": "2026-12-22",
+   "title": "Android: new Google Play listing text submitted",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6817339425",
+   "date": "2026-12-22",
+   "title": "Android: new Google Play listing text submitted",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6773501518",
+   "date": "2026-12-22",
+   "title": "Android: new Google Play listing text submitted",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6785576912",
+   "date": "2026-12-22",
+   "title": "Android: new Google Play listing text submitted",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": null,
+   "date": "2027-01-19",
+   "title": "Google Play: compare installs before and after the new listings",
+   "who": "auto",
+   "status": "todo"
   }
  ],
  "playNotes": {
