@@ -46,7 +46,9 @@ def main():
     for days in (7, 28):
         start = end - timedelta(days=days - 1)
         for dims in (["APP", "PLATFORM", "AD_UNIT"], ["APP", "PLATFORM", "SERVING_RESTRICTION"],
-                     ["APP", "PLATFORM", "GMA_SDK_VERSION"]):
+                     ["APP", "PLATFORM", "GMA_SDK_VERSION"],
+                     ["APP", "PLATFORM", "COUNTRY"],
+                     ["APP", "PLATFORM", "COUNTRY", "SERVING_RESTRICTION"]):
             for row in report(pub, token, start, end, dims):
                 print("JSON", json.dumps({"kind": "+".join(dims), "days": days,
                                           "from": str(start), "to": str(end), **row}))
