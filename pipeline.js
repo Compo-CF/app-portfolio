@@ -123,7 +123,7 @@
     };
   }
 
-  function playCell(p) {
+  function playCell(p, note) {
     if (!p) return '<span class="pl-faint">iOS only</span>';
     if (p.error) return `<span class="pl-faint">${esc(p.error)}</span>`;
     const order = ["production", "beta", "alpha", "internal"];
@@ -134,7 +134,9 @@
       return `<span class="${t === "production" ? "pl-play" : "pl-soft"}">${label[t]} <span class="pl-mono">${esc(r.versionCode)}</span>${pct}</span>`;
     });
     const rev = p.unanswered ? ` <span class="pl-b pl-warn">${p.unanswered} to reply</span>` : "";
-    return (parts.join(' <span class="pl-faint">·</span> ') || '<span class="pl-faint">no releases</span>') + rev;
+    return (parts.join(' <span class="pl-faint">·</span> ') || '<span class="pl-faint">no releases</span>') + rev
+      // Hand-kept (roadmap.json playNotes); drops off by itself once production has a build.
+      + (note && !p.tracks?.production ? `<span class="pl-sub">${esc(note)}</span>` : "");
   }
 
   function ciCell(ci) {
@@ -179,7 +181,7 @@
           <span class="pl-col" data-l="iOS live">${c.live}</span>
           <span class="pl-col" data-l="In flight">${c.flight}</span>
           <span class="pl-col" data-l="Latest build">${c.build}</span>
-          <span class="pl-col" data-l="Google Play">${playCell(pipeline?.play?.[id])}</span>
+          <span class="pl-col" data-l="Google Play">${playCell(pipeline?.play?.[id], roadmap?.playNotes?.[id])}</span>
           ${ciCell(roadmap?.ci?.[id])}</div>`;
       }).join("")).join("");
     return `<div class="pl-card"><div class="pl-grid pl-stores">${head}${body}</div></div>`;

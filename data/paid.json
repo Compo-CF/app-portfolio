@@ -80,6 +80,16 @@
       "spend": 69.59,
       "installs": 53,
       "note": "Traffic objective to studio page with ASC campaign link meta_traffic_dec1. 364 link clicks ($0.19 each), 123 App Store page views, 53 downloads, $5 proceeds (ASC, Nov 7-Dec 6). Ad A did 87% of spend."
+    },
+    {
+      "app": "6784340038",
+      "channel": "Meta",
+      "name": "Cosmica Meta app-installs test",
+      "start": "2026-12-21",
+      "end": "2026-12-22",
+      "spend": 10.66,
+      "installs": 27,
+      "note": "Running through Dec 28. Partial readout Dec 22, 6:53 AM CT: 884 impressions, $0.39 per install by Meta's count. Update at each readout."
     }
   ]
 }

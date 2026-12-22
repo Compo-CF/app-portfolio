@@ -1039,7 +1039,19 @@ function confirmedApple(data) {
   return { list, byEnd };
 }
 
-function receivedSeries(data) {
+/** Confirmed AdMob and Google Play payments (data/deposits.json). Only what
+ *  was actually paid: neither payer's modelled amounts belong in "received". */
+const confirmedOther = (data) =>
+  (data.deposits || []).filter((d) => (d.payer === "ads" || d.payer === "play") && d.amount > 0);
+
+/** What AdMob still owes: earnings after the last payment's coverage ends. */
+function admobBalance(data) {
+  const paid = confirmedOther(data).filter((d) => d.payer === "ads" && d.coversThrough)
+    .map((d) => d.coversThrough).sort().pop() || "";
+  return Object.entries(data.admob || {}).reduce((n, [d, v]) => d > paid ? n + v : n, 0);
+}
+
+function appleReceived(data) {
   const periods = (data.settled || []).length
     ? (data.settled || []).map((x) => ({ end: x.end, amount: x.apple }))
     : (data.payouts || []).filter((x) => x.currency === "USD")
@@ -1058,12 +1070,38 @@ function receivedSeries(data) {
   return out;
 }
 
+/** Every payer's payments by day. */
+function receivedSeries(data) {
+  const out = appleReceived(data);
+  for (const c of confirmedOther(data)) out[c.date] = (out[c.date] || 0) + c.amount;
+  return out;
+}
+
+/** The range for the received view. Sales data stops a day or two back, but a
+ *  payment is known the day it lands, so the window ends today instead: "All"
+ *  keeps its start, a fixed range slides forward whole. */
+function receivedSpan(apps) {
+  const [from, to] = rangeSpan(apps);
+  const today = new Date().toISOString().slice(0, 10);
+  if (!from || !to || to >= today) return [from, to];
+  const lag = Math.round((Date.parse(today) - Date.parse(to)) / 86400000);
+  return [rangeDays() === ALL ? from : shiftDay(from, lag), today];
+}
+
+/** Received to date, per payer, for the "Paid by" tile. */
+function receivedByPayer(data) {
+  const sum = (who) => confirmedOther(data).filter((d) => d.payer === who)
+    .reduce((n, d) => n + d.amount, 0);
+  return [["Apple", Object.values(appleReceived(data)).reduce((n, v) => n + v, 0)],
+          ["AdMob", sum("ads")], ["Google Play", sum("play")]].filter(([, v]) => v > 0);
+}
+
 /** Payouts cover the whole account at once, so there is nothing per app to
  *  draw. Splitting the lump by each app's share of proceeds would read as a
  *  record of what each app was paid, which is not a thing that exists. */
 const NO_APP_SPLIT = `<div class="caveat"><b>Payouts are not split by app.</b>
-  Apple pays one amount per fiscal period covering the whole account, and that
-  lump is the only form the payment exists in. Dividing it by each app&rsquo;s
+  Apple, AdMob and Google Play each pay one amount covering the whole account,
+  and that lump is the only form the payment exists in. Dividing it by each app&rsquo;s
   share of proceeds would look like a record and would in fact be a guess.
   Switch to <b>Earned</b> for the per-app view.</div>`;
 
@@ -1114,7 +1152,7 @@ function renderPayDaily(data) {
   const host = $("#payapps"), tiles = $("#paytotals");
   if (!host || !tiles) return;
 
-  const [from, to] = rangeSpan(apps);
+  const [from, to] = moneyMode() === "received" ? receivedSpan(apps) : rangeSpan(apps);
   const stat = (label, v, note, trend) =>
     `<div class="stat"><b>${v}</b>${trend || ""}<span>${label}</span>${
       note ? `<em>${note}</em>` : ""}</div>`;
@@ -1139,14 +1177,19 @@ function renderPayDaily(data) {
                return trendTag(windowSum(got, n, to), windowSum(got, n, shiftDay(from, -1)),
                                money2, `vs prior ${n} days`);
              })())
-      + stat("Paid by", "Apple only", "AdMob has never reached its $100 threshold");
+      + (() => {
+          const by = receivedByPayer(data);
+          return stat("Paid by", by.length === 1 ? by[0][0] : `${by.length} payers`,
+                      by.map(([who, v]) => `${who} ${money2(v)}`).join(" &middot; "));
+        })();
 
     host.innerHTML = `
       <div class="card">
         <div class="head">
           <div class="name">Deposits</div>
-          <div class="meta">One per fiscal period, about a month after it
-            closes &mdash; single days with nothing between them</div>
+          <div class="meta">Apple pays once per fiscal period, AdMob and Google
+            Play monthly once past their minimums &mdash; single days with
+            nothing between them</div>
         </div>
         ${here.length
           ? chart(daily(got, from, to), rangeDays(), money2, [], null, true)
@@ -1211,7 +1254,7 @@ function renderPayCumulative(data) {
   const host = $("#paycum");
   if (!host) return;
 
-  const [from, to] = rangeSpan(apps);
+  const [from, to] = moneyMode() === "received" ? receivedSpan(apps) : rangeSpan(apps);
 
   if (moneyMode() === "received") {
     const got = receivedSeries(data);
@@ -1708,25 +1751,27 @@ function deposits(data) {
   const ad = data.admob || {};
   const ads = monthlyPayouts(ad, Object.keys(ad).sort().pop(),
     { min: ADMOB_THRESHOLD, payDay: 21, horizonYm: addMonths(horizonYm, 1), window: 30 });
-  for (const p of ads.payouts) if (p.day <= horizonEnd) put(p.day, { ...p, src: "ads" });
+  // A payment confirmed at the bank (data/deposits.json) replaces the modelled
+  // one for the same month, at the bank's date and amount. A confirmed one with
+  // no modelled match is still shown.
+  const place = (m, src) => {
+    const conf = confirmedOther(data).filter((d) => d.payer === src), used = new Set();
+    for (const p of m.payouts) {
+      if (p.day > horizonEnd) continue;
+      const c = conf.find((d) => d.date.slice(0, 7) === p.day.slice(0, 7));
+      if (c) { used.add(c); put(c.date, { ...p, src, confirmed: true, estimate: p.amount, amount: c.amount }); }
+      else put(p.day, { ...p, src });
+    }
+    for (const c of conf) if (!used.has(c)) put(c.date, { src, confirmed: true, amount: c.amount, start: null, end: null });
+  };
+  place(ads, "ads");
 
   const play = proceedsUSD(
     (data.apps || []).map((a) => ({ revenue: (a.android || {}).revenue })), data.fx).usd;
   const playThrough = (data.play || {}).revenueThrough;
   const gp = monthlyPayouts(play, playThrough,
     { min: PLAY_MIN_USD, payDay: 15, horizonYm: addMonths(horizonYm, 1), window: 30 });
-  // Play payments confirmed at the bank (data/deposits.json, payer "play")
-  // replace the modelled payment for the same month, at the bank's date and
-  // amount. A confirmed one with no modelled match is still shown.
-  const playConf = (data.deposits || []).filter((d) => d.payer === "play" && d.amount > 0);
-  const usedConf = new Set();
-  for (const p of gp.payouts) {
-    if (p.day > horizonEnd) continue;
-    const c = playConf.find((d) => d.date.slice(0, 7) === p.day.slice(0, 7));
-    if (c) { usedConf.add(c); put(c.date, { ...p, src: "play", confirmed: true, estimate: p.amount, amount: c.amount }); }
-    else put(p.day, { ...p, src: "play" });
-  }
-  for (const c of playConf) if (!usedConf.has(c)) put(c.date, { src: "play", confirmed: true, amount: c.amount, start: null, end: null });
+  place(gp, "play");
 
   out._meta = { ads, play: gp, horizonEnd };
   return out;
@@ -1797,8 +1842,8 @@ function renderDeposits(data) {
 
     const tips = here.map((p) => {
       const v = val(p);
-      if (p.confirmed && p.src === "play") {
-        return `Google Play deposited ${money2(p.amount)} — confirmed received`
+      if (p.confirmed && p.src !== "apple") {
+        return `${NAME[p.src]} deposited ${money2(p.amount)} — confirmed received`
           + (p.start ? ` (${span(p)}; our model estimated ${money2(p.estimate)})` : "");
       }
       if (p.confirmed) {
@@ -1841,7 +1886,7 @@ function renderDeposits(data) {
 
   const paidSoFar = days.filter((d) => d <= today).reduce(
     (s, d) => s + due[d].filter(isReported).reduce((t, p) => t + p.amount, 0), 0);
-  const adsBal = Object.values(data.admob || {}).reduce((n, v) => n + v, 0);
+  const adsBal = admobBalance(data);
   // What a payer owes past the calendar's last month: a payment already
   // modelled but landing later, or a balance still under its minimum.
   const rolling = (m, name, min) => {
@@ -1872,7 +1917,7 @@ function renderDeposits(data) {
       Central Bank's rate on the period's last day, so the deposit will differ by a
       few dollars. Dated ${PAY_LAG_DAYS} days after each period closes (the observed
       pattern; Apple's terms promise only "within 45 days").
-      <b>${money2(paidSoFar)}</b> from Apple should have landed so far; a figure
+      <b>${money2(paidSoFar)}</b> from all three should have landed so far; a figure
       with &#10003; is a deposit confirmed at the bank, at the amount actually received.
       Figures marked ~ (whole dollars, dashed cells) are our estimates, not anything a payer has published,
       and are kept out of the month total: Apple periods not yet reported (sales so
@@ -1990,7 +2035,7 @@ function renderPayouts(data) {
     .reduce((n, [, v]) => n + v, 0);
   const perDay = (recent(appleDaily) + recent(adsDaily)) / 90;
 
-  const adsEarned = Object.values(adsDaily).reduce((n, v) => n + v, 0);
+  const adsEarned = admobBalance(data);       // since the last payment
   const adsPerMonth = recent(adsDaily) / 3;
   const monthsToPayout = adsPerMonth > 0
     ? Math.ceil((ADMOB_THRESHOLD - adsEarned) / adsPerMonth) : null;

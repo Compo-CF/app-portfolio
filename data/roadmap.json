@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -68,7 +68,7 @@
   },
   "6841112809": {
    "ios": true,
-   "android": null
+   "android": true
   },
   "6842473170": {
    "ios": true,
@@ -128,13 +128,6 @@
    "status": "done"
   },
   {
-   "app": "6784340038",
-   "date": "2026-11-18",
-   "title": "Device check of 4.0.2: cold launch, warm resume, app switch",
-   "who": "you",
-   "status": "todo"
-  },
-  {
    "app": "6823629432",
    "date": "2026-11-19",
    "title": "1.0 approved and LIVE on the App Store",
@@ -171,22 +164,22 @@
   },
   {
    "app": "6817339425",
-   "date": "2026-11-18",
+   "date": "2026-11-19",
    "title": "Compare product-page conversion before/after the new screenshots",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6785576912",
-   "date": "2026-11-18",
-   "title": "First on-device check of the 2.0.3 navigation tilt",
+   "date": "2026-12-01",
+   "title": "First real GPS walk: found the map not following; fixed in 2.1.3",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6809621921",
    "date": "2026-11-20",
-   "title": "Launch post; add a review prompt in 1.2.2",
+   "title": "Launch post; add a review prompt in the next update",
    "who": "you",
    "status": "todo"
   },
@@ -226,13 +219,6 @@
    "status": "done"
   },
   {
-   "app": "6821057970",
-   "date": "2026-11-26",
-   "title": "Read sales + retention, pick the 1.2 scope",
-   "who": "auto",
-   "status": "todo"
-  },
-  {
    "app": "6817339425",
    "date": "2026-12-01",
    "title": "Jingle Parade event live (to Dec 25)",
@@ -248,10 +234,10 @@
   },
   {
    "app": "6784340038",
-   "date": "2026-12-01",
+   "date": "2026-12-15",
    "title": "Monetization re-check after 4.0.3 (Shards Huge, boost changes)",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6830660705",
@@ -286,19 +272,19 @@
    "date": "2026-12-12",
    "title": "Beyond the Ceiling event ends",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": null,
-   "date": "2026-12-19",
-   "title": "Old Mac distribution certificate expires: every iOS build must be on the runners by now",
+   "date": "2026-12-01",
+   "title": "Every shipping iOS app builds on GitHub runners, ahead of the old Mac certificate expiring",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6773501518",
    "date": "2026-12-20",
-   "title": "\"2026 in Food\" Wrapped push; Android 3.0-parity release",
+   "title": "\"2026 in Food\" Wrapped push",
    "who": "auto",
    "status": "todo"
   },
@@ -326,7 +312,7 @@
   {
    "app": "6773332173",
    "date": "2027-01-20",
-   "title": "2.3: Field Guide reskin, coordinate fixes, stocking + gauge data",
+   "title": "Next feature update: Field Guide reskin, coordinate fixes, stocking + gauge data",
    "who": "auto",
    "status": "todo"
   },
@@ -452,7 +438,7 @@
   {
    "app": "6823629432",
    "date": "2026-11-26",
-   "title": "app-ads.txt still not reachable on the root domain (rechecked 11-26); move it to the fallback hosting",
+   "title": "app-ads.txt still 404 on the root domain (rechecked 12-22; the apps subdomain serves it): move it to the fallback hosting",
    "who": "you",
    "status": "todo"
   },
@@ -563,10 +549,10 @@
   },
   {
    "app": "6773501518",
-   "date": "2026-11-25",
-   "title": "3.2 visual refresh: device check light + dark, then submit",
+   "date": "2026-12-16",
+   "title": "3.2 device check done, resubmitted",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6823629432",
@@ -682,8 +668,8 @@
   },
   {
    "app": "6773332173",
-   "date": "2026-11-26",
-   "title": "White Bass Run event: add new content, then resubmit",
+   "date": "2027-01-11",
+   "title": "White Bass Run event: add real new content and resubmit before its card date (Jan 11)",
    "who": "auto",
    "status": "todo"
   },
@@ -752,17 +738,17 @@
   },
   {
    "app": "6821057970",
-   "date": "2026-12-08",
-   "title": "Compare ad fill for 1.2.2's first live week",
+   "date": "2026-12-21",
+   "title": "Ad fill checked: 100% of requests filled in the latest report",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6836013729",
    "date": "2026-12-15",
    "title": "Android: apply for production access after the 14-day closed test",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6797896315",
@@ -864,24 +850,24 @@
   },
   {
    "app": "6784340038",
-   "date": "2026-12-21",
-   "title": "Android: apply for production access after the 14-day closed test",
+   "date": "2026-12-22",
+   "title": "Android: production access applied for",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6830660705",
    "date": "2026-12-22",
-   "title": "Android: apply for production access after the 14-day closed test",
+   "title": "Android: production access applied for",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6836925909",
    "date": "2026-12-22",
-   "title": "Android: apply for production access after the 14-day closed test",
+   "title": "Android: production access applied for",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6784340038",
@@ -948,10 +934,10 @@
   },
   {
    "app": "6836013729",
-   "date": "2026-12-11",
-   "title": "1.0.1 App Review decision (waiting since 12-09)",
+   "date": "2026-12-18",
+   "title": "1.0.1 approved by App Review",
    "who": "apple",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6784340038",
@@ -983,10 +969,10 @@
   },
   {
    "app": "6773501518",
-   "date": "2026-12-15",
-   "title": "3.2 rejected by App Review; fix and resubmit",
+   "date": "2026-12-16",
+   "title": "3.2 crash rejection fixed with a rebuild and resubmitted",
    "who": "you",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6832097718",
@@ -1024,74 +1010,450 @@
    "status": "done"
   },
   {
-   "app": "Loop & Bloom",
+   "app": "6836013729",
    "date": "2026-12-18",
    "title": "iOS 1.0.1 live on the App Store",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Pupdoku",
+   "app": "6797896315",
    "date": "2026-12-18",
    "title": "4.0.2 store-page refresh live",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Wanderdeck",
+   "app": "6836925909",
    "date": "2026-12-17",
    "title": "1.0.4 submitted for review",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Woodlands Fishing Guide",
+   "app": "6773332173",
    "date": "2026-12-17",
    "title": "2.3 submitted for review",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Cosmica: Idle Universe",
+   "app": "6784340038",
    "date": "2026-12-21",
    "title": "4.1.1 live (Comet Chase trail, 6 new store languages)",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Ghostline: Idle Racer",
+   "app": "6830660705",
    "date": "2026-12-21",
    "title": "1.0.10 live (Cherry Blossom Cup event)",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Golden Mend",
+   "app": "6841112809",
    "date": "2026-12-21",
    "title": "1.0.2 live (New Year collection)",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Tong Shu",
+   "app": "6836989068",
    "date": "2026-12-21",
    "title": "1.1.3 live (Good days screen)",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Wanderdeck: Solitaire Tour",
+   "app": "6836925909",
    "date": "2026-12-21",
    "title": "1.0.4 live (keywords + cross-promo)",
    "who": "auto",
    "status": "done"
   },
   {
-   "app": "Farebox: Real City Transit",
+   "app": "6848838570",
    "date": "2026-12-21",
    "title": "1.0.0 live on the App Store",
    "who": "auto",
    "status": "done"
+  },
+  {
+   "app": "6836013729",
+   "date": "2026-12-16",
+   "title": "Android: production access granted",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": "6836013729",
+   "date": "2026-12-22",
+   "title": "Android: 1.0.1 LIVE on Google Play production",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": "6773501518",
+   "date": "2026-12-19",
+   "title": "3.2 LIVE: better search, New in Town, Siri, visual refresh",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6773332173",
+   "date": "2026-12-18",
+   "title": "2.3 LIVE (store-page keywords)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6797896315",
+   "date": "2026-12-19",
+   "title": "4.0.3 LIVE; App Store icon test started (to Mar 19)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6848838570",
+   "date": "2026-12-21",
+   "title": "1.0.1 LIVE (city list scroll fix)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6844751796",
+   "date": "2026-12-21",
+   "title": "1.0.0 LIVE after an expedited review; 1.0.1 (clearer tap timing) LIVE the same day",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6844774332",
+   "date": "2026-12-21",
+   "title": "1.0.0 LIVE after an expedited review; 1.0.1 (Frontier Lab unlock fix) LIVE the same day",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-21",
+   "title": "1.0.11 LIVE (store-page keywords)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6821057970",
+   "date": "2026-12-21",
+   "title": "1.2.3 LIVE (store-page keywords)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6817339425",
+   "date": "2026-12-21",
+   "title": "1.2.1 LIVE (store-page keywords)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6823629432",
+   "date": "2026-12-21",
+   "title": "1.1.1 LIVE (store-page keywords)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6842473170",
+   "date": "2026-12-21",
+   "title": "1.1.1 LIVE (store-page keywords, review prompt)",
+   "who": "apple",
+   "status": "done"
+  },
+  {
+   "app": "6844751796",
+   "date": "2026-12-21",
+   "title": "Launch featuring nomination submitted (Dec 23 - Feb 28)",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6844774332",
+   "date": "2026-12-21",
+   "title": "Launch featuring nomination submitted (Dec 23 - Feb 28)",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": null,
+   "date": "2026-12-21",
+   "title": "First AdMob payment received",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": null,
+   "date": "2026-12-21",
+   "title": "AdMob store links added for Loop & Bloom, Farebox, Rally Club and Hyperscale",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6844750655",
+   "date": "2026-12-22",
+   "title": "1.0.0 waiting for App Review since 12-09; retry the expedite request",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6844750655",
+   "date": "2026-12-29",
+   "title": "1.0.0 App Review decision; then link AdMob to its store listing",
+   "who": "apple",
+   "status": "todo"
+  },
+  {
+   "app": "6836013729",
+   "date": "2026-12-22",
+   "title": "Winter Garden and First Blooms events: App Review decision (Winter Garden was due to start Dec 20)",
+   "who": "apple",
+   "status": "todo"
+  },
+  {
+   "app": "6836013729",
+   "date": "2026-12-23",
+   "title": "Finish AdMob setup for the Android app now that it is live on Google Play",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": null,
+   "date": "2026-12-23",
+   "title": "Recheck AdMob app-ads.txt verification for the four newly linked games",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-24",
+   "title": "Meta install test: day-3 check (test runs to Dec 28)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-29",
+   "title": "Meta install test: final read against App Store downloads",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-29",
+   "title": "Android: Google's decision on production access",
+   "who": "google",
+   "status": "todo"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-29",
+   "title": "Android: Google's decision on production access",
+   "who": "google",
+   "status": "todo"
+  },
+  {
+   "app": "6836925909",
+   "date": "2026-12-29",
+   "title": "Android: Google's decision on production access",
+   "who": "google",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2027-01-04",
+   "title": "Custom product pages: first read (second read Jan 20)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6797896315",
+   "date": "2027-01-10",
+   "title": "Decide whether to keep \"Queens\" in the store name",
+   "who": "you",
+   "status": "todo"
+  },
+  {
+   "app": "6797896315",
+   "date": "2027-03-19",
+   "title": "App Store icon test ends: read the result",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6817339425",
+   "date": "2026-12-26",
+   "title": "Countdown Conga event starts (to Jan 26)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-29",
+   "title": "New Year Grand Prix event starts (to Jan 12)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6832097718",
+   "date": "2027-01-01",
+   "title": "New Year Reset event starts (to Jan 31)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6785576912",
+   "date": "2027-01-01",
+   "title": "New Year Walks event starts (to Jan 31)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6821057970",
+   "date": "2027-01-01",
+   "title": "New Year Brew event starts (to Jan 14)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6836989068",
+   "date": "2027-01-01",
+   "title": "Year-End Good Days event starts (to Jan 27)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6841112809",
+   "date": "2027-01-01",
+   "title": "New Year Mend event starts (to Jan 26)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6797896315",
+   "date": "2027-01-04",
+   "title": "New Year Pup Challenge event starts (to Feb 1)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6830660705",
+   "date": "2027-01-14",
+   "title": "Winter Time Trials event starts (to Feb 11)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2027-01-15",
+   "title": "Binary Stars event starts (to Feb 14)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6821057970",
+   "date": "2027-01-15",
+   "title": "Love Potion event starts (to Feb 14)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6836925909",
+   "date": "2027-01-20",
+   "title": "Hearts Tour event starts (to Feb 17)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6823629432",
+   "date": "2027-01-25",
+   "title": "Tailgate Cook-Off event starts (to Feb 15)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6836989068",
+   "date": "2027-01-27",
+   "title": "Lunar New Year event starts (to Feb 24)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6841112809",
+   "date": "2027-01-27",
+   "title": "Lunar New Year event starts (to Feb 24)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6773501518",
+   "date": "2027-01-28",
+   "title": "Date Night Tiers event starts (to Feb 15)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6832097718",
+   "date": "2027-02-01",
+   "title": "Keepsake Box event starts (to Feb 28)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6785576912",
+   "date": "2027-02-01",
+   "title": "Sweetheart Strolls event starts (to Feb 28)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6817339425",
+   "date": "2027-02-01",
+   "title": "Lanterns & Sweethearts event starts (to Feb 22)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6797896315",
+   "date": "2027-02-01",
+   "title": "Puppy Love Challenge event starts (to Feb 28)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6830660705",
+   "date": "2027-02-12",
+   "title": "Cherry Blossom Cup event starts (to Mar 13)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": "6784340038",
+   "date": "2027-02-15",
+   "title": "Comet Chase event starts (to Mar 17)",
+   "who": "auto",
+   "status": "todo"
+  },
+  {
+   "app": null,
+   "date": null,
+   "title": "New Android ports, tests and builds are paused; live and already-submitted Play apps continue",
+   "who": "you",
+   "status": "blocked"
   }
- ]
+ ],
+ "playNotes": {
+  "6784340038": "Production access applied Dec 22",
+  "6830660705": "Production access applied Dec 22",
+  "6836925909": "Production access applied Dec 22"
+ }
 }
