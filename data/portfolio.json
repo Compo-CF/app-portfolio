@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:52:53+00:00",
+ "generated": "2026-12-22T02:52:33+00:00",
  "admob": {
   "2026-06-03": 0.0,
   "2026-06-04": 0.0,
@@ -200,7 +200,7 @@
   "2026-12-18": 0.54,
   "2026-12-19": 0.55,
   "2026-12-20": 0.44,
-  "2026-12-21": 0.14
+  "2026-12-21": 0.41
  },
  "admobUnlinked": {
   "Cosmica: Idle Universe": {
@@ -218,7 +218,7 @@
    "2026-12-18": 0.01,
    "2026-12-19": 0.05,
    "2026-12-20": 0.01,
-   "2026-12-21": 0.01
+   "2026-12-21": 0.02
   },
   "Ghostline Android": {
    "2026-12-12": 0.01
@@ -1349,7 +1349,7 @@
     "2026-12-18": 0.0,
     "2026-12-19": 0.0,
     "2026-12-20": 0.0,
-    "2026-12-21": 0.01
+    "2026-12-21": 0.02
    },
    "adStats": {
     "2026-08-10": {
@@ -2003,9 +2003,9 @@
      "imp": 4
     },
     "2026-12-21": {
-     "req": 10,
-     "matched": 10,
-     "imp": 10
+     "req": 25,
+     "matched": 25,
+     "imp": 24
     }
    },
    "usage": {
@@ -3115,6 +3115,14 @@
       "avg": 4.92,
       "count": 12
      }
+    },
+    "2026-12-22": {
+     "avg": 4.92,
+     "count": 12,
+     "us": {
+      "avg": 4.92,
+      "count": 12
+     }
     }
    },
    "reviewRating": {
@@ -3454,6 +3462,10 @@
      "count": 7
     },
     "2026-12-21": {
+     "avg": 5.0,
+     "count": 7
+    },
+    "2026-12-22": {
      "avg": 5.0,
      "count": 7
     }
@@ -4609,7 +4621,7 @@
     "2026-12-18": 0.49,
     "2026-12-19": 0.39,
     "2026-12-20": 0.42,
-    "2026-12-21": 0.11
+    "2026-12-21": 0.37
    },
    "adStats": {
     "2026-08-10": {
@@ -5278,9 +5290,9 @@
      "imp": 299
     },
     "2026-12-21": {
-     "req": 247,
-     "matched": 247,
-     "imp": 107
+     "req": 596,
+     "matched": 584,
+     "imp": 268
     }
    },
    "usage": {
@@ -7306,6 +7318,14 @@
       "avg": 4.29,
       "count": 21
      }
+    },
+    "2026-12-22": {
+     "avg": 4.19,
+     "count": 43,
+     "us": {
+      "avg": 4.29,
+      "count": 21
+     }
     }
    },
    "reviewRating": {
@@ -7645,6 +7665,10 @@
      "count": 10
     },
     "2026-12-21": {
+     "avg": 3.9,
+     "count": 10
+    },
+    "2026-12-22": {
      "avg": 3.9,
      "count": 10
     }
@@ -10851,6 +10875,14 @@
       "avg": 4.6,
       "count": 10
      }
+    },
+    "2026-12-22": {
+     "avg": 4.6,
+     "count": 10,
+     "us": {
+      "avg": 4.6,
+      "count": 10
+     }
     }
    },
    "reviewRating": null,
@@ -12832,7 +12864,8 @@
     "2026-12-17": 0.0,
     "2026-12-18": 0.0,
     "2026-12-19": 0.0,
-    "2026-12-20": 0.0
+    "2026-12-20": 0.0,
+    "2026-12-21": 0.01
    },
    "adStats": {
     "2026-08-10": {
@@ -13189,6 +13222,11 @@
      "req": 3,
      "matched": 3,
      "imp": 1
+    },
+    "2026-12-21": {
+     "req": 5,
+     "matched": 5,
+     "imp": 3
     }
    },
    "usage": {
@@ -14382,6 +14420,14 @@
       "avg": 1.0,
       "count": 1
      }
+    },
+    "2026-12-22": {
+     "avg": 1.0,
+     "count": 1,
+     "us": {
+      "avg": 1.0,
+      "count": 1
+     }
     }
    },
    "reviewRating": {
@@ -14617,6 +14663,10 @@
      "count": 1
     },
     "2026-12-21": {
+     "avg": 1.0,
+     "count": 1
+    },
+    "2026-12-22": {
      "avg": 1.0,
      "count": 1
     }
@@ -15290,6 +15340,11 @@
      "req": 3,
      "matched": 3,
      "imp": 1
+    },
+    "2026-12-21": {
+     "req": 4,
+     "matched": 4,
+     "imp": 2
     }
    },
    "usage": {
@@ -15525,7 +15580,7 @@
    "versions": [
     {
      "version": "1.2.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -16012,7 +16067,7 @@
    "versions": [
     {
      "version": "1.2.3",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -16325,7 +16380,7 @@
    "versions": [
     {
      "version": "1.1.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -17245,6 +17300,11 @@
      "avg": 5.0,
      "count": 1,
      "us": null
+    },
+    "2026-12-22": {
+     "avg": 5.0,
+     "count": 1,
+     "us": null
     }
    },
    "reviewRating": null,
@@ -17253,7 +17313,7 @@
    "versions": [
     {
      "version": "1.0.11",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -18009,7 +18069,13 @@
    "iaps": 16,
    "iapUnits": {},
    "ads": {},
-   "adStats": {},
+   "adStats": {
+    "2026-12-18": {
+     "req": 12,
+     "matched": 0,
+     "imp": 0
+    }
+   },
    "usage": {
     "impressions": {
      "2026-12-17": 2,
@@ -19165,7 +19231,7 @@
    "versions": [
     {
      "version": "1.1.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -19262,8 +19328,21 @@
    "revenue": {},
    "iaps": 9,
    "iapUnits": {},
-   "ads": {},
-   "adStats": {},
+   "ads": {
+    "2026-12-21": 0.0
+   },
+   "adStats": {
+    "2026-12-08": {
+     "req": 36,
+     "matched": 0,
+     "imp": 0
+    },
+    "2026-12-21": {
+     "req": 39,
+     "matched": 3,
+     "imp": 1
+    }
+   },
    "usage": {},
    "countries": {},
    "android": null,
@@ -19275,7 +19354,7 @@
    "versions": [
     {
      "version": "1.0.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -19462,8 +19541,21 @@
    "revenue": {},
    "iaps": 9,
    "iapUnits": {},
-   "ads": {},
-   "adStats": {},
+   "ads": {
+    "2026-12-21": 0.0
+   },
+   "adStats": {
+    "2026-12-08": {
+     "req": 12,
+     "matched": 0,
+     "imp": 0
+    },
+    "2026-12-21": {
+     "req": 3,
+     "matched": 3,
+     "imp": 1
+    }
+   },
    "usage": {},
    "countries": {},
    "android": null,
@@ -19475,7 +19567,7 @@
    "versions": [
     {
      "version": "1.0.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
@@ -19536,7 +19628,13 @@
    "iaps": 18,
    "iapUnits": {},
    "ads": {},
-   "adStats": {},
+   "adStats": {
+    "2026-12-21": {
+     "req": 72,
+     "matched": 0,
+     "imp": 0
+    }
+   },
    "usage": {},
    "countries": {},
    "android": null,
@@ -19548,7 +19646,7 @@
    "versions": [
     {
      "version": "1.0.1",
-     "state": "WAITING_FOR_REVIEW",
+     "state": "READY_FOR_SALE",
      "created": "2026-12-21"
     },
     {
