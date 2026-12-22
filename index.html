@@ -3069,6 +3069,31 @@ function load() {
     });
 }
 
+/** Reload when a newer copy of the page has been published.
+ *
+ *  Every tab reads its own file, once, when the page opens, so a tab left open
+ *  overnight went on showing yesterday's review states. Pages stamps the whole
+ *  site with one Last-Modified per deploy, so one HEAD covers data, roadmap
+ *  and code alike. At most one reload per deploy: if a cache hands back the
+ *  old page anyway, that must not become a loop.
+ *  Returns true when a reload is under way.
+ */
+const SEEN_KEY = "portfolio.reloadedFor";
+async function reloadIfNewer() {
+  try {
+    const r = await fetch(`index.html?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+    const stamp = r.ok ? Date.parse(r.headers.get("last-modified")) : NaN;
+    if (!(stamp > Date.parse(document.lastModified))) return false;
+    if (sessionStorage.getItem(SEEN_KEY) === String(stamp)) return false;
+    sessionStorage.setItem(SEEN_KEY, String(stamp));
+    location.reload();
+    return true;
+  } catch { return false; }          // offline or storage blocked: keep the page as is
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) reloadIfNewer(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) reloadIfNewer(); });
+setInterval(() => { if (!document.hidden) reloadIfNewer(); }, 5 * 60 * 1000);
+
 /** The Refresh button.
  *
  *  It pulls the newest **committed** data and redraws — it does not run the
@@ -3093,6 +3118,7 @@ function wireRefresh() {
     button.textContent = "Checking…";
     if (note) note.textContent = "";
     try {
+      if (await reloadIfNewer()) return;   // redraws every tab, Pipeline included
       const fresh = await load();
       render(fresh);
       // render() rewrites #generated, so the button and its note have to be
