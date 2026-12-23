@@ -1249,22 +1249,64 @@
   },
   {
    "app": "6784340038",
-   "date": "2026-12-29",
-   "title": "Android: Google's decision on production access",
+   "date": "2026-12-23",
+   "title": "Android: production access granted",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-23",
+   "title": "Android: first production release submitted to Google Play",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-30",
+   "title": "Android: Google Play review, goes live on approval",
    "who": "google",
    "status": "todo"
   },
   {
    "app": "6830660705",
-   "date": "2026-12-29",
-   "title": "Android: Google's decision on production access",
+   "date": "2026-12-23",
+   "title": "Android: production access granted",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-23",
+   "title": "Android: first production release submitted to Google Play",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-30",
+   "title": "Android: Google Play review, goes live on approval",
    "who": "google",
    "status": "todo"
   },
   {
    "app": "6836925909",
-   "date": "2026-12-29",
-   "title": "Android: Google's decision on production access",
+   "date": "2026-12-23",
+   "title": "Android: production access granted",
+   "who": "google",
+   "status": "done"
+  },
+  {
+   "app": "6836925909",
+   "date": "2026-12-23",
+   "title": "Android: first production release submitted to Google Play",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6836925909",
+   "date": "2026-12-30",
+   "title": "Android: Google Play review, goes live on approval",
    "who": "google",
    "status": "todo"
   },
