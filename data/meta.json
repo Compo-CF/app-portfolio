@@ -1,0 +1,75 @@
+{
+  "_about": "Meta (Facebook/Instagram) ad readings, copied by hand from Ads Manager: no Meta ads token is wired. Update the campaign in place at every readout, set read, and keep the matching line in data/paid.json in step. days = per-day delivery in the ad account's time zone. If a test is paused early, add stopped (date). A null result means Meta reported none. Keep account and campaign ids out: this page is public.",
+  "targets": {"scaleUnder": 0.5, "stopOver": 0.8},
+  "campaigns": [
+    {
+      "app": "6784340038",
+      "name": "Cosmica app-installs test",
+      "start": "2026-12-21", "end": "2026-12-28", "status": "Running",
+      "read": "2026-12-23T10:25:00-06:00",
+      "goal": "installs", "budget": 70, "country": "US",
+      "spend": 23.10, "impressions": 2137, "clicks": 114,
+      "installs": 61, "installsFrom": "Meta",
+      "days": [
+        {"day": "2026-12-21", "spend": 8.84, "impressions": 720, "clicks": 48, "installs": 22},
+        {"day": "2026-12-22", "spend": 11.33, "impressions": 1099, "clicks": 55, "installs": 35},
+        {"day": "2026-12-23", "spend": 2.93, "impressions": 318, "clicks": 11, "installs": 4, "partial": true}
+      ],
+      "platform": [
+        {"name": "Facebook", "spend": 16.01, "results": 39},
+        {"name": "Instagram", "spend": 7.08, "results": 22}
+      ],
+      "age": [
+        {"name": "18–24", "spend": 2.63, "results": 6},
+        {"name": "25–34", "spend": 8.44, "results": 22},
+        {"name": "35–44", "spend": 7.74, "results": 24},
+        {"name": "45–54", "spend": 3.04, "results": 6},
+        {"name": "55–64", "spend": 1.00, "results": 3},
+        {"name": "65+", "spend": 0.24, "results": null}
+      ],
+      "gender": [
+        {"name": "Men", "spend": 20.55, "results": 58},
+        {"name": "Women", "spend": 2.27, "results": 3},
+        {"name": "Not known", "spend": 0.27, "results": null}
+      ]
+    },
+    {
+      "app": "6784340038",
+      "name": "Cosmica traffic test",
+      "start": "2026-12-01", "end": "2026-12-07", "status": "Finished",
+      "read": "2026-12-23T10:45:00-06:00",
+      "goal": "clicks", "budget": 70, "country": "US",
+      "spend": 69.59, "impressions": 8108, "clicks": 358,
+      "installs": 53, "installsFrom": "Apple's campaign link",
+      "days": [
+        {"day": "2026-12-01", "spend": 8.74, "impressions": 802, "clicks": 42},
+        {"day": "2026-12-02", "spend": 14.30, "impressions": 1342, "clicks": 68},
+        {"day": "2026-12-03", "spend": 10.96, "impressions": 1304, "clicks": 47},
+        {"day": "2026-12-04", "spend": 11.27, "impressions": 1273, "clicks": 81},
+        {"day": "2026-12-05", "spend": 10.01, "impressions": 1367, "clicks": 54},
+        {"day": "2026-12-06", "spend": 10.25, "impressions": 1413, "clicks": 49},
+        {"day": "2026-12-07", "spend": 4.06, "impressions": 607, "clicks": 17}
+      ],
+      "platform": [
+        {"name": "Facebook", "spend": 26.64, "results": 158},
+        {"name": "Audience Network", "spend": 30.61, "results": 135},
+        {"name": "Instagram", "spend": 11.31, "results": 63},
+        {"name": "Threads", "spend": 0.97, "results": 2},
+        {"name": "Other", "spend": 0.06, "results": null}
+      ],
+      "age": [
+        {"name": "18–24", "spend": 8.29, "results": 50},
+        {"name": "25–34", "spend": 14.20, "results": 76},
+        {"name": "35–44", "spend": 10.93, "results": 42},
+        {"name": "45–54", "spend": 8.32, "results": 36},
+        {"name": "55–64", "spend": 9.77, "results": 58},
+        {"name": "65+", "spend": 18.08, "results": 96}
+      ],
+      "gender": [
+        {"name": "Men", "spend": 37.31, "results": 196},
+        {"name": "Women", "spend": 31.22, "results": 157},
+        {"name": "Not known", "spend": 1.06, "results": 5}
+      ]
+    }
+  ]
+}

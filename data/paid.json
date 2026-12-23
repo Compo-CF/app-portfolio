@@ -86,10 +86,10 @@
       "channel": "Meta",
       "name": "Cosmica Meta app-installs test",
       "start": "2026-12-21",
-      "end": "2026-12-22",
-      "spend": 10.66,
-      "installs": 27,
-      "note": "Running through Dec 28. Partial readout Dec 22, 6:53 AM CT: 884 impressions, $0.39 per install by Meta's count. Update at each readout."
+      "end": "2026-12-23",
+      "spend": 23.1,
+      "installs": 61,
+      "note": "Running through Dec 28. Readout Dec 23, 10:25 AM CT: 2,137 impressions, 114 link clicks, $0.38 per install by Meta's count. Daily detail in data/meta.json."
     }
   ]
 }

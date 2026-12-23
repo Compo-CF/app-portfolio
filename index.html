@@ -421,6 +421,8 @@
             aria-selected="false">Payments</button>
     <button role="tab" id="tab-subs" aria-controls="panel-subs"
             aria-selected="false">Subs</button>
+    <button role="tab" id="tab-metaads" aria-controls="panel-metaads"
+            aria-selected="false">Meta Ads</button>
     <button role="tab" id="tab-map" aria-controls="panel-map"
             aria-selected="false">Map</button>
     <button role="tab" id="tab-ratings" aria-controls="panel-ratings"
@@ -464,6 +466,10 @@
   </div>
   <div role="tabpanel" id="panel-subs" aria-labelledby="tab-subs" hidden>
     <div id="subs"></div>
+  </div>
+  <!-- Facebook and Instagram ad tests. meta.js. -->
+  <div role="tabpanel" id="panel-metaads" aria-labelledby="tab-metaads" hidden>
+    <div id="metaads"></div>
   </div>
   <div role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden>
     <div id="map"></div>
@@ -2973,6 +2979,7 @@ function render(d) {
   renderMap(d.apps);
   renderRatings(d.apps);
   if (typeof renderTrends === "function") renderTrends(d);
+  if (typeof renderMetaAds === "function") renderMetaAds();
 
   renderAppCards(d.apps);
 }
@@ -3165,6 +3172,7 @@ load()
 <script src="revenue.js"></script>
 <script src="trends.js"></script>
 <script src="subs.js"></script>
+<script src="meta.js"></script>
 <script src="pipeline.js"></script>
 </body>
 </html>
