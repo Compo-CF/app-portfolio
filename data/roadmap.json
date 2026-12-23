@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -1491,6 +1491,20 @@
    "title": "Google Play: compare installs before and after the new listings",
    "who": "auto",
    "status": "todo"
+  },
+  {
+   "app": "6844750655",
+   "date": "2026-12-23",
+   "title": "Fiber Tycoon 1.0.0 is live on the App Store",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6785576912",
+   "date": "2026-12-23",
+   "title": "Cosmica 4.1.2 (German + French in-game text) is live",
+   "who": "auto",
+   "status": "done"
   }
  ],
  "playNotes": {
