@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:17:56+00:00",
+ "generated": "2026-12-23T21:52:22+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -28,6 +28,12 @@
   "6830660705": {
    "package": "com.compofelice.ghostline",
    "tracks": {
+    "production": {
+     "name": "54 (1.0.9)",
+     "status": "completed",
+     "versionCode": "54",
+     "fraction": null
+    },
     "alpha": {
      "name": "1.0.9",
      "status": "completed",
@@ -166,6 +172,12 @@
   "6836925909": {
    "package": "com.compofelice.wanderdeck",
    "tracks": {
+    "production": {
+     "name": "40 (1.0.4)",
+     "status": "completed",
+     "versionCode": "40",
+     "fraction": null
+    },
     "alpha": {
      "name": "1.0.4",
      "status": "completed",
@@ -184,6 +196,12 @@
   "6784340038": {
    "package": "com.compofelice.cosmica",
    "tracks": {
+    "production": {
+     "name": "5 (4.1.0)",
+     "status": "completed",
+     "versionCode": "5",
+     "fraction": null
+    },
     "alpha": {
      "name": "4.1.0",
      "status": "completed",

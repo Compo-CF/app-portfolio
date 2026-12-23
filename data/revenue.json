@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T15:09:40Z",
+ "generated": "2026-12-23T21:52:13Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -1650,8 +1650,25 @@
    }
   ],
   "recentGross": {
-   "through": "2026-12-04",
-   "products": []
+   "through": "2026-12-23",
+   "products": [
+    {
+     "sku": "stier_plus_monthly",
+     "title": "S-Tier Plus (S-Tier Eats: Woodlands Dining)",
+     "kind": "Subscription",
+     "units": 1,
+     "currency": {
+      "USD": {
+       "2026-12-23": 2.99
+      }
+     },
+     "byDay": {
+      "2026-12-23": 1
+     },
+     "appId": "6773501518",
+     "app": "S-Tier Eats"
+    }
+   ]
   }
  }
 }
