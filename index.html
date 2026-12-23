@@ -111,6 +111,17 @@
   .stat i.trend.up{color:var(--good)}
   .stat i.trend.down{color:var(--bad)}
   .stat i.trend small{font-weight:400;color:var(--faint);font-size:11px}
+  /* Money Total: label first, then the running total, then what is new. */
+  .kpi b{margin-top:4px}
+  .kpi .added{color:var(--soft);font-size:12.5px;margin:3px 0 2px;
+              font-variant-numeric:tabular-nums}
+  .totals.inner{margin:14px 0 2px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+  .totals.inner .stat{background:var(--bg)}
+  @media (max-width:560px){
+    .totals.inner{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
+    .totals.inner .stat{padding:12px}
+    .kpi b{font-size:22px}
+  }
 
   /* ---- Trends tab: stock-market style charts (trends.js) ---- */
   .tcard{border-left-color:var(--line)}
@@ -285,15 +296,6 @@
      choropleth swatches, and a second .legend block later in this sheet
      silently restyled them from 11px squares into line dashes. Keys that
      mean different things get different names. */
-  .ckey{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;
-        margin-top:7px;font-size:11.5px;color:var(--soft)}
-  .ckey span{display:inline-flex;align-items:center;gap:5px}
-  .ckey i{width:13px;height:2.5px;border-radius:2px;display:inline-block}
-  .ckey b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
-  .ckey .out{color:var(--faint);font-variant-numeric:tabular-nums}
-  .curtog{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;
-          color:var(--soft);margin:0 2px 10px;cursor:pointer}
-  .curtog input{accent-color:var(--accent);cursor:pointer}
   .skey{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;
         margin-top:6px;font-size:12px;color:var(--soft)}
   .skey span{display:inline-flex;align-items:center;gap:5px}
@@ -449,7 +451,6 @@
   </div>
   <div role="tabpanel" id="panel-paycum" aria-labelledby="tab-paycum" hidden>
     <div id="paycummode"></div>
-    <div id="curtoggle"></div>
     <div id="paycum"></div>
   </div>
   <!-- The money that has actually moved, and the record behind it: the two
@@ -908,15 +909,6 @@ function daily(series, from, to, carry = false) {
   return out;
 }
 
-/** The two money charts: what has accumulated, and what is selling.
- *
- *  USD only on the cumulative line. Proceeds arrive in the currency of the
- *  region that bought, and adding won to dollars would produce a number with
- *  no meaning — so other currencies are named beside it rather than folded in.
- *
- *  Purchases are counted in units, not money, because they answer a different
- *  question: how many people bought, as against what it was worth.
- */
 /** One app's proceeds as dollars a day, foreign sales converted.
  *
  *  The sales report states proceeds in the customer's currency, so a single
@@ -959,53 +951,6 @@ function rawOn(apps, day) {
     for (const [cur, days] of Object.entries(app.revenue || {}))
       if (days[day]) by[cur] = (by[cur] || 0) + days[day];
   return by;
-}
-
-const HIDE_USD_KEY = "portfolio.hideUSD";
-
-const hidingUSD = () => {
-  try { return localStorage.getItem(HIDE_USD_KEY) === "1"; }
-  catch { return false; }
-};
-
-/** Drop the dollar from the currency charts, so the rest can be read.
- *
- *  USD is about 85% of proceeds, which on a shared linear axis presses the
- *  other seven lines flat against the baseline — true, and useless for seeing
- *  their shape. Removing one series rescales the axis to what is left.
- *
- *  Offered only when it would change something: an account taking dollars
- *  alone has nothing to reveal by hiding them, and a control that does
- *  nothing is worse than no control.
- */
-function renderCurrencyToggle(data) {
-  const host = $("#curtoggle");
-  if (!host) return;
-  const seen = new Set();
-  for (const app of data.apps || [])
-    for (const cur of Object.keys(app.revenue || {})) seen.add(cur);
-  if (!seen.has("USD") || seen.size < 2) { host.innerHTML = ""; return; }
-
-  const on = hidingUSD();
-  host.innerHTML = `<label class="curtog"><input type="checkbox" ${on ? "checked" : ""}>`
-    + `Hide USD, to see the other currencies</label>`;
-  host.querySelector("input").addEventListener("change", (e) => {
-    try { localStorage.setItem(HIDE_USD_KEY, e.target.checked ? "1" : "0"); }
-    catch { /* ignore */ }
-    // Only the two views built from currency series need redrawing.
-    renderPayCumulative(DATA);
-  });
-}
-
-/** Every app's revenue folded into one revenue-shaped object, so the
- *  portfolio-wide chart can use the same per-currency split as one app's. */
-function everyCurrency(apps) {
-  const out = {};
-  for (const app of apps)
-    for (const [cur, days] of Object.entries(app.revenue || {}))
-      for (const [day, v] of Object.entries(days))
-        (out[cur] = out[cur] || {})[day] = ((out[cur] || {})[day] || 0) + v;
-  return out;
 }
 
 /* ---- earned or received, the switch both money tabs share --------------- */
@@ -1251,104 +1196,112 @@ function renderPayDaily(data) {
   }).join("");
 }
 
-/* ---- Payments Cumulative: the Cumulative tab, in money ------------------ */
+/* ---- Money Total: running totals as KPIs, for everything and per app ---- */
+
+/** The period every trend on this tab compares. The Range buttons pick it;
+ *  "All" has nothing before it to compare against, so it reads as 30 days. */
+const kpiDays = () => (rangeDays() >= ALL ? 30 : rangeDays());
+
+/** One KPI: the total to date, what the latest period added, and an arrow
+ *  against the same number of days before it.
+ *
+ *  `end` is the last day this source has reported. Google files money monthly
+ *  and in arrears, so measuring it to today would show a collapse that is
+ *  only Google not having spoken yet. `minDays` keeps a monthly source from
+ *  being compared week to week, which would only show which week it filed. */
+function kpiTile(label, series, show, { end = DATA_END, note = "", minDays = 1 } = {}) {
+  const n = Math.max(kpiDays(), minDays);
+  const when = end && end < DATA_END ? `in the ${n} days to ${end}` : `in the last ${n} days`;
+  const trend = periodTrend(series, n, show, end)
+    || `<i class="trend">no earlier ${n} days to compare</i>`;
+  return `<div class="stat kpi"><span>${label}</span><b>${show(total(series))}</b>
+    <div class="added">${show(windowSum(series, n, end))} ${when}</div>${trend}${
+    note ? `<em>${note}</em>` : ""}</div>`;
+}
+
+/** Dollars and cents with thousands separators, for the big figures. */
+const usdK = (n) => "$" + n.toLocaleString("en-US",
+  { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** Google Play proceeds by day in dollars, for the apps given. */
+function playUSD(apps, fx) {
+  return combined(apps, (a) => {
+    const out = {};
+    for (const [cur, days] of Object.entries((a.android || {}).revenue || {}))
+      for (const [day, amt] of Object.entries(days)) {
+        const rate = cur === "USD" ? 1 : (fx[day] || {})[cur];
+        if (amt && rate !== undefined) out[day] = (out[day] || 0) + amt * rate;
+      }
+    return out;
+  });
+}
 
 function renderPayCumulative(data) {
   renderMoneyMode("#paycummode");
-  renderCurrencyToggle(data);
   const apps = data.apps || [];
   const host = $("#paycum");
   if (!host) return;
 
-  const [from, to] = moneyMode() === "received" ? receivedSpan(apps) : rangeSpan(apps);
-
   if (moneyMode() === "received") {
     const got = receivedSeries(data);
-    const paid = Object.keys(got).length;
-    const all = Object.values(got).reduce((x, v) => x + v, 0);
-    host.innerHTML = `
-      <div class="card">
-        <div class="head">
-          <div class="name">Everything received</div>
-          <div class="meta"><span class="money">${money2(all)}</span> paid out
-            to date, across ${paid} payment${paid === 1 ? "" : "s"}</div>
-        </div>
-        ${paid
-          ? chart(daily(got, from, to, true), ALL, money2)
-          : '<div class="empty">Nothing has been paid out yet.</div>'}
-      </div>` + NO_APP_SPLIT;
+    const days = Object.keys(got).sort();
+    const last = days[days.length - 1];
+    const today = new Date().toISOString().slice(0, 10);
+    const by = (who) => Object.fromEntries(confirmedOther(data)
+      .filter((d) => d.payer === who).map((d) => [d.date, d.amount]));
+    host.innerHTML = `<div class="totals">`
+      + kpiTile("Received to date", got, usdK, { end: today, minDays: 30,
+          note: `${days.length} payment${days.length === 1 ? "" : "s"}${last ? `, last on ${last}` : ""}` })
+      + [["From Apple", appleReceived(data)], ["From AdMob", by("ads")], ["From Google Play", by("play")]]
+          .filter(([, s]) => total(s) > 0)
+          .map(([label, s]) => kpiTile(label, s, usdK, { end: today, minDays: 30 })).join("")
+      + `</div>` + NO_APP_SPLIT;
     return;
   }
 
-  const usd = proceedsUSD(apps, data.fx).usd;
-  const units = combined(apps, (a) => a.iapUnits);
-  const earned = Object.values(usd).reduce((x, v) => x + v, 0);
-  const sold = Object.values(units).reduce((x, v) => x + v, 0);
+  const fx = data.fx || {};
+  const playEnd = (data.play || {}).revenueThrough || DATA_END;
 
-  // Listed as what the dollar figure is made of, not as money beside it.
-  // These used to be printed as "plus EUR 45.89", which was honest while the
-  // headline was USD-only and became double-counting the moment it was not.
-  const others = {};
-  for (const app of apps)
-    for (const [cur, days] of Object.entries(app.revenue || {}))
-      if (cur !== "USD")
-        others[cur] = (others[cur] || 0)
-          + Object.values(days).reduce((x, v) => x + v, 0);
+  /** The tiles for a set of apps. A source that never earned gets no tile. */
+  const tiles = (set, ads) => {
+    const store = proceedsUSD(set, fx).usd, units = combined(set, (a) => a.iapUnits);
+    const play = playUSD(set, fx);
+    const others = new Set(set.flatMap((a) => Object.keys(a.revenue || {})));
+    others.delete("USD");
+    return [
+      total(store) > 0 && kpiTile("App Store proceeds", store, usdK, { note: others.size
+        ? `includes ${others.size} other currenc${others.size === 1 ? "y" : "ies"}, converted at each day's ECB rate` : "" }),
+      total(ads) >= 0.005 && kpiTile("Ad income", ads, usdK, { note: "AdMob estimate" }),
+      total(play) > 0 && kpiTile("Google Play proceeds", play, usdK, { end: playEnd, minDays: 30, note: "reported monthly" }),
+      total(units) > 0 && kpiTile("Purchases", units, fmt, { note: "App Store in-app purchases and subscriptions" }),
+    ].filter(Boolean).join("");
+  };
 
-  const slots = currencySlots(apps, data.fx || {});
-  const earners = apps
-    .map((a) => ({ app: a, usd: proceedsUSD([a], data.fx).usd }))
-    .filter((e) => total(e.usd) > 0 || total(e.app.ads) > 0)
-    .sort((x, y) => (total(y.usd) + total(y.app.ads)) - (total(x.usd) + total(x.app.ads)));
+  // Ranked on everything the app has made; the sum only sets the order and is
+  // never printed, because the sources pay separately.
+  const ranked = apps
+    .map((app) => ({ app, html: tiles([app], app.ads || {}),
+      made: total(proceedsUSD([app], fx).usd) + total(app.ads) + total(playUSD([app], fx)) }))
+    .sort((x, y) => y.made - x.made);
+  const none = ranked.filter((e) => !e.html);
 
   host.innerHTML = `
-    <div class="card">
-      <div class="head">
-        <div class="name">Every app together</div>
-        <div class="meta"><span class="money">${earned.toFixed(2)} USD</span> to date${
-          Object.keys(others).length
-            ? ` <span class="conv">including ` + Object.entries(others)
-                .map(([c, v]) => `${v.toLocaleString()} ${c}`)
-                .join(", ") + `, converted at the ECB rate for each day</span>`
-            : ""}</div>
-      </div>
-      ${multiChart(
-          currencySeries({ revenue: everyCurrency(apps) }, data.fx || {}, slots),
-          from, to)}
-    </div>
-    <div class="card">
-      <div class="head">
-        <div class="name">In-app purchases</div>
-        <div class="meta"><b>${fmt(sold)}</b> bought across the portfolio</div>
-      </div>
-      ${chart(daily(units, from, to, true), ALL)}
-    </div>
-    ${adsCard(data, from, to)}
-    ${earners.length ? '<div class="section">By app</div>' : ""}
-    ${earners.map(({ app, usd: appUsd }) => {
-      const other = Object.entries(app.revenue || {}).filter(([c]) => c !== "USD");
-      return `
+    <div class="section">All apps</div>
+    <div class="totals">${tiles(apps, data.admob || {})
+      || '<div class="empty">No app has taken a payment yet.</div>'}</div>
+    <div class="section">By app</div>
+    ${ranked.filter((e) => e.html).map(({ app, html }) => `
       <div class="card">
-        <div class="head">
-          <div class="name"><a href="${app.url}" rel="noopener">${app.name}</a></div>
-          <div class="meta">
-            <span class="money">${total(appUsd).toFixed(2)} USD</span>${
-              // Inside the figure, not beside it. Printed as a second money
-              // value it reads as more money on top of the dollars, which is
-              // exactly what it stopped being once the total was converted.
-              other.length
-                ? ` <span class="conv">incl. ` + other.map(([c, days]) =>
-                    `${total(days).toLocaleString()} ${c}`).join(", ") + `</span>`
-                : ""}
-            ${app.iapUnits ? ` · <b>${fmt(total(app.iapUnits))}</b> purchases` : ""}
-            ${total(app.ads) > 0 ? ` · ads <span class="money">${total(app.ads).toFixed(2)} USD</span> (AdMob estimate, not in the figure before it)` : ""}
-          </div>
-        </div>
-        ${total(appUsd) > 0 ? multiChart(currencySeries(app, DATA.fx || {}, slots), from, to) : ""}
-        ${total(app.ads) > 0 ? `<div class="meta" style="margin:6px 0 2px">Ad income to date, AdMob estimate</div>`
-                               + chart(daily(app.ads, from, to, true), ALL, money0) : ""}
-      </div>`;
-    }).join("")}`;
+        <div class="head"><div class="name"><a href="${app.url}" rel="noopener">${app.name}</a></div></div>
+        <div class="totals inner">${html}</div>
+      </div>`).join("")}
+    ${none.length ? `<div class="caveat"><b>Nothing earned yet, or less than a cent:</b>
+      ${none.map((e) => e.app.name).join(", ")}.</div>` : ""}
+    <div class="caveat">Large figures are totals to date. Arrows compare the last ${kpiDays()} days
+      with the ${kpiDays()} days before them; the Range buttons change that period. App Store, AdMob
+      and Google Play are shown side by side and not added, because each pays separately. Ad income
+      for all apps includes a small amount AdMob has not tied to an app here, so it is slightly
+      more than the apps' own figures added up.</div>`;
 }
 
 // AdMob holds earnings until the balance passes this, then pays monthly.
@@ -2103,40 +2056,6 @@ function renderPayouts(data) {
 
 const money2 = (n) => "$" + n.toFixed(2);
 
-/** Ad income, which Apple's reports do not contain.
- *
- *  Kept apart from App Store proceeds rather than added to them. They are
- *  different money from different accounts, paid on different schedules, and
- *  a combined total would reconcile against neither statement.
- *
- *  Account-wide, because AdMob names apps its own way and a guessed mapping
- *  would credit one app's earnings to another.
- */
-function adsCard(data, from, to) {
-  const ads = data.admob || {};
-  const days = Object.keys(ads);
-  if (!days.length) {
-    return `<div class="card"><div class="head">
-        <div class="name">Ad income</div>
-        <div class="meta">not connected</div>
-      </div>
-      <div class="empty">AdMob is a separate account and is not wired up, so
-        the proceeds above are in-app purchases only. For apps carrying ads
-        that may be most of what they earn.</div>
-    </div>`;
-  }
-  const total = Object.values(ads).reduce((n, v) => n + v, 0);
-  return `
-    <div class="card">
-      <div class="head">
-        <div class="name">Ad income</div>
-        <div class="meta"><span class="money">${total.toFixed(2)} USD</span>
-          estimated, AdMob</div>
-      </div>
-      ${chart(daily(ads, from, to, true), ALL, money0)}
-    </div>`;
-}
-
 /* ---- the other three panels -------------------------------------------- */
 
 /** Cumulative installs, one card per app.
@@ -2221,175 +2140,6 @@ function playRun(installs, from, to, carry = true) {
   const last = days[days.length - 1];
   return last < from ? null
     : daily(installs, from, last < to ? last : to, carry);
-}
-
-/** Currency slots, fixed once for the whole portfolio.
- *
- *  Colour follows the currency, not its rank on the card being drawn. If the
- *  slot were assigned per app, euros would be orange on one card and green on
- *  the next, and filtering would repaint the survivors.
- *
- *  Eight slots is the cap the palette validates for. A ninth currency folds
- *  into "Other" rather than inventing a hue.
- */
-function currencySlots(apps, fx = {}) {
-  // Ranked by what each currency is WORTH, not by the size of its numbers.
-  // Ranking on native totals put won — 9,800 of them, about seven dollars —
-  // ahead of the dollar itself, which is the small-units trap in a new place.
-  const totals = {};
-  for (const app of apps)
-    for (const [cur, days] of Object.entries(app.revenue || {}))
-      for (const [day, v] of Object.entries(days)) {
-        if (!v) continue;
-        const rate = cur === "USD" ? 1 : (fx[day] || {})[cur];
-        if (rate === undefined) continue;
-        totals[cur] = (totals[cur] || 0) + v * rate;
-      }
-  // Ordered by lifetime take so the slot a currency gets is stable between
-  // renders, not by whatever this card happens to hold.
-  const order = Object.keys(totals).sort((a, b) => (totals[b] || 0) - (totals[a] || 0));
-  const slots = {};
-  order.forEach((cur, i) => { slots[cur] = i < 8 ? `var(--s${i + 1})` : "var(--faint)"; });
-  return slots;
-}
-
-/** One app's proceeds split by the currency they were taken in, each series
- *  converted to dollars so the lines share an axis honestly.
- *
- *  Native units would be unreadable: these run from KRW 9,800 down to CAD
- *  9.78, a factor of a thousand, and won alone would press every other line
- *  flat against the baseline. Converting first is what makes "which markets
- *  actually pay" a question the chart can answer.
- */
-function currencySeries(app, fx, slots) {
-  const out = [], hidden = [];
-  for (const [cur, days] of Object.entries(app.revenue || {})) {
-    const data = {};
-    for (const [day, amount] of Object.entries(days)) {
-      if (!amount) continue;
-      const rate = cur === "USD" ? 1 : (fx[day] || {})[cur];
-      if (rate === undefined) continue;
-      data[day] = (data[day] || 0) + amount * rate;
-    }
-    if (!Object.keys(data).length) continue;
-    if (cur === "USD" && hidingUSD()) {
-      hidden.push({ code: cur, total: Object.values(data).reduce((n, v) => n + v, 0) });
-      continue;
-    }
-    out.push({ code: cur, colour: slots[cur] || "var(--faint)", data });
-  }
-  // Biggest contributor drawn first so the legend reads in the order the eye
-  // meets the lines.
-  out.sort((a, b) =>
-    Object.values(b.data).reduce((n, v) => n + v, 0)
-    - Object.values(a.data).reduce((n, v) => n + v, 0));
-  // Carried alongside rather than dropped: a hidden currency still has to be
-  // accounted for, or the chart quietly understates what the app earned.
-  out.hidden = hidden;
-  return out;
-}
-
-/** A line per series on one shared axis, with a legend carrying the value.
- *
- *  Separate from chart() rather than bolted onto it: chart() draws one series
- *  with an area fill and optionally a second for Play, and widening it to N
- *  would have put every one of its nine call sites at risk for one new view.
- *
- *  No area fills — eight translucent fills stacked on each other read as mud.
- *  The legend states each currency and its total because three of the light
- *  hues sit under 3:1 on white, so identity must not rest on colour alone.
- */
-function multiChart(series, from, to, show = money0) {
-  if (!series.length) {
-    // An app that only ever took dollars has every series hidden by the
-    // toggle. It has not "taken nothing" — saying so contradicts the total
-    // printed inches above it on the same card.
-    const out = series.hidden || [];
-    return out.length
-      ? `<div class="meta">Only ${out.map((h) => `${h.code} ${money2(h.total)}`).join(", ")}`
-        + `, hidden by the toggle above.</div>`
-      : '<div class="meta">Nothing taken yet.</div>';
-  }
-
-  const runs = series.map((s) => ({ ...s, run: daily(s.data, from, to, true) }));
-  // `series.hidden` rides on the array itself, so it survives the map above
-  // only because that produces a new array — read it from the original.
-  const keys = Object.keys(runs[0].run).sort();
-  if (keys.length < 2) return '<div class="meta">Not enough history yet.</div>';
-
-  const peak = Math.max(...runs.flatMap((r) => Object.values(r.run)), 0);
-  const { step, max } = scaleFor(peak);
-  const W = 1000, H = 118, TOP = 10;
-  const x = (i) => (i / (keys.length - 1)) * W;
-  const y = (v) => H - (v / (max || 1)) * (H - TOP);
-  const pct = (v) => ((y(v) / H) * 100).toFixed(2);
-
-  const ticks = [];
-  for (let t = 0; t <= max + 1e-9; t += step) ticks.push(t);
-
-  // Same rule as the single-series charts: a figure on every day at a week,
-  // the newest one beyond that.
-  //
-  // With one difference these charts force. Eight cumulative series sit
-  // bunched in the bottom fifth of the plot — GBP through PHP span $74 to $3
-  // on an axis that has to reach $600 for USD — so labelling all of them
-  // would stack numbers on top of each other and read as mud. Labels are
-  // placed strongest-first and any that would land within 11px of one already
-  // placed is dropped. The legend carries every figure exactly, so nothing is
-  // lost by a label being skipped; what is gained is that the ones drawn can
-  // actually be read.
-  const everyPoint = keys.length <= 7;
-  const placed = [];
-  const labels = [];
-  const atX = everyPoint ? keys.map((_, i) => i) : [keys.length - 1];
-  for (const i of atX) {
-    const taken = [];
-    // runs is already ordered biggest-first, so the series most worth
-    // labelling claims its spot before the ones crowding the baseline.
-    for (const r of runs) {
-      const v = r.run[keys[i]] || 0;
-      if (!v) continue;
-      const top = y(v);
-      if (taken.some((t) => Math.abs(t - top) < 11)) continue;
-      taken.push(top);
-      const leftPct = (i / (keys.length - 1)) * 100;
-      const nudge = leftPct > 86 ? "translate(-100%,-150%)" : "translate(-50%,-150%)";
-      labels.push(`<span class="dlabel" style="left:${leftPct.toFixed(2)}%;`
-        + `top:${pct(v)}%;transform:${nudge};color:${r.colour}">${show(v)}</span>`);
-    }
-    placed.push(taken.length);
-  }
-
-  return `
-    <div class="plot">
-      <div class="yaxis">
-        ${ticks.map((t) => `<span style="top:${pct(t)}%">${show(t)}</span>`).join("")}
-      </div>
-      <div class="canvas">
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"
-             aria-label="Cumulative proceeds by currency, ${keys[0]} to ${keys[keys.length - 1]}, in US dollars.">
-          ${ticks.map((t) => `<line x1="0" y1="${y(t).toFixed(1)}" x2="${W}" y2="${y(t).toFixed(1)}"
-             stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"
-             opacity="${t === 0 ? 1 : 0.55}"/>`).join("")}
-          ${runs.map((r) => {
-            const d = keys.map((k, i) =>
-              `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r.run[k] || 0).toFixed(1)}`).join("");
-            return `<path d="${d}" fill="none" stroke="${r.colour}" stroke-width="2"
-                     vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
-          }).join("")}
-        </svg>
-        ${labels.join("")}
-      </div>
-    </div>
-    <div class="axis"><span>${keys[0]}</span><span>${keys[keys.length - 1]}</span></div>
-    <div class="ckey">${runs.map((r) => {
-      const end = r.run[keys[keys.length - 1]] || 0;
-      return `<span><i style="background:${r.colour}"></i>${r.code} <b>${money2(end)}</b></span>`;
-    }).join("")}
-      ${(series.hidden || []).map((h) =>
-        `<span class="out">${h.code} ${money2(h.total)} hidden</span>`).join("")}
-      <span class="asof">converted at the ECB rate for each day</span>
-    </div>`;
 }
 
 /** Every review, newest first, across every app.
