@@ -6,31 +6,32 @@
       "app": "6784340038",
       "name": "Cosmica app-installs test",
       "start": "2026-12-21", "end": "2026-12-28", "status": "Running",
-      "read": "2026-12-23T10:25:00-06:00",
+      "read": "2026-12-24T14:00:00-06:00",
       "goal": "installs", "budget": 70, "country": "US",
-      "spend": 23.10, "impressions": 2137, "clicks": 114,
-      "installs": 61, "installsFrom": "Meta",
+      "spend": 32.73, "impressions": 3261, "clicks": 148,
+      "installs": 85, "installsFrom": "Meta",
       "days": [
         {"day": "2026-12-21", "spend": 8.84, "impressions": 720, "clicks": 48, "installs": 22},
-        {"day": "2026-12-22", "spend": 11.33, "impressions": 1099, "clicks": 55, "installs": 35},
-        {"day": "2026-12-23", "spend": 2.93, "impressions": 318, "clicks": 11, "installs": 4, "partial": true}
+        {"day": "2026-12-22", "spend": 11.36, "impressions": 1103, "clicks": 55, "installs": 35},
+        {"day": "2026-12-23", "spend": 8.75, "impressions": 984, "clicks": 33, "installs": 17},
+        {"day": "2026-12-24", "spend": 3.78, "impressions": 454, "clicks": 12, "installs": 11, "partial": true}
       ],
       "platform": [
-        {"name": "Facebook", "spend": 16.01, "results": 39},
-        {"name": "Instagram", "spend": 7.08, "results": 22}
+        {"name": "Facebook", "spend": 21.09, "results": 51},
+        {"name": "Instagram", "spend": 11.63, "results": 34}
       ],
       "age": [
-        {"name": "18–24", "spend": 2.63, "results": 6},
-        {"name": "25–34", "spend": 8.44, "results": 22},
-        {"name": "35–44", "spend": 7.74, "results": 24},
-        {"name": "45–54", "spend": 3.04, "results": 6},
-        {"name": "55–64", "spend": 1.00, "results": 3},
-        {"name": "65+", "spend": 0.24, "results": null}
+        {"name": "18–24", "spend": 4.40, "results": 12},
+        {"name": "25–34", "spend": 12.27, "results": 30},
+        {"name": "35–44", "spend": 10.58, "results": 33},
+        {"name": "45–54", "spend": 3.92, "results": 7},
+        {"name": "55–64", "spend": 1.25, "results": 3},
+        {"name": "65+", "spend": 0.31, "results": null}
       ],
       "gender": [
-        {"name": "Men", "spend": 20.55, "results": 58},
-        {"name": "Women", "spend": 2.27, "results": 3},
-        {"name": "Not known", "spend": 0.27, "results": null}
+        {"name": "Men", "spend": 29.69, "results": 82},
+        {"name": "Women", "spend": 2.65, "results": 3},
+        {"name": "Not known", "spend": 0.39, "results": null}
       ]
     },
     {
