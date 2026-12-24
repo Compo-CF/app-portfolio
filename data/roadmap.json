@@ -1207,10 +1207,10 @@
   },
   {
    "app": "6844750655",
-   "date": "2026-12-29",
-   "title": "1.0.0 App Review decision; then link AdMob to its store listing",
+   "date": "2026-12-24",
+   "title": "1.0.0 LIVE; AdMob linked and approved",
    "who": "apple",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6836013729",
@@ -1224,14 +1224,14 @@
    "date": "2026-12-23",
    "title": "Finish AdMob setup for the Android app now that it is live on Google Play",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": null,
    "date": "2026-12-23",
    "title": "Recheck AdMob app-ads.txt verification for the four newly linked games",
    "who": "auto",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6784340038",
@@ -1547,6 +1547,48 @@
    "title": "Cosmica 4.1.2 (German + French in-game text) is live",
    "who": "auto",
    "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-24",
+   "title": "Android: linked to Google Play in AdMob",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6784340038",
+   "date": "2026-12-28",
+   "title": "Android: AdMob review finishes, full ad serving starts",
+   "who": "google",
+   "status": "todo"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-24",
+   "title": "Android: linked to Google Play in AdMob",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6830660705",
+   "date": "2026-12-28",
+   "title": "Android: AdMob review finishes, full ad serving starts",
+   "who": "google",
+   "status": "todo"
+  },
+  {
+   "app": "6836925909",
+   "date": "2026-12-24",
+   "title": "Android: linked to Google Play in AdMob",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6836925909",
+   "date": "2026-12-28",
+   "title": "Android: AdMob review finishes, full ad serving starts",
+   "who": "google",
+   "status": "todo"
   }
  ],
  "playNotes": {
