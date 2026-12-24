@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -1263,10 +1263,10 @@
   },
   {
    "app": "6784340038",
-   "date": "2026-12-30",
-   "title": "Android: Google Play review, goes live on approval",
+   "date": "2026-12-24",
+   "title": "Android: 1.x LIVE on Google Play production (full rollout)",
    "who": "google",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6830660705",
@@ -1284,10 +1284,10 @@
   },
   {
    "app": "6830660705",
-   "date": "2026-12-30",
-   "title": "Android: Google Play review, goes live on approval",
+   "date": "2026-12-24",
+   "title": "Android: 1.x LIVE on Google Play production (full rollout)",
    "who": "google",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6836925909",
@@ -1305,10 +1305,10 @@
   },
   {
    "app": "6836925909",
-   "date": "2026-12-30",
-   "title": "Android: Google Play review, goes live on approval",
+   "date": "2026-12-24",
+   "title": "Android: 1.x LIVE on Google Play production (full rollout)",
    "who": "google",
-   "status": "todo"
+   "status": "done"
   },
   {
    "app": "6784340038",
