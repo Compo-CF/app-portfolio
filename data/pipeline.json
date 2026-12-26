@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T17:37:50+00:00",
+ "generated": "2026-12-26T19:38:07+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -215,12 +215,12 @@
      "fraction": null
     }
    },
-   "error": "HttpError"
+   "unanswered": 0
   },
   "6836989068": {
    "package": "com.compofelice.tongshu",
    "tracks": {},
-   "error": "HttpError"
+   "error": "not on Play yet"
   },
   "6821057970": {
    "package": "com.compofelice.alchemica",
@@ -234,8 +234,15 @@
   },
   "6841112809": {
    "package": "com.compofelice.goldenmend",
-   "tracks": {},
-   "error": "HttpError"
+   "tracks": {
+    "internal": {
+     "name": "1.0.1",
+     "status": "completed",
+     "versionCode": "26",
+     "fraction": null
+    }
+   },
+   "unanswered": 0
   }
  },
  "ios": {
