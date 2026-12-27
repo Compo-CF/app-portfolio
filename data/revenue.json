@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T22:51:14Z",
+ "generated": "2026-12-27T14:34:09Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -1716,7 +1716,7 @@
    }
   ],
   "recentGross": {
-   "through": "2026-12-26",
+   "through": "2026-12-27",
    "products": [
     {
      "sku": "stier_plus_monthly",
@@ -1733,6 +1733,22 @@
      },
      "appId": "6773501518",
      "app": "S-Tier Eats"
+    },
+    {
+     "sku": "ultimate_bundle",
+     "title": "Ultimate Bundle (Cosmica: Idle Universe)",
+     "kind": "One-time product",
+     "units": 1,
+     "currency": {
+      "EUR": {
+       "2026-12-27": 11.76
+      }
+     },
+     "byDay": {
+      "2026-12-27": 1
+     },
+     "appId": "6784340038",
+     "app": "Cosmica"
     }
    ]
   }
