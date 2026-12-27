@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:34:09Z",
+ "generated": "2026-12-27T18:43:36Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -65,6 +65,10 @@
   },
   "2026-12-21": {
    "EUR": 1.070698
+  },
+  "2026-12-26": {
+   "CHF": 1.156337,
+   "EUR": 1.069496
   }
  },
  "periods": [
@@ -916,7 +920,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-25",
+  "through": "2026-12-26",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1689,6 +1693,58 @@
      "units": 4,
      "amount": 44.16,
      "usd": 44.16
+    }
+   ],
+   "2026-12-26": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Time Warp 24h",
+     "sku": "com.centricfiber.cosmica.timewarp_24h",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 4.28,
+     "usd": 4.58
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "CHF",
+     "units": 1,
+     "amount": 7.86,
+     "usd": 9.09
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 10.71,
+     "usd": 11.45
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 3,
+     "amount": 33.12,
+     "usd": 33.12
+    },
+    {
+     "appId": "6844750655",
+     "app": "Fiber Tycoon",
+     "product": "2x Boost 24h",
+     "sku": "com.compofelice.fibertycoon.boost_2x_24h",
+     "currency": "USD",
+     "units": 1,
+     "amount": 1.69,
+     "usd": 1.69
     }
    ]
   }
