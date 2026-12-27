@@ -5,9 +5,9 @@
     {
       "app": "6784340038",
       "name": "Cosmica app-installs test",
-      "start": "2026-12-21", "end": "2026-12-28", "status": "Running",
+      "start": "2026-12-21", "end": "2027-01-04", "status": "Running",
       "read": "2026-12-24T14:00:00-06:00",
-      "goal": "installs", "budget": 70, "country": "US",
+      "goal": "installs", "budget": 140, "country": "US",
       "spend": 32.73, "impressions": 3261, "clicks": 148,
       "installs": 85, "installsFrom": "Meta",
       "days": [

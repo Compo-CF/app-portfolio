@@ -89,7 +89,7 @@
       "end": "2026-12-24",
       "spend": 32.73,
       "installs": 85,
-      "note": "Running through Dec 28. Readout Dec 24, 2:00 PM CT: 3,261 impressions, 148 link clicks, $0.39 per install by Meta's count. Daily detail in data/meta.json."
+      "note": "Extended Dec 27: now runs through Jan 4. Readout Dec 24, 2:00 PM CT: 3,261 impressions, 148 link clicks, $0.39 per install by Meta's count. Daily detail in data/meta.json."
     }
   ]
 }
