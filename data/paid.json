@@ -86,10 +86,20 @@
       "channel": "Meta",
       "name": "Cosmica Meta app-installs test",
       "start": "2026-12-21",
-      "end": "2026-12-24",
-      "spend": 32.73,
-      "installs": 85,
-      "note": "Extended Dec 27: now runs through Jan 4. Readout Dec 24, 2:00 PM CT: 3,261 impressions, 148 link clicks, $0.39 per install by Meta's count. Daily detail in data/meta.json."
+      "end": "2026-12-27",
+      "spend": 68.51,
+      "installs": 157,
+      "note": "Runs through Jan 4 (budget $140). Readout Dec 28, 11:30 AM CT, data through Dec 27: $68.51, 157 installs, $0.44 each by Meta's count; Dec 27 alone $9.64 for 24 installs ($0.40). Impressions and clicks on the page are from the Dec 24 read. Daily detail in data/meta.json."
+    },
+    {
+      "app": "6844774332",
+      "channel": "Meta",
+      "name": "Hyperscale Meta app-installs test",
+      "start": "2026-12-28",
+      "end": "2027-01-04",
+      "spend": 0,
+      "installs": null,
+      "note": "Published Dec 28, lifetime budget $35, US only, 2 video ads. No delivery data yet."
     }
   ]
 }
