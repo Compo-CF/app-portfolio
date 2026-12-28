@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T15:09:41Z",
+ "generated": "2026-12-28T21:27:23Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -1909,14 +1909,18 @@
      "sku": "ultimate_bundle",
      "title": "Ultimate Bundle (Cosmica: Idle Universe)",
      "kind": "One-time product",
-     "units": 1,
+     "units": 2,
      "currency": {
       "EUR": {
        "2026-12-27": 11.76
+      },
+      "DKK": {
+       "2026-12-28": 87.2
       }
      },
      "byDay": {
-      "2026-12-27": 1
+      "2026-12-27": 1,
+      "2026-12-28": 1
      },
      "appId": "6784340038",
      "app": "Cosmica"
