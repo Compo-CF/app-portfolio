@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T13:21:54Z",
+ "generated": "2026-12-28T15:09:41Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -69,6 +69,9 @@
   "2026-12-26": {
    "CHF": 1.156337,
    "EUR": 1.069496
+  },
+  "2026-12-27": {
+   "DKK": 0.14308
   }
  },
  "periods": [
@@ -920,7 +923,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-26",
+  "through": "2026-12-27",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1745,6 +1748,118 @@
      "units": 1,
      "amount": 1.69,
      "usd": 1.69
+    }
+   ],
+   "2026-12-27": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Automation Core",
+     "sku": "com.centricfiber.cosmica.automation_core",
+     "currency": "USD",
+     "units": 1,
+     "amount": 3.39,
+     "usd": 3.39
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Deluxe Upgrade",
+     "sku": "com.centricfiber.cosmica.deluxe_upgrade",
+     "currency": "USD",
+     "units": 1,
+     "amount": 8.49,
+     "usd": 8.49
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "DKK",
+     "units": 1,
+     "amount": 19.72,
+     "usd": 2.82
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 3,
+     "amount": 7.62,
+     "usd": 7.62
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Large",
+     "sku": "com.centricfiber.cosmica.shards_pack_large",
+     "currency": "USD",
+     "units": 1,
+     "amount": 8.49,
+     "usd": 8.49
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Small",
+     "sku": "com.centricfiber.cosmica.shards_pack_small",
+     "currency": "USD",
+     "units": 4,
+     "amount": 6.76,
+     "usd": 6.76
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Stardust Doubler",
+     "sku": "com.centricfiber.cosmica.stardust_doubler",
+     "currency": "USD",
+     "units": 1,
+     "amount": 6.79,
+     "usd": 6.79
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Supporter Pack",
+     "sku": "com.centricfiber.cosmica.supporter",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 2,
+     "amount": 22.08,
+     "usd": 22.08
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
     }
    ]
   }
