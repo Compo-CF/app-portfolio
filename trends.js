@@ -260,7 +260,7 @@
           note: `All apps · Google reports ~a week late, through ${nice(playTo)}`,
           points: movingAvg(play, playFrom, playTo, firstKey(play)), show: count, per: "/day", minBase: 5 }) : "")
       + chart({ title: "Purchases", note: "In-app purchases and subscriptions, App Store",
-        points: movingAvg(units, from, to, DATA_START), show: count, per: "/day" }));
+        points: movingAvg(units, from, earlier(to, data.salesThrough), DATA_START), show: count, per: "/day" }));
 
     /* App Store funnel */
     const U = (k) => sumApps(apps, (a) => (a.usage || {})[k]);
@@ -360,16 +360,16 @@
     const ads = data.admob || {};
     add("money", "Money",
       chart({ title: "App Store earnings", note: "Proceeds after Apple's cut, USD",
-        points: movingAvg(earned, from, to, DATA_START), show: cash, per: "/day" })
+        points: movingAvg(earned, from, earlier(to, data.salesThrough), DATA_START), show: cash, per: "/day" })
       + chart({ title: "Average sale", note: "App Store earnings ÷ purchases (bundles and price changes show here)",
-        points: movingRatio(earned, units, from, to, DATA_START), show: cash, minBase: 1 })
-      // Monthly and in arrears: always a 30-day window, ending where Google's
-      // published months end, so an unpublished month is not drawn as $0.
+        points: movingRatio(earned, units, from, earlier(to, data.salesThrough), DATA_START), show: cash, minBase: 1 })
+      // Always a 30-day window, ending where Google's money data ends.
       + (Object.keys(playMoney).length ? chart({ title: "Google Play earnings",
-          note: `After Google's fee, USD · Google reports monthly, in arrears · 30-day average${
-            (data.play || {}).revenueThrough ? `, through ${nice((data.play || {}).revenueThrough)}` : ""}`,
+          note: `After Google's fee, USD · 30-day average${
+            (data.play || {}).moneyThrough ? `, through ${nice((data.play || {}).moneyThrough)}` : ""}${
+            (data.play || {}).recent ? ` · estimated since ${nice(data.play.revenueThrough)}` : ""}`,
           points: movingAvg(playMoney, later(from, firstKey(playMoney)),
-            earlier(to, (data.play || {}).revenueThrough || lastKey(playMoney)), firstKey(playMoney), 30),
+            earlier(to, (data.play || {}).moneyThrough || lastKey(playMoney)), firstKey(playMoney), 30),
           show: cash, per: "/day", smoothed: false }) : "")
       + (Object.keys(ads).length ? chart({ title: "Ad income", note: "AdMob estimate, all apps, kept apart from App Store",
           points: movingAvg(ads, later(from, firstKey(ads)), lastKey(ads), firstKey(ads)), show: cash, per: "/day" }) : ""));

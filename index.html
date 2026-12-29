@@ -460,6 +460,7 @@
   <div role="tabpanel" id="panel-payments" aria-labelledby="tab-payments" hidden>
     <div id="calendar"></div>
     <div id="deposits"></div>
+    <div id="playledger"></div>
     <div id="kpis"></div>
     <div id="settled"></div>
     <div class="section">Proceeds, by period and by app</div>
@@ -792,6 +793,8 @@ const sumLast = (series, days) =>
  *
  * Signed amounts, not percentages: from small bases a percentage is noise. */
 let DATA_START = null, DATA_END = null;
+// The last day Apple's sales reports cover: downloads can run a day further.
+let MONEY_END = null;
 const shiftDay = (d, n) =>
   new Date(Date.parse(d + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
 
@@ -1152,43 +1155,49 @@ function renderPayDaily(data) {
 
   const all = proceedsUSD(apps, data.fx).usd;
   const units = combined(apps, (a) => a.iapUnits);
+  const playAll = playUSD(apps, data.fx || {}), playEnd = (data.play || {}).moneyThrough || DATA_END;
   tiles.innerHTML =
-    stat("Earned, 7 days", money2(windowSum(all, 7)), "", periodTrend(all, 7, money2))
-    + stat("Earned, 30 days", money2(windowSum(all, 30)), "", periodTrend(all, 30, money2))
-    + stat("Earned, 365 days", money2(windowSum(all, 365)), "", periodTrend(all, 365, money2))
-    + stat("Purchases, 30 days", fmt(windowSum(units, 30)),
-           "in-app purchases and subscriptions", periodTrend(units, 30, fmt));
+    stat("App Store, 7 days", money2(windowSum(all, 7, MONEY_END)), "", periodTrend(all, 7, money2, MONEY_END))
+    + stat("App Store, 30 days", money2(windowSum(all, 30, MONEY_END)), "", periodTrend(all, 30, money2, MONEY_END))
+    + stat("App Store, 365 days", money2(windowSum(all, 365, MONEY_END)), "", periodTrend(all, 365, money2, MONEY_END))
+    + (total(playAll) > 0 ? stat("Google Play, 30 days", money2(windowSum(playAll, 30, playEnd)),
+        playEnd > ((data.play || {}).revenueThrough || "") ? "estimated until Google's monthly report" : "",
+        periodTrend(playAll, 30, money2, playEnd)) : "")
+    + stat("Purchases, 30 days", fmt(windowSum(units, 30, MONEY_END)),
+           "in-app purchases and subscriptions", periodTrend(units, 30, fmt, MONEY_END));
 
   // Only apps that have taken money, from purchases or from ads. Ad income is
   // per app since 2026-11-23 (AdMob's own store links, admob.earnings_by_app)
   // and is shown beside App Store proceeds, never added into them.
   const earners = apps
-    .map((a) => ({ app: a, usd: proceedsUSD([a], data.fx).usd, ads: a.ads || {} }))
-    .filter((e) => total(e.usd) > 0 || total(e.ads) > 0)
-    .sort((x, y) => (sumLast(y.usd, 30) + sumLast(y.ads, 30)) - (sumLast(x.usd, 30) + sumLast(x.ads, 30)));
+    .map((a) => ({ app: a, usd: proceedsUSD([a], data.fx).usd, ads: a.ads || {}, play: playUSD([a], data.fx || {}) }))
+    .filter((e) => total(e.usd) > 0 || total(e.ads) > 0 || total(e.play) > 0)
+    .sort((x, y) => (windowSum(y.usd, 30, MONEY_END) + windowSum(y.ads, 30)) - (windowSum(x.usd, 30, MONEY_END) + windowSum(x.ads, 30)));
 
   if (!earners.length) {
     host.innerHTML = '<div class="empty">No app has taken a payment yet.</div>';
     return;
   }
 
-  host.innerHTML = earners.map(({ app, usd, ads }) => {
+  host.innerHTML = earners.map(({ app, usd, ads, play }) => {
     const hasStore = total(usd) > 0, hasAds = total(ads) > 0;
     return `
       <div class="card">
         <div class="head">
           <div class="name"><a href="${app.url}" rel="noopener">${app.name}</a></div>
           <div class="meta">
-            App Store <span class="money">${money2(sumLast(usd, 30))}</span> in 30d ·
-            ${money2(sumLast(usd, 7))} in 7d${
+            App Store <span class="money">${money2(windowSum(usd, 30, MONEY_END))}</span> in 30d ·
+            ${money2(windowSum(usd, 7, MONEY_END))} in 7d${
               app.iapUnits && hasStore
-                ? ` · <b>${fmt(sumLast(app.iapUnits, 30))}</b> purchases in 30d`
+                ? ` · <b>${fmt(windowSum(app.iapUnits, 30, MONEY_END))}</b> purchases in 30d`
                 : ""}
-            · Ads <span class="money">${money2(sumLast(ads, 30))}</span> in 30d
+            · Ads <span class="money">${money2(windowSum(ads, 30))}</span> in 30d${
+              total(play) > 0 ? ` · Google Play <span class="money">${
+                money2(windowSum(play, 30, playEnd))}</span> in 30d` : ""}
             <span title="App Store: proceeds after the store's cut, foreign currencies converted at the European Central Bank rate for the day of each sale. Ads: AdMob's estimated earnings for this app, iOS and Android together. Shown side by side, not added: they are paid by different companies on different schedules.">· USD</span>
           </div>
         </div>
-        ${hasStore ? chart(daily(usd, from, to), rangeDays(), money2, releaseMarks(app),
+        ${hasStore || total(play) > 0 ? chart(daily(usd, from, to), rangeDays(), money2, releaseMarks(app),
                 playMoney(app, data.fx || {}, from, to), true) : ""}
         ${hasAds ? `<div class="meta" style="margin:6px 0 2px">Ad income, AdMob estimate</div>`
                    + chart(daily(ads, from, to), rangeDays(), money2, [], null, true) : ""}
@@ -1260,7 +1269,8 @@ function renderPayCumulative(data) {
   }
 
   const fx = data.fx || {};
-  const playEnd = (data.play || {}).revenueThrough || DATA_END;
+  const playEnd = (data.play || {}).moneyThrough || DATA_END;
+  const playFiled = (data.play || {}).revenueThrough;
 
   /** The tiles for a set of apps. A source that never earned gets no tile. */
   const tiles = (set, ads) => {
@@ -1269,11 +1279,12 @@ function renderPayCumulative(data) {
     const others = new Set(set.flatMap((a) => Object.keys(a.revenue || {})));
     others.delete("USD");
     return [
-      total(store) > 0 && kpiTile("App Store proceeds", store, usdK, { note: others.size
+      total(store) > 0 && kpiTile("App Store proceeds", store, usdK, { end: MONEY_END, note: others.size
         ? `includes ${others.size} other currenc${others.size === 1 ? "y" : "ies"}, converted at each day's ECB rate` : "" }),
       total(ads) >= 0.005 && kpiTile("Ad income", ads, usdK, { note: "AdMob estimate" }),
-      total(play) > 0 && kpiTile("Google Play proceeds", play, usdK, { end: playEnd, minDays: 30, note: "reported monthly" }),
-      total(units) > 0 && kpiTile("Purchases", units, fmt, { note: "App Store in-app purchases and subscriptions" }),
+      total(play) > 0 && kpiTile("Google Play proceeds", play, usdK, { end: playEnd, minDays: 30,
+        note: `after Google's fee${playFiled && playFiled < playEnd ? `; estimated since ${playFiled}` : ""}` }),
+      total(units) > 0 && kpiTile("Purchases", units, fmt, { end: MONEY_END, note: "App Store in-app purchases and subscriptions" }),
     ].filter(Boolean).join("");
   };
 
@@ -1319,22 +1330,19 @@ const ADMOB_THRESHOLD = 100;
  *  adds them would show today as a fraction of what it will be — and would
  *  keep doing so every day, at the right-hand edge where the eye goes first.
  *
- *  Apple's coverage comes from `downloads`, not from `revenue`: revenue rows
- *  exist only on days with a sale, so the newest revenue date says when money
- *  last arrived, not how far the reports run. Downloads has a row per day
- *  reported.
+ *  Apple's coverage is `salesThrough`, the newest sales report fetched. Not
+ *  the newest revenue row (those exist only on days with a sale), and not the
+ *  newest download, which App Analytics can deliver a day earlier.
  */
 function coverage(data) {
   const newest = (o) => { const k = Object.keys(o || {}).sort(); return k[k.length - 1] || null; };
   const dl = {};
   for (const a of data.apps || [])
     for (const day of Object.keys(a.downloads || {})) dl[day] = 1;
-  // Play earnings keep their own clock: monthly, published after the month
-  // ends, where installs are daily. So this is revenueThrough, not through -
-  // using the install coverage would mark the current month as reported and
-  // reinstate the very zero this replaced.
-  return { apple: newest(dl), ads: newest(data.admob),
-           play: (data.play || {}).revenueThrough || null };
+  // Play earnings keep their own clock, not the install feed's: Google's
+  // monthly report, then its daily sales report (addRecentPlay).
+  return { apple: data.salesThrough || newest(dl), ads: newest(data.admob),
+           play: (data.play || {}).moneyThrough || null };
 }
 
 // Which month the calendar is showing. Outside the render so paging back a
@@ -1413,6 +1421,7 @@ function renderCalendar(data) {
   const play = proceedsUSD(
     apps.map((a) => ({ revenue: (a.android || {}).revenue })), data.fx).usd;
   const through = coverage(data);
+  const playFiled = (data.play || {}).revenueThrough || "";
 
   const today = new Date().toISOString().slice(0, 10);
   const thisMonth = today.slice(0, 7);
@@ -1442,11 +1451,8 @@ function renderCalendar(data) {
     const reported = haveApple || haveAds || havePlay;
     const amount = (haveApple ? apple[d] || 0 : 0) + (haveAds ? ads[d] || 0 : 0)
                  + (havePlay ? play[d] || 0 : 0);
-    // Play is deliberately not part of this. The star means a feed that
-    // should have reported has not; Play's earnings are monthly and in
-    // arrears by design, so including it would star every day of the
-    // current month, for ever, and the marker would stop meaning
-    // anything on the days Apple or AdMob really are late.
+    // Play is not part of this: its sales report can trail by a day or two,
+    // and the marker is for days Apple or AdMob really are late.
     const partial = reported && !(haveApple && haveAds);
     if (reported) monthTotal += amount;
     if (partial) anyPartial = true;
@@ -1474,8 +1480,9 @@ function renderCalendar(data) {
                 : "";
             })()
           + `, AdMob ${haveAds ? money2(ads[d] || 0) : "not reported yet"}`
-          + `, Google Play ${havePlay ? money2(play[d] || 0)
-              : "not reported yet (Google files earnings monthly, in arrears)"}`
+          + `, Google Play ${havePlay ? money2(play[d] || 0) + (play[d] && d > playFiled
+              ? " (estimate until Google's monthly report)" : "")
+              : "not reported yet"}`
           + `; ${money2(amount)} in total`;
 
     // Three figures, one per source, rather than a single total. A total
@@ -1496,7 +1503,8 @@ function renderCalendar(data) {
       ["play", havePlay ? play[d] || 0 : null],
     ];
     const rows = src.map(([k, v]) => `<span class="src ${k}">${
-      v === null ? "&ndash;" : v === 0 ? '<i>0</i>' : money2(v)}</span>`).join("");
+      v === null ? "&ndash;" : v === 0 ? '<i>0</i>'
+        : (k === "play" && d > playFiled ? "&asymp;" : "") + money2(v)}</span>`).join("");
 
     cells.push(`<div class="${cls}" title="${tip}">
       <span class="n">${n}${
@@ -1521,12 +1529,11 @@ function renderCalendar(data) {
       reads as one figure; hover a day to see what it was made of. Apple
       converts at its own rate, so these are estimates — the reconciliation
       below measures them against what Apple actually settled.
-      Play comes from Google's earnings reports, net of its fee. Those are
-      filed monthly and in arrears, so the current month shows a dash rather
-      than a zero until Google publishes it— earning nothing and not being
-      reported yet are different things.${
+      Play is after Google's fee. Google files its earnings once a month${
+        playFiled ? `, so far through ${playFiled}` : ""}; later days, marked &asymp;, are its
+      daily sales report less its 15% fee, until the monthly report replaces them.${
         anyMissing ? " A dash is a day no source has reported yet." : ""}${
-        anyPartial ? ' <span class="part">*</span> marks a day only one of App Store and AdMob has reported, so it will rise. Play is excluded from that mark, being monthly by design.' : ""}`,
+        anyPartial ? ' <span class="part">*</span> marks a day only one of App Store and AdMob has reported, so it will rise.' : ""}`,
   });
 
   host.querySelectorAll("[data-go]").forEach((b) =>
@@ -1727,7 +1734,7 @@ function deposits(data) {
 
   const play = proceedsUSD(
     (data.apps || []).map((a) => ({ revenue: (a.android || {}).revenue })), data.fx).usd;
-  const playThrough = (data.play || {}).revenueThrough;
+  const playThrough = (data.play || {}).moneyThrough;
   const gp = monthlyPayouts(play, playThrough,
     { min: PLAY_MIN_USD, payDay: 15, horizonYm: addMonths(horizonYm, 1), window: 30 });
   place(gp, "play");
@@ -1884,7 +1891,7 @@ function renderDeposits(data) {
       rest), AdMob (pays around the 21st of the month after its balance clears
       ${money2(ADMOB_THRESHOLD)}; balance now ${money2(adsBal)}) and Google Play (pays
       around the 15th of the next month once earnings clear ${money2(PLAY_MIN_USD)};
-      Play sales are reported through ${(data.play || {}).revenueThrough || "—"}).
+      Play sales are counted through ${(data.play || {}).moneyThrough || "—"}).
       All of them are rebuilt from the newest data on every daily refresh, and the
       calendar projects to ${meta.horizonEnd}.${rolling(meta.ads, "AdMob", ADMOB_THRESHOLD)}${rolling(meta.play, "Google Play", PLAY_MIN_USD)}
       Periods run four or five weeks, so a five-week one steps over a whole calendar
@@ -1977,9 +1984,10 @@ function renderPayouts(data) {
   const apps = data.apps || [];
   const appleDaily = proceedsUSD(apps, data.fx).usd;
   const adsDaily = data.admob || {};
-  const apple = byMonth(appleDaily), ads = byMonth(adsDaily);
+  const playDaily = playUSD(apps, data.fx || {});
+  const apple = byMonth(appleDaily), ads = byMonth(adsDaily), play = byMonth(playDaily);
 
-  const months = [...new Set([...Object.keys(apple), ...Object.keys(ads)])].sort();
+  const months = [...new Set([...Object.keys(apple), ...Object.keys(ads), ...Object.keys(play)])].sort();
   if (!months.length) { host.innerHTML = ""; return; }
 
   const thisMonth = new Date().toISOString().slice(0, 7);
@@ -1992,7 +2000,7 @@ function renderPayouts(data) {
   const recent = (series) => Object.entries(series)
     .filter(([d]) => daysSince(d) <= 90)
     .reduce((n, [, v]) => n + v, 0);
-  const perDay = (recent(appleDaily) + recent(adsDaily)) / 90;
+  const perDay = (recent(appleDaily) + recent(adsDaily) + recent(playDaily)) / 90;
 
   const adsEarned = admobBalance(data);       // since the last payment
   const adsPerMonth = recent(adsDaily) / 3;
@@ -2007,14 +2015,16 @@ function renderPayouts(data) {
   // like the rate itself. No arrow until there are 180 days of history.
   const today = new Date().toISOString().slice(0, 10);
   const merged = { ...appleDaily };
-  for (const [k, v] of Object.entries(adsDaily)) merged[k] = (merged[k] || 0) + v;
+  for (const s of [adsDaily, playDaily])
+    for (const [k, v] of Object.entries(s)) merged[k] = (merged[k] || 0) + v;
   const rateTrend = (scale) => {
     if (!DATA_START || shiftDay(today, -179) < DATA_START) return "";
     return trendTag(windowSum(merged, 90, today) / 90 * scale,
                     windowSum(merged, 90, shiftDay(today, -90)) / 90 * scale,
                     money2, "vs prior 90 days");
   };
-  const lastMonthTotal = (m) => (apple[m] || 0) + (ads[m] || 0);
+  const lastMonthTotal = (m) => (apple[m] || 0) + (ads[m] || 0) + (play[m] || 0);
+  const mcols = ' style="grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))"';
   const beforeFull = complete[complete.length - 2];
 
   host.innerHTML = `
@@ -2036,14 +2046,15 @@ function renderPayouts(data) {
 
     <div class="section">By month</div>
     <div class="months">
-      <div class="mrow head"><span>Month</span><span>App Store</span>
-        <span>AdMob</span><span>Total</span></div>
+      <div class="mrow head"${mcols}><span>Month</span><span>App Store</span>
+        <span>AdMob</span><span>Google Play</span><span>Total</span></div>
       ${months.slice().reverse().map((m) => `
-        <div class="mrow${m === thisMonth ? " partial" : ""}">
+        <div class="mrow${m === thisMonth ? " partial" : ""}"${mcols}>
           <span>${m}${m === thisMonth ? " <i>so far</i>" : ""}</span>
           <span>${money2(apple[m] || 0)}</span>
           <span>${money2(ads[m] || 0)}</span>
-          <b>${money2((apple[m] || 0) + (ads[m] || 0))}</b>
+          <span>${money2(play[m] || 0)}</span>
+          <b>${money2(lastMonthTotal(m))}</b>
         </div>`).join("")}
     </div>
     <div class="caveat">Estimates in USD, not deposits. Apple reports proceeds
@@ -2660,6 +2671,7 @@ function render(d) {
   // reach back past the first day fetched.
   DATA_START = dlDays[0] || null;
   DATA_END = covered || null;
+  MONEY_END = d.salesThrough || DATA_END;
 
   // Google is its own horizon, and a slower one. Play's install export is
   // published 3-7 days in arrears, so on any given day the Android figures
@@ -2823,7 +2835,30 @@ function load() {
     .then((r) => {
       if (!r.ok) throw new Error(`data/portfolio.json returned ${r.status}`);
       return r.json();
-    });
+    })
+    .then(addRecentPlay);
+}
+
+/** Google Play sales since its last monthly report, added to each app's Play
+ *  money so every screen counts them. An estimate (daily sales report, less
+ *  Google's 15%) for the days after play.revenueThrough only; Google's own
+ *  figures take over when the report lands. play.moneyThrough is how far the
+ *  two together reach. */
+function addRecentPlay(d) {
+  const p = d.play;
+  if (!p) return d;
+  const filed = p.revenueThrough || "", recent = p.recent || {};
+  p.moneyThrough = (recent.through || "") > filed ? recent.through : p.revenueThrough;
+  for (const a of d.apps || []) {
+    if (!a.android) continue;
+    for (const [cur, days] of Object.entries((recent.apps || {})[a.id] || {}))
+      for (const [day, amt] of Object.entries(days))
+        if (day > filed) {
+          const rev = a.android.revenue = a.android.revenue || {};
+          (rev[cur] = rev[cur] || {})[day] = amt;
+        }
+  }
+  return d;
 }
 
 /** Reload when a newer copy of the page has been published.
@@ -2923,6 +2958,7 @@ load()
 <script src="trends.js"></script>
 <script src="subs.js"></script>
 <script src="meta.js"></script>
+<script src="playledger.js"></script>
 <script src="pipeline.js"></script>
 </body>
 </html>

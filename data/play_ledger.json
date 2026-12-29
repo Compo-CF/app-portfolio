@@ -1,0 +1,5 @@
+{
+ "_note": "Google's own unpaid balance (Play Console > Payments profile > Transactions), read by hand as a cross-check on the daily estimate; no API carries it. PUBLIC FILE: never put bank or transfer references here. Shown on the Payments tab beside the estimate until the monthly earnings report covers asOf. 2026-12-29: feed x ECB rate x 85% = 26.29.",
+ "asOf": "2026-12-29",
+ "balance": 26.30
+}

@@ -628,6 +628,24 @@ def sales(after=None):
             "products": products}
 
 
+# Google keeps 15% of the first $1M a developer earns each year. Checked
+# 2026-12-29: four orders x ECB rate x 0.85 = $26.29, against $26.30 in Google's
+# own payments ledger.
+FEE = 0.15
+
+
+def recent_net(report):
+    """sales() after Google's fee: {app_id: {currency: {day: amount}}}."""
+    out = {}
+    for app_id, items in (report.get("products") or {}).items():
+        for item in items.values():
+            for cur, days in item["currency"].items():
+                held = out.setdefault(app_id, {}).setdefault(cur, {})
+                for day, gross in days.items():
+                    held[day] = round(held.get(day, 0.0) + gross * (1 - FEE), 4)
+    return out
+
+
 def _decodes(raw, enc):
     try:
         raw.decode(enc)

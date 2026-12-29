@@ -550,6 +550,30 @@ def main():
         # stall out of a run that simply had no credentials.
         play_feed = prev_play or None
 
+    # Sales since Google's last monthly earnings report, from its daily sales
+    # report less its fee. Kept apart from android[...]["revenue"], which holds
+    # only what Google reported, so the estimate can never outlive the report
+    # that replaces it. The page adds the two together.
+    if play_feed:
+        filed = play_feed.get("revenueThrough") or ""
+        try:
+            sold = play.sales(filed or None) or {}
+        except Exception as e:                       # noqa: BLE001
+            print(f"  play: recent sales unavailable ({type(e).__name__})")
+            sold = {}
+        if sold:
+            recent = {"through": sold.get("through"), "apps": play.recent_net(sold)}
+        else:
+            recent = prev_play.get("recent") or {}
+            recent = {"through": recent.get("through"), "apps": {
+                a: {c: {d: v for d, v in ds.items() if d > filed}
+                    for c, ds in by.items()}
+                for a, by in (recent.get("apps") or {}).items()}}
+        if (recent.get("through") or "") > filed:
+            play_feed["recent"] = recent
+        else:
+            play_feed.pop("recent", None)
+
     # Ad income, kept at the top level rather than per app: AdMob names apps
     # its own way and a guessed mapping would credit one app's earnings to
     # another. Merged onto what is committed, so a run without credentials
@@ -604,6 +628,15 @@ def main():
 
     today = date.today()
     fetched = 0
+    # The last day Apple's *sales* reports cover. Downloads can run a day
+    # further (App Analytics, below), and reading money coverage from them drew
+    # an unpublished day as a day that earned $0.
+    sales_through = ""
+    if OUT.exists():
+        try:
+            sales_through = json.loads(OUT.read_text(encoding="utf-8")).get("salesThrough") or ""
+        except ValueError:
+            pass
     for back in range(1, days + 1):
         day = today - timedelta(days=back)
         key = day.isoformat()
@@ -621,6 +654,7 @@ def main():
         if not counts:
             continue
         fetched += 1
+        sales_through = max(sales_through, key)
         money, sold = revenue_by_app(rows, sku_map)
         by_country = downloads_by_country(rows)
         for app_id, _ in APPS:
@@ -851,7 +885,9 @@ def main():
     # KRW...), not one USD sum, so the payout currencies need a rate too: the
     # ECB rate on the period's last day, borrowed from the prior working day
     # when that is a weekend.
-    wanted = fxrates.needed(apps)
+    wanted = fxrates.needed(apps + [
+        {"revenue": by} for by in
+        (((play_feed or {}).get("recent") or {}).get("apps") or {}).values()])
     for p in payouts:
         if p.get("currency") and p["currency"] != "USD" and p.get("amount"):
             wanted.setdefault(p["end"], set()).add(p["currency"])
@@ -929,6 +965,7 @@ def main():
     OUT.write_text(
         json.dumps({
             "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "salesThrough": sales_through or None,
             "admob": dict(sorted(ads.items())),
             "admobUnlinked": {k: dict(sorted(v.items())) for k, v in sorted(unlinked_ads.items())},
             "payouts": payouts,
