@@ -11,14 +11,14 @@
       "start": "2026-12-21",
       "end": "2027-01-04",
       "status": "Running",
-      "read": "2026-12-28T11:30:00-06:00",
+      "read": "2026-12-29T11:00:00-06:00",
       "goal": "installs",
       "budget": 140,
       "country": "US",
-      "spend": 68.51,
+      "spend": 80.48,
       "impressions": 3261,
       "clicks": 148,
-      "installs": 157,
+      "installs": 176,
       "installsFrom": "Meta",
       "days": [
         {
@@ -262,6 +262,22 @@
           "results": 5
         }
       ]
+    },
+    {
+      "app": "6844774332",
+      "name": "Hyperscale app-installs test",
+      "start": "2026-12-28",
+      "end": "2027-01-04",
+      "status": "Running",
+      "read": "2026-12-29T11:00:00-06:00",
+      "goal": "installs",
+      "budget": 35,
+      "country": "US",
+      "spend": 4.89,
+      "impressions": null,
+      "clicks": null,
+      "installs": 28,
+      "installsFrom": "Meta"
     }
   ]
 }

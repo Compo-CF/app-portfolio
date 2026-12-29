@@ -86,20 +86,20 @@
       "channel": "Meta",
       "name": "Cosmica Meta app-installs test",
       "start": "2026-12-21",
-      "end": "2026-12-27",
-      "spend": 68.51,
-      "installs": 157,
-      "note": "Runs through Jan 4 (budget $140). Readout Dec 28, 11:30 AM CT, data through Dec 27: $68.51, 157 installs, $0.44 each by Meta's count; Dec 27 alone $9.64 for 24 installs ($0.40). Impressions and clicks on the page are from the Dec 24 read. Daily detail in data/meta.json."
+      "end": "2026-12-29",
+      "spend": 80.48,
+      "installs": 176,
+      "note": "Runs through Jan 4 (budget $140). Readout Dec 29, ~11 AM CT: $80.48, 176 installs, $0.46 each by Meta's count (since Dec 27 read: $11.97 for 19 installs, $0.63). Per-day, platform, age and gender detail in data/meta.json is from the Dec 28 read."
     },
     {
       "app": "6844774332",
       "channel": "Meta",
       "name": "Hyperscale Meta app-installs test",
       "start": "2026-12-28",
-      "end": "2027-01-04",
-      "spend": 0,
-      "installs": null,
-      "note": "Published Dec 28, lifetime budget $35, US only, 2 video ads. No delivery data yet."
+      "end": "2026-12-29",
+      "spend": 4.89,
+      "installs": 28,
+      "note": "Runs through Jan 4 (lifetime budget $35, US, 2 video ads). Readout Dec 29, ~11 AM CT: $4.89, 28 installs, $0.17 each by Meta's count, 453 reach. Pause rule (spend >= $17.50 and CPI > $0.80) not met."
     }
   ]
 }
