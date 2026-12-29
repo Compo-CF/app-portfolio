@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T21:27:23Z",
+ "generated": "2026-12-29T13:43:18Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -1887,7 +1887,7 @@
    }
   ],
   "recentGross": {
-   "through": "2026-12-28",
+   "through": "2026-12-29",
    "products": [
     {
      "sku": "stier_plus_monthly",
@@ -1921,6 +1921,22 @@
      "byDay": {
       "2026-12-27": 1,
       "2026-12-28": 1
+     },
+     "appId": "6784340038",
+     "app": "Cosmica"
+    },
+    {
+     "sku": "removeads",
+     "title": "Remove Ads (Cosmica: Idle Universe)",
+     "kind": "One-time product",
+     "units": 1,
+     "currency": {
+      "JPY": {
+       "2026-12-29": 473.0
+      }
+     },
+     "byDay": {
+      "2026-12-29": 1
      },
      "appId": "6784340038",
      "app": "Cosmica"
