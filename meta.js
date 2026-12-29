@@ -76,7 +76,7 @@
   function lift(app, c) {
     const dl = local(app, c.country), last = Object.keys(dl).sort().pop();
     if (!last) return null;
-    const days = c.days.filter((d) => !d.partial && d.day <= last);
+    const days = (c.days || []).filter((d) => !d.partial && !d.late && d.day <= last);
     if (!days.length) return null;
     const base = sum(dl, addDays(c.start, -7), addDays(c.start, -1)) / 7;
     const got = days.reduce((n, d) => n + (dl[d.day] || 0), 0);
@@ -85,6 +85,7 @@
   }
 
   function bars(title, rows, unit) {
+    if (!rows || !rows.length) return "";
     const top = Math.max(1, ...rows.map((r) => r.results || 0));
     return `<div class="ma-card"><h4>${title}</h4>
       <div class="ma-row head"><span></span><span></span><b>${unit}</b><span>each</span></div>
@@ -98,12 +99,16 @@
     if (!META || !data) return;
     const cs = [...META.campaigns].sort((a, b) => (a.start < b.start ? 1 : -1));
     const appOf = (c) => data.apps.find((a) => String(a.id) === c.app) || {};
-    const c = cs[0], app = appOf(c), w = worth(app, data, c.start), cpi = c.installs ? c.spend / c.installs : null;
     const T = META.targets;
+    // Every running test gets its own summary; with none running, the newest.
+    const heads = cs.filter((x) => x.status === "Running");
+    let html = "";
+    for (const c of heads.length ? heads : cs.slice(0, 1)) {
+    const app = appOf(c), w = worth(app, data, c.start), cpi = c.installs ? c.spend / c.installs : null;
     const read = new Date(c.read).toLocaleString("en-US",
       { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
 
-    let html = `<div class="ma-h">${esc(c.name)}<small>${esc(c.status)} · ${nice(c.start)}–${nice(c.end)} · Meta numbers read ${read} CT</small></div>
+    html += `<div class="ma-h">${esc(c.name)}<small>${esc(c.status)} · ${nice(c.start)}–${nice(c.end)} · Meta numbers read ${read} CT</small></div>
       <div class="totals">
         <div class="stat"><b>${money2(c.spend)}</b><span>Spent</span><em>of a ${money2(c.budget)} cap</em></div>
         <div class="stat"><b>${fmt(c.installs)}</b><span>Installs</span><em>counted by ${esc(c.installsFrom)}</em></div>
@@ -129,6 +134,7 @@
           days.map((d) => `<div class="${on.has(d) ? "on" : ""}" title="${nice(d)}: ${dl[d] || 0} downloads">${dl[d] || 0}<i style="height:${(dl[d] || 0) / top * 86}%"></i></div>`).join("")
         }</div><div class="ma-axis"><span>${nice(from)}</span><span>${nice(last)}</span></div></div>`;
     }
+    }
 
     // Side by side.
     const L = cs.map((x) => lift(appOf(x), x));
@@ -138,9 +144,9 @@
       ${line("Dates", (x) => `${nice(x.start)}–${nice(x.end)}`)}
       ${line("Meta was asked for", (x) => esc(x.goal))}
       ${line("Spent", (x) => money2(x.spend))}
-      ${line("Times shown", (x) => fmt(x.impressions))}
-      ${line("Link clicks", (x) => fmt(x.clicks))}
-      ${line("Clicks per 100 views", (x) => (x.clicks / x.impressions * 100).toFixed(1))}
+      ${line("Times shown", (x) => (x.impressions == null ? "—" : fmt(x.impressions)))}
+      ${line("Link clicks", (x) => (x.clicks == null ? "—" : fmt(x.clicks)))}
+      ${line("Clicks per 100 views", (x) => (x.impressions ? (x.clicks / x.impressions * 100).toFixed(1) : "—"))}
       ${line("Cost per click", (x) => each(x.spend, x.clicks))}
       ${line("Installs", (x) => fmt(x.installs))}
       ${line("Cost per install", (x) => `<b>${each(x.spend, x.installs)}</b>`)}
@@ -149,13 +155,13 @@
       ${line("Cost per extra download", (x, l) => (l && l.extra > 0 ? money2(l.spend / l.extra) : "—"))}
       </tbody></table></div>
       <div class="caveat">The two install counts come from different places: ${cs.map((x) => `${esc(x.name)} from ${esc(x.installsFrom)}`).join("; ")}.
-        The last three rows use Apple's ${esc(c.country)} downloads on full ad days. Apple counts days in UTC, and anything else that moved downloads is included, so treat them as an estimate.</div>`;
+        The last three rows use Apple's downloads in each ad's country on full ad days. Apple counts days in UTC, and anything else that moved downloads is included, so treat them as an estimate.</div>`;
 
     for (const x of cs) {
       const unit = x.goal;
       html += `<div class="ma-h">${esc(x.name)}: who and where<small>${esc(unit)} and cost of each</small></div>
         <div class="ma-two">
-        ${bars("By day", x.days.map((d) => ({ name: nice(d.day) + (d.partial ? " so far" : ""), spend: d.spend, results: d[unit] })), unit)}
+        ${bars("By day", (x.days || []).map((d) => ({ name: nice(d.day) + (d.partial ? " so far" : ""), spend: d.spend, results: d[unit] })), unit)}
         ${bars("By platform", x.platform, unit)}
         ${bars("By age", x.age, unit)}
         ${bars("By gender", x.gender, unit)}</div>`;

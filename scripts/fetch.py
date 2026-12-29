@@ -804,22 +804,30 @@ def main():
             lo, hi = min(utc_dl), max(utc_dl)
             analytics_from = lo
             # App Analytics omits days with no downloads, so a missing day is
-            # usually a real zero; the sales series (which has every day,
-            # zeros included) fills them. Only days where sales saw downloads
-            # are listed as "not yet delivered" — listing every quiet day
-            # would bury the few that matter.
+            # usually a real zero even when the sales report shows one: that
+            # install fell on the neighbouring UTC day and is counted there.
+            # Filling every such day counted it twice (2026-12-29 audit), so
+            # a day gets only the installs the sales report has over that day
+            # and its neighbours beyond what is already counted. A stretch
+            # Apple never delivered still fills in full.
             #
             # Days before `lo` are the pre-Analytics prefix and are kept
             # without being listed: they are not missing deliveries, they are
             # history from before App Analytics covered this app, and listing
             # a hundred of them would bury the few real gaps.
-            for d in sales_dl:
+            for d in sorted(sales_dl):
                 if d > hi or d in utc_dl:
                     continue
-                shown[d] = sales_dl[d]
-                if d >= lo and sales_dl[d]:
+                if d < lo:
+                    shown[d] = sales_dl[d]
+                    continue
+                near = [(date.fromisoformat(d) + timedelta(days=n)).isoformat()
+                        for n in (-1, 0, 1)]
+                short = (sum(sales_dl.get(n, 0) for n in near)
+                         - sum(shown.get(n, 0) for n in near))
+                shown[d] = max(0, min(sales_dl[d], short))
+                if shown[d]:
                     gap_days.append(d)
-            gap_days.sort()
         else:
             shown = sales_dl
         newest = max(shown) if shown else None

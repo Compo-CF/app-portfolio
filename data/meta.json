@@ -1,5 +1,5 @@
 {
-  "_about": "Meta (Facebook/Instagram) ad readings, copied by hand from Ads Manager: no Meta ads token is wired. Update the campaign in place at every readout, set read, and keep the matching line in data/paid.json in step. days = per-day delivery in the ad account's time zone. If a test is paused early, add stopped (date). A null result means Meta reported none. Keep account and campaign ids out: this page is public.",
+  "_about": "Meta (Facebook/Instagram) ad readings, copied by hand from Ads Manager: no Meta ads token is wired. Update the campaign in place at every readout, set read, and keep the matching line in data/paid.json in step. days = per-day delivery in the ad account's time zone; they must add up to the totals (partial = still running, late = started mid-day). If a test is paused early, add stopped (date). A null result means Meta reported none. Keep account and campaign ids out: this page is public.",
   "targets": {
     "scaleUnder": 0.5,
     "stopOver": 0.8
@@ -11,13 +11,13 @@
       "start": "2026-12-21",
       "end": "2027-01-04",
       "status": "Running",
-      "read": "2026-12-29T11:00:00-06:00",
+      "read": "2026-12-29T12:28:00-06:00",
       "goal": "installs",
       "budget": 140,
       "country": "US",
-      "spend": 80.48,
-      "impressions": 3261,
-      "clicks": 148,
+      "spend": 80.92,
+      "impressions": 9622,
+      "clicks": 316,
       "installs": 176,
       "installsFrom": "Meta",
       "days": [
@@ -45,85 +45,111 @@
         {
           "day": "2026-12-24",
           "spend": 9.01,
-          "impressions": 454,
-          "clicks": 12,
+          "impressions": 1080,
+          "clicks": 33,
           "installs": 23
         },
         {
           "day": "2026-12-25",
           "spend": 11.39,
+          "impressions": 1443,
+          "clicks": 43,
           "installs": 21
         },
         {
           "day": "2026-12-26",
           "spend": 9.52,
+          "impressions": 1304,
+          "clicks": 29,
           "installs": 15
         },
         {
           "day": "2026-12-27",
-          "spend": 9.64,
+          "spend": 9.65,
+          "impressions": 1306,
+          "clicks": 42,
           "installs": 24
+        },
+        {
+          "day": "2026-12-28",
+          "spend": 9.94,
+          "impressions": 1334,
+          "clicks": 27,
+          "installs": 17
+        },
+        {
+          "day": "2026-12-29",
+          "spend": 2.46,
+          "impressions": 348,
+          "clicks": 6,
+          "installs": 2,
+          "partial": true
         }
       ],
       "platform": [
         {
           "name": "Facebook",
-          "spend": 21.09,
-          "results": 51
+          "spend": 43.45,
+          "results": 93
         },
         {
           "name": "Instagram",
-          "spend": 11.63,
-          "results": 34
+          "spend": 37.45,
+          "results": 83
+        },
+        {
+          "name": "Audience Network",
+          "spend": 0.02,
+          "results": null
         }
       ],
       "age": [
         {
           "name": "18–24",
-          "spend": 4.4,
-          "results": 12
+          "spend": 14.32,
+          "results": 27
         },
         {
           "name": "25–34",
-          "spend": 12.27,
-          "results": 30
+          "spend": 30.23,
+          "results": 69
         },
         {
           "name": "35–44",
-          "spend": 10.58,
-          "results": 33
+          "spend": 23.77,
+          "results": 67
         },
         {
           "name": "45–54",
-          "spend": 3.92,
-          "results": 7
+          "spend": 9.25,
+          "results": 9
         },
         {
           "name": "55–64",
-          "spend": 1.25,
+          "spend": 2.62,
           "results": 3
         },
         {
           "name": "65+",
-          "spend": 0.31,
-          "results": null
+          "spend": 0.73,
+          "results": 1
         }
       ],
       "gender": [
         {
           "name": "Men",
-          "spend": 29.69,
-          "results": 82
+          "spend": 73.58,
+          "results": 169
         },
         {
           "name": "Women",
-          "spend": 2.65,
-          "results": 3
+          "spend": 6.45,
+          "results": 6
         },
         {
           "name": "Not known",
-          "spend": 0.39,
-          "results": null
+          "spend": 0.89,
+          "results": 1
         }
       ]
     },
@@ -269,15 +295,94 @@
       "start": "2026-12-28",
       "end": "2027-01-04",
       "status": "Running",
-      "read": "2026-12-29T11:00:00-06:00",
+      "read": "2026-12-29T12:28:00-06:00",
       "goal": "installs",
       "budget": 35,
       "country": "US",
-      "spend": 4.89,
-      "impressions": null,
-      "clicks": null,
-      "installs": 28,
-      "installsFrom": "Meta"
+      "spend": 5.09,
+      "impressions": 606,
+      "clicks": 47,
+      "installs": 31,
+      "installsFrom": "Meta",
+      "days": [
+        {
+          "day": "2026-12-28",
+          "spend": 3.89,
+          "impressions": 435,
+          "clicks": 34,
+          "installs": 20,
+          "late": true
+        },
+        {
+          "day": "2026-12-29",
+          "spend": 1.2,
+          "impressions": 171,
+          "clicks": 13,
+          "installs": 11,
+          "partial": true
+        }
+      ],
+      "platform": [
+        {
+          "name": "Facebook",
+          "spend": 3.5,
+          "results": 19
+        },
+        {
+          "name": "Instagram",
+          "spend": 1.59,
+          "results": 12
+        }
+      ],
+      "age": [
+        {
+          "name": "18–24",
+          "spend": 0.81,
+          "results": 7
+        },
+        {
+          "name": "25–34",
+          "spend": 2.27,
+          "results": 14
+        },
+        {
+          "name": "35–44",
+          "spend": 1.55,
+          "results": 9
+        },
+        {
+          "name": "45–54",
+          "spend": 0.32,
+          "results": 1
+        },
+        {
+          "name": "55–64",
+          "spend": 0.07,
+          "results": null
+        },
+        {
+          "name": "65+",
+          "spend": 0.07,
+          "results": null
+        }
+      ],
+      "gender": [
+        {
+          "name": "Men",
+          "spend": 4.84,
+          "results": 30
+        },
+        {
+          "name": "Women",
+          "spend": 0.23,
+          "results": null
+        },
+        {
+          "name": "Not known",
+          "spend": 0.02,
+          "results": 1
+        }
+      ]
     }
   ]
 }

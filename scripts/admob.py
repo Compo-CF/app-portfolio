@@ -178,7 +178,13 @@ def _app_ids(publisher, token, packages):
             return out, names
 
 
-def earnings_by_app(packages, days=120):
+# Per-app figures are read from the first ad onward on every run. A rolling
+# window lost the first weeks for good: they were earned before per-app
+# figures existed, and before some apps were linked to their store listing.
+FIRST_DAY = date(2026, 5, 1)
+
+
+def earnings_by_app(packages, days=None):
     """Estimated earnings per day for each app, keyed by App Store id.
 
     Returns {"apps": {app_store_id: {"YYYY-MM-DD": usd}},
@@ -192,7 +198,7 @@ def earnings_by_app(packages, days=120):
         return {}
     ids, names = _app_ids(publisher, token, packages)
     end = date.today()
-    start = end - timedelta(days=days)
+    start = end - timedelta(days=days) if days else FIRST_DAY
     body = {"reportSpec": {
         "dateRange": {
             "startDate": {"year": start.year, "month": start.month, "day": start.day},
@@ -235,7 +241,7 @@ def earnings_by_app(packages, days=120):
     return {"apps": apps, "unlinked": unlinked}
 
 
-def stats_by_app(packages, days=120):
+def stats_by_app(packages, days=None):
     """Ad requests, matched requests and impressions per app per day.
 
     For fill rate (matched / requests) and earnings per thousand impressions,
@@ -251,7 +257,7 @@ def stats_by_app(packages, days=120):
         return {}
     ids, _names = _app_ids(publisher, token, packages)
     end = date.today()
-    start = end - timedelta(days=days)
+    start = end - timedelta(days=days) if days else FIRST_DAY
     metrics = ["AD_REQUESTS", "MATCHED_REQUESTS", "IMPRESSIONS"]
     body = {"reportSpec": {
         "dateRange": {
