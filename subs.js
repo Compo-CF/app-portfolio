@@ -14,12 +14,10 @@
  *     A charge is a renewal that was paid. It cannot see someone who has
  *     cancelled but not yet lapsed, nor someone in a free trial paying
  *     nothing, and the page says so rather than implying Google reported it.
- *   * **Apple** is absent. It refuses SUBSCRIPTION and SUBSCRIPTION_EVENT for
- *     this account with "Invalid vendor number specified", while the same
- *     vendor number, credentials and code fetch a SALES report in the same
- *     run - a control subs.py performs and logs. So the number of iOS
- *     subscribers is unknown, which is a different fact from zero, and this
- *     tab draws that difference instead of a reassuring 0.
+ *   * **Apple** is reported: a daily count by state (paying, free trial) from
+ *     its SUBSCRIPTION report, plus what changed from SUBSCRIPTION_EVENT.
+ *     Apple refused both until the first subscription started (2026-11-15),
+ *     so an account with none held still draws as unknown, never as 0.
  */
 (function () {
   const host = document.getElementById("subs");
@@ -74,29 +72,47 @@
     const paid = {};
     for (const r of ((rev || {}).play || {}).products || []) {
       if (!/subscription/i.test(r.kind || "")) continue;
-      paid[r.sku] = Object.values(r.currency || {})
-        .reduce((n, days) => n + Object.values(days).reduce((m, v) => m + v, 0), 0);
+      const by = paid[r.sku] = paid[r.sku] || {};
+      for (const days of Object.values(r.currency || {}))
+        for (const [d, v] of Object.entries(days))
+          by[d.slice(0, 7)] = (by[d.slice(0, 7)] || 0) + v;
     }
+
+    /* Apple: the newest day's count per subscription, and the money from the
+       same settled and open periods the Payments tab draws. */
+    const ap = subs.apple || {}, aNames = ap.names || {};
+    const aLast = Object.keys(ap.state || {}).sort().pop();
+    const aNow = aLast ? ap.state[aLast] : null;
+    const count = (k) => Object.values(aNow || {}).reduce((n, v) => n + (v[k] || 0), 0);
+    const short = (sku) => String(aNames[sku] || sku).replace(/ \([^)]*\)$/, "");
+    const aRows = [...((rev || {}).periods || []).flatMap((p) => p.rows || []),
+      ...Object.values(((rev || {}).open || {}).days || {}).flat()];
+    const aPaid = (sku) => aRows.filter((r) => r.product === short(sku))
+      .reduce((n, r) => n + (r.usd || 0), 0);
+    const aSkus = Object.keys(aNames);
 
     const latest = keys[keys.length - 1];
     const live = Object.values(months[latest] || {})
       .reduce((n, v) => n + (v.charges || 0), 0);
     const everCharges = keys.reduce((n, k) => n + Object.values(months[k])
       .reduce((m, v) => m + (v.charges || 0), 0), 0);
-    const everPaid = Object.values(paid).reduce((n, v) => n + v, 0);
+    const everPaid = Object.values(paid)
+      .reduce((n, by) => n + Object.values(by).reduce((m, v) => m + v, 0), 0);
     const skus = new Set(keys.flatMap((k) => Object.keys(months[k])));
 
     let html = `<div class="totals">
       <div class="stat"><b>${live}</b><span>Paying in ${
         latest ? esc(monthLabel(latest)) : "—"}</span>
         <em>Google Play, counted from charges</em></div>
-      <div class="stat"><b>${everCharges}</b><span>Charges, all time</span>
+      <div class="stat"><b>${everCharges}</b><span>Google Play charges, all time</span>
         <em>${skus.size} subscription${skus.size === 1 ? "" : "s"} across ${
           keys.length} month${keys.length === 1 ? "" : "s"}</em></div>
-      <div class="stat"><b>${usd(everPaid)}</b><span>Earned, net of fee</span>
-        <em>After Google's cut</em></div>
-      <div class="stat sb-none"><b>unknown</b><span>App Store subscribers</span>
-        <em>Apple serves no report for this account</em></div>
+      <div class="stat"><b>${usd(everPaid)}</b><span>Google Play earned</span>
+        <em>After Google's cut, through ${esc(play.through || "—")}</em></div>
+      ${aNow ? `<div class="stat"><b>${count("active") + count("intro")}</b><span>App Store, paying</span>
+        <em>Reported by Apple, ${esc(aLast)}${count("trial") ? ` · ${count("trial")} in a free trial` : ""}</em></div>`
+        : `<div class="stat sb-none"><b>unknown</b><span>App Store subscribers</span>
+        <em>Apple serves no report for this account</em></div>`}
     </div>`;
 
     /* ---- Google Play ---- */
@@ -109,7 +125,7 @@
           <span>${esc(monthLabel(k))}<small>${esc(names[sku] || sku)}</small></span>
           <span style="font-size:12px;color:var(--soft)" title="${esc(sku)}">${esc(sku)}</span>
           <span title="${esc((v.days || []).join(", "))}">${v.charges}</span>
-          <span>${paid[sku] === undefined ? "—" : usd(paid[sku])}</span>
+          <span>${(paid[sku] || {})[k] === undefined ? "—" : usd(paid[sku][k])}</span>
         </div>`;
       }
     }
@@ -141,26 +157,26 @@
       arrears, so the current month appears only once Google publishes it.</div>`;
 
     /* ---- Apple ---- */
-    const missing = (subs.apple || {}).unavailable || [];
-    html += `<div class="sb-h">App Store</div>
-      <div class="sb-card sb-none">
-        <b style="font-size:22px;display:block;color:var(--soft)">No report available</b>
-        ${missing.length ? `<p style="margin:.5em 0 0;color:var(--soft)">Apple
-          refuses ${missing.map((m) => `<code>${esc(m)}</code>`).join(" and ")}
-          for this account, answering <i>&ldquo;Invalid vendor number
-          specified&rdquo;</i>. That error names the wrong thing: the same
-          vendor number, credentials and code fetch a SALES report
-          successfully in the same run, which <code>subs.py</code> re-checks
-          and logs as a control every time.</p>`
-          : `<p style="margin:.5em 0 0;color:var(--soft)">Apple has published no
-             subscription report for this account.</p>`}
-        <p style="margin:.6em 0 0;color:var(--soft)">No iOS subscription has
-        ever sold &mdash; no subscription SKU appears in any Apple financial
-        report &mdash; which is the likeliest reason the report type does not
-        exist for this vendor. The number of App Store subscribers is therefore
-        <b>unknown</b>, which is not the same as zero, and nothing here draws it
-        as one.</p>
-      </div>`;
+    html += `<div class="sb-h">App Store</div>`;
+    if (!aNow) {
+      html += `<div class="sb-card sb-none"><b style="font-size:22px;display:block;color:var(--soft)">No report available</b>
+        <p style="margin:.5em 0 0;color:var(--soft)">Apple has published no subscription report for this
+        account, so the number of App Store subscribers is <b>unknown</b>, which is not the same as zero.</p></div>`;
+    } else {
+      const started = (sku) => Object.keys(ap.state).sort().find((d) => {
+        const v = ap.state[d][sku]; return v && (v.active || v.trial || v.intro); });
+      html += `<div class="months"><div class="sb-grid head"><span>Subscription</span>
+        <span>Paying</span><span>Free trial</span><span>Earned</span></div>`;
+      for (const sku of aSkus) {
+        const v = aNow[sku] || {}, from = started(sku), money = aPaid(sku);
+        html += `<div class="sb-grid"><span>${esc(aNames[sku])}<small>${
+          from ? `first subscriber ${esc(from)}` : ""}</small></span>
+          <span>${(v.active || 0) + (v.intro || 0)}</span><span>${v.trial || 0}</span>
+          <span>${usd(money)}</span></div>`;
+      }
+      html += `</div><div class="caveat">Apple's own daily count, as of <b>${esc(aLast)}</b>. Earned is after
+        Apple's cut, converted to USD, and is already part of the App Store totals on the other tabs.</div>`;
+    }
 
     host.innerHTML = html;
   }
