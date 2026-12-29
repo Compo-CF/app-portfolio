@@ -239,6 +239,7 @@
   /* A zero and a figure should not carry the same weight; a column of real
      zeros would otherwise out-shout the one number that moved. */
   .src i{font-style:normal;color:var(--faint);font-weight:400}
+  .early-note{margin:0 2px 12px}
   .caveat .src{display:inline-block;margin-right:8px;color:var(--soft)}
   .conv{color:var(--faint);font-size:11.5px}
   /* A day that earned nothing and a day nobody has reported on yet are
@@ -446,11 +447,13 @@
   </div>
   <div role="tabpanel" id="panel-paydaily" aria-labelledby="tab-paydaily" hidden>
     <div id="paymode"></div>
+    <div data-early></div>
     <div class="totals" id="paytotals"></div>
     <div id="payapps"></div>
   </div>
   <div role="tabpanel" id="panel-paycum" aria-labelledby="tab-paycum" hidden>
     <div id="paycummode"></div>
+    <div data-early></div>
     <div id="paycum"></div>
   </div>
   <!-- The money that has actually moved, and the record behind it: the two
@@ -458,6 +461,7 @@
        per-period proceeds that used to live on their own Revenue tab. No
        charts here; the two tabs above own those. -->
   <div role="tabpanel" id="panel-payments" aria-labelledby="tab-payments" hidden>
+    <div data-early></div>
     <div id="calendar"></div>
     <div id="deposits"></div>
     <div id="playledger"></div>
@@ -1322,6 +1326,28 @@ const ADMOB_THRESHOLD = 100;
 
 /* ---- the month calendar ------------------------------------------------- */
 
+/** Apple money for a day its sales report has not reached, from App Analytics.
+ *  UTC days, where the sales report uses Pacific ones, so the two overlap by
+ *  eight hours: always shown on its own, never added to a total. */
+function earlyApple(data, day) {
+  if (!day || (data.salesThrough && day <= data.salesThrough)) return null;
+  const by = Object.values((data.appleEarly || {})[day] || {});
+  return by.length ? { usd: by.reduce((t, v) => t + v.usd, 0), units: by.reduce((t, v) => t + v.units, 0) } : null;
+}
+/** One line per waiting day, for the top of each money screen. */
+function earlyNote(data) {
+  const days = Object.keys(data.appleEarly || {}).filter((d) => earlyApple(data, d)).sort();
+  if (!days.length) return "";
+  const names = Object.fromEntries((data.apps || []).map((a) => [a.id, a.name.split(":")[0]]));
+  return `<p class="caveat early-note"><b>Apple is running late.</b> Its sales report stops at ${data.salesThrough}. ${
+    days.map((d) => {
+      const e = earlyApple(data, d);
+      const who = Object.entries(data.appleEarly[d]).sort((x, y) => y[1].usd - x[1].usd)
+        .map(([id, v]) => `${names[id] || id} ${money2(v.usd)}`).join(", ");
+      return `Early figure for ${d}: <b>&asymp;${money2(e.usd)}</b> from ${fmt(e.units)} purchase${e.units === 1 ? "" : "s"} (${who}).`;
+    }).join(" ")} Not in the totals until the sales report arrives.</p>`;
+}
+
 /** How far each source has actually reported.
  *
  *  Apple and AdMob do not cover the same span. Apple files a day's sales
@@ -1438,7 +1464,7 @@ function renderCalendar(data) {
   const { len } = monthParts(CAL_MONTH);
 
   const cells = [];
-  let monthTotal = 0, anyPartial = false, anyMissing = false;
+  let monthTotal = 0, anyPartial = false, anyMissing = false, anyEarly = false;
   for (let n = 1; n <= len; n++) {
     const d = `${CAL_MONTH}-${String(n).padStart(2, "0")}`;
     // A day that has not happened is not a day nobody reported on. Viewed on
@@ -1502,8 +1528,10 @@ function renderCalendar(data) {
       ["ads", haveAds ? ads[d] || 0 : null],
       ["play", havePlay ? play[d] || 0 : null],
     ];
+    const early = !future && !haveApple ? earlyApple(data, d) : null;
+    if (early) anyEarly = true;
     const rows = src.map(([k, v]) => `<span class="src ${k}">${
-      v === null ? "&ndash;" : v === 0 ? '<i>0</i>'
+      v === null ? (k === "ios" && early ? `<i>(&asymp;${money2(early.usd)})</i>` : "&ndash;") : v === 0 ? '<i>0</i>'
         : (k === "play" && d > playFiled ? "&asymp;" : "") + money2(v)}</span>`).join("");
 
     cells.push(`<div class="${cls}" title="${tip}">
@@ -1533,6 +1561,7 @@ function renderCalendar(data) {
         playFiled ? `, so far through ${playFiled}` : ""}; later days, marked &asymp;, are its
       daily sales report less its 15% fee, until the monthly report replaces them.${
         anyMissing ? " A dash is a day no source has reported yet." : ""}${
+        anyEarly ? " An App Store figure in brackets is early, from App Analytics, and is not in the month's total until Apple's sales report arrives." : ""}${
         anyPartial ? ' <span class="part">*</span> marks a day only one of App Store and AdMob has reported, so it will rise.' : ""}`,
   });
 
@@ -2730,6 +2759,7 @@ function render(d) {
   ].map(([label, v, t]) =>
     `<div class="stat"><b>${v}</b>${t || ""}<span>${label}</span></div>`).join("");
 
+  document.querySelectorAll("[data-early]").forEach((el) => { el.innerHTML = earlyNote(d); });
   renderCalendar(d);
   renderDeposits(d);
   renderPayouts(d);

@@ -22,9 +22,9 @@ on:
   # Waiting the extra fifty minutes costs nothing - the page is read during
   # the day, not at 08:15 - and buys most of the late mornings.
   #
-  # A miss is still possible and is not a failure: the job finds nothing new
-  # and the page waits a day, because there is no second attempt any more.
-  # The Refresh button on the page is the recovery.
+  # A miss is still possible and is not a failure: the two retry slots below
+  # pick the day up in the afternoon, and until then the page shows App
+  # Analytics' early figure (analytics.early_purchases) outside the totals.
   #
   # GitHub cron is UTC only and knows nothing of daylight saving, so one
   # wall-clock time needs two entries, each restricted to the months its
@@ -67,6 +67,12 @@ on:
   schedule:
     - cron: '0 15 * 11,12,1,2 *'  # 09:00 CST (UTC-6), November to February
     - cron: '0 14 * 3-10 *'       # 09:00 CDT (UTC-5), March to October
+    # Second and third chances for a late Apple morning (2026-12-29: the
+    # report was still a 404 at noon Central). The gate job below ends these
+    # in seconds when yesterday's report is already held, so on a normal day
+    # there is still one real refresh.
+    - cron: '23 19 * * *'         # 13:23 CST / 14:23 CDT
+    - cron: '23 23 * * *'         # 17:23 CST / 18:23 CDT
   workflow_dispatch:
     inputs:
       backfill_days:
@@ -96,7 +102,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - id: check
+        env:
+          SLOT: ${{ github.event.schedule }}
+        run: |
+          go=yes
+          case "$SLOT" in
+            "23 19 * * *"|"23 23 * * *")
+              have=$(python3 -c "import json; print(json.load(open('data/portfolio.json')).get('salesThrough') or '')")
+              want=$(TZ=America/Chicago date -d yesterday +%F)
+              echo "sales report held through $have, want $want"
+              if [[ ! "$have" < "$want" ]]; then go=no; fi ;;
+          esac
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
   refresh:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

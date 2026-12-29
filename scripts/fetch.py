@@ -722,6 +722,27 @@ def main():
                 meta[app_id]["usageHistory2"] = True
     print(f"  usage: {sum(1 for u in usage.values() if u)} app(s) with funnel/session data")
 
+    # Money for days Apple's sales report has not reached yet, from App
+    # Analytics. Empty on a normal morning, and rebuilt from nothing each run,
+    # so an early figure disappears once the sales report covers its day.
+    apple_early = {}
+    if sales_through and sales_through < (today - timedelta(days=1)).isoformat():
+        def _early_for(app_id):
+            try:
+                ongoing, _snap = analytics.ensure_requests(client, app_id)
+                return app_id, analytics.early_purchases(
+                    client, app_id, ongoing, after=sales_through, since=sales_through)
+            except requests.RequestException as e:
+                print(f"  early purchases: {app_id} skipped this run ({e})")
+                return app_id, {}
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for app_id, got in pool.map(_early_for, [a for a, _ in APPS]):
+                for day, v in got.items():
+                    if v["usd"] or v["units"]:
+                        apple_early.setdefault(day, {})[app_id] = v
+        print(f"  early purchases: {', '.join(sorted(apple_early)) or 'none'}")
+
     # Ad requests, fills and impressions per app (admob.stats_by_app), for
     # fill rate and earnings per thousand impressions. Same merge rule.
     adstats = {app_id: dict(prev_adstats.get(app_id) or {}) for app_id, _ in APPS}
@@ -966,6 +987,7 @@ def main():
         json.dumps({
             "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "salesThrough": sales_through or None,
+            "appleEarly": dict(sorted(apple_early.items())),
             "admob": dict(sorted(ads.items())),
             "admobUnlinked": {k: dict(sorted(v.items())) for k, v in sorted(unlinked_ads.items())},
             "payouts": payouts,

@@ -199,6 +199,9 @@ USAGE_REPORTS = {
     "installs": ("APP_USAGE", ("installation", "deletion", "standard")),
     "sessions": ("APP_USAGE", ("sessions", "standard")),
 }
+# Purchases, read only for days the daily sales report has not reached
+# (early_purchases). Kept out of USAGE_REPORTS: it is a stand-in, not history.
+PURCHASES_REPORT = ("COMMERCE", ("purchases", "standard"))
 RETENTION_AGES = (1, 7, 28)
 
 
@@ -317,6 +320,52 @@ def usage(client, app_id, request_ids, since=None):
         for k, v in vals.items():
             out.setdefault(k, {})[day] = int(round(v))
     return {k: dict(sorted(v.items())) for k, v in out.items()}
+
+
+def early_purchases(client, app_id, request_ids, after, since):
+    """{UTC date: {"usd": proceeds, "units": purchases}} for days past `after`.
+
+    Apple's sales report is the figure the money pages count. On 2026-12-29 it
+    was still a 404 at noon Central while this report already had the day, so
+    the page could say nothing about money App Store Connect was showing.
+
+    These are UTC days, and the sales report uses Pacific ones: the first eight
+    hours of a UTC day belong to the previous Pacific day. Adding one to the
+    other counts those hours twice, so callers show this figure on its own and
+    never add it to a total.
+    """
+    instances = []
+    for rid in request_ids:
+        for report_id in _report_ids(client, rid, *PURCHASES_REPORT):
+            for inst in client.get_all(f"analyticsReports/{report_id}/instances",
+                                       {"filter[granularity]": "DAILY"}):
+                pdate = ((inst.get("attributes") or {}).get("processingDate") or "")[:10]
+                if pdate and pdate < since:
+                    continue
+                instances.append((pdate, inst["id"]))
+    out = {}
+    for _, inst_id in sorted(instances):
+        days = {}
+        for seg in client.get_all(f"analyticsReportInstances/{inst_id}/segments"):
+            url = (seg.get("attributes") or {}).get("url")
+            if not url:
+                continue
+            r = requests.get(url, timeout=120)
+            if r.status_code != 200:
+                continue
+            try:
+                raw = gzip.decompress(r.content)
+            except OSError:
+                raw = r.content
+            for day, row in _usage_rows(raw, app_id):
+                if day <= after:
+                    continue
+                t = days.setdefault(day, {"usd": 0.0, "units": 0})
+                t["usd"] += _num(row, "Proceeds in USD")
+                t["units"] += int(_num(row, "Purchases"))
+        out.update(days)
+    return {d: {"usd": round(v["usd"], 2), "units": v["units"]}
+            for d, v in sorted(out.items())}
 
 
 def first_time_downloads(client, app_id, request_ids, since=None):
