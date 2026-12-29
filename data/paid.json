@@ -100,6 +100,16 @@
       "spend": 4.89,
       "installs": 28,
       "note": "Runs through Jan 4 (lifetime budget $35, US, 2 video ads). Readout Dec 29, ~11 AM CT: $4.89, 28 installs, $0.17 each by Meta's count, 453 reach. Pause rule (spend >= $17.50 and CPI > $0.80) not met."
+    },
+    {
+      "app": "6784340038",
+      "channel": "Google Ads",
+      "name": "Cosmica Android install test",
+      "start": "2026-12-28",
+      "end": "2026-12-29",
+      "spend": 7.17,
+      "installs": 21,
+      "note": "Android installs, US + Canada, runs through Jan 1. Readout Dec 29, midday CT: $7.17, 21 installs, $0.34 each by Google's count (Dec 28: $5.02, 16; Dec 29 so far: $2.15, 5). Eligible, still learning."
     }
   ]
 }
