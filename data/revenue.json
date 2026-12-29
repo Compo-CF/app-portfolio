@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T13:43:18Z",
+ "generated": "2026-12-29T19:39:00Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -72,6 +72,10 @@
   },
   "2026-12-27": {
    "DKK": 0.14308
+  },
+  "2026-12-28": {
+   "GBP": 1.278102,
+   "EUR": 1.067703
   }
  },
  "periods": [
@@ -923,7 +927,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-27",
+  "through": "2026-12-28",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1860,6 +1864,68 @@
      "units": 1,
      "amount": 4.24,
      "usd": 4.24
+    }
+   ],
+   "2026-12-28": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Small",
+     "sku": "com.centricfiber.cosmica.shards_pack_small",
+     "currency": "USD",
+     "units": 1,
+     "amount": 1.69,
+     "usd": 1.69
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 9.17,
+     "usd": 11.72
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 2,
+     "amount": 22.08,
+     "usd": 22.08
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.53
+    },
+    {
+     "appId": "6836989068",
+     "app": "Tong Shu",
+     "product": "Tong Shu Plus",
+     "sku": "com.centricfiber.tongshu.plus",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 4.28,
+     "usd": 4.57
     }
    ]
   }
