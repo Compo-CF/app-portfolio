@@ -91,17 +91,56 @@
   // Inclusive, so a period that starts and ends on the same day is one day.
   const spanDays = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1;
 
+  // Not an exact dollar figure: foreign money, or a Google sale still waiting
+  // for Google's monthly report.
+  const soft = (r) => r.currency !== "USD" || r.est;
+  const mark = (rs) => (rs.some(soft) ? "≈" : "");
+
+  /** Google Play sales as rows shaped like Apple's, one per day of sale.
+   *
+   *  Google files by calendar month and Apple by fiscal period, which is why
+   *  the two were once kept in separate tables. Both of Google's reports carry
+   *  the day, though, so each sale can go in the Apple period containing it.
+   *  The monthly report is already net of Google's fee; the daily one, used
+   *  only for days past it, is gross and gets the fee (scripts/play.py FEE)
+   *  taken off here and is flagged as an estimate.
+   */
+  const PLAY_FEE = 0.15;
+  function playRows(play, fx) {
+    const out = [], filed = (play || {}).through || "";
+    const add = (list, est) => {
+      for (const p of list || [])
+        for (const [currency, days] of Object.entries(p.currency || {}))
+          for (const [d, v] of Object.entries(days)) {
+            if (est && d <= filed) continue;
+            const amount = est ? v * (1 - PLAY_FEE) : v;
+            const rate = currency === "USD" ? 1 : (fx[d] || {})[currency];
+            out.push({play: true, est, day: d, appId: p.appId, app: p.app, sku: p.sku,
+              product: `${(p.title || p.sku).replace(/\s*\(.*\)$/, "")} (Google Play)`,
+              currency, units: (p.byDay || {})[d] || 0, amount,
+              usd: rate === undefined ? null : amount * rate});
+          }
+    };
+    add((play || {}).products, false);
+    add(((play || {}).recentGross || {}).products, true);
+    return out;
+  }
+
   let DATA = null;
   let PICK = null;
 
   function render() {
-    const periods = DATA.periods || [];
+    const G = DATA.google || [];
+    const inSpan = (a, b) => G.filter((r) => r.day >= a && r.day <= b);
+    // A sale from before the first Apple period goes in that first one.
+    const periods = (DATA.periods || []).map((p, i) =>
+      ({...p, rows: [...p.rows, ...inSpan(i ? p.start : "", p.end)]}));
     if (!periods.length) {
       host.innerHTML = `<p class="caveat">No Apple financial reports yet.</p>`;
       return;
     }
     const totalOf = (p) => sum(p.rows, (r) => r.usd);
-    const foreignOf = (p) => p.rows.some((r) => r.currency !== "USD");
+    const foreignOf = (p) => p.rows.some(soft);
     const approx = (p) => (foreignOf(p) ? "≈" : "");
     const latest = periods[periods.length - 1];
     const prior = periods[periods.length - 2];
@@ -110,10 +149,21 @@
     // purchase table: the days since the newest financial report (daily sales
     // reports, not settled yet), and every settled period together.
     const od = (DATA.open && DATA.open.days) || {};
-    const OPEN = DATA.open && DATA.open.through && Object.values(od).some((rs) => rs.length)
-      ? {label: "open", open: true, start: DATA.open.start, end: DATA.open.through,
-         missing: DATA.open.missing || [], rows: Object.values(od).flat()}
+    // Google's daily report can run a day or two past Apple's, so the open
+    // column ends at the later of the two and each keeps its own day count.
+    const openStart = (DATA.open && DATA.open.start)
+      || new Date(Date.parse(latest.end) + 864e5).toISOString().slice(0, 10);
+    const appleEnd = (DATA.open && DATA.open.through) || "";
+    const gNew = G.filter((r) => r.day >= openStart);
+    const playEnd = gNew.length ? [((DATA.play || {}).recentGross || {}).through || "",
+      (DATA.play || {}).through || "", ...gNew.map((r) => r.day)].sort().pop() : "";
+    const openRows = [...(appleEnd ? Object.values(od).flat() : []), ...gNew];
+    const OPEN = openRows.length
+      ? {label: "open", open: true, start: openStart, end: appleEnd > playEnd ? appleEnd : playEnd,
+         missing: (DATA.open || {}).missing || [], rows: openRows}
       : null;
+    const openTip = OPEN ? `Not settled yet: daily sales reports, App Store ${
+      appleEnd ? `through ${day(appleEnd)}` : "not in yet"}${playEnd ? `, Google Play through ${day(playEnd)}` : ""}` : "";
     const ALL = {label: "all", all: true, start: periods[0].start, end: latest.end,
                  rows: periods.flatMap((p) => p.rows)};
     const nameOf = (p) => (p.open ? range(p.start, p.end) : p.all ? "All periods" : monthName(p));
@@ -159,12 +209,15 @@
     if (OPEN) {
       const ot = totalOf(OPEN);
       const perDay = (p, t) => t / Math.max(spanDays(p.start, p.end), 1);
+      const gt = sum(gNew, (r) => r.usd);
+      const openPerDay = (appleEnd ? (ot - gt) / Math.max(spanDays(OPEN.start, appleEnd), 1) : 0)
+        + (playEnd ? gt / Math.max(spanDays(OPEN.start, playEnd), 1) : 0);
       stats.unshift([`${approx(OPEN)}${usd(ot)}`,
         `${range(OPEN.start, OPEN.end)}, unsettled`,
-        `${usd(perDay(OPEN, ot))}/day vs ${usd(perDay(latest, lt))} in ${monthName(latest)}`,
+        `${usd(openPerDay)}/day vs ${usd(perDay(latest, lt))} in ${monthName(latest)}`,
         "prov",
         // Per day, since the open window is shorter than a settled period.
-        arrow(perDay(OPEN, ot), perDay(latest, lt), `a day vs ${monthName(latest)}`)]);
+        arrow(openPerDay, perDay(latest, lt), `a day vs ${monthName(latest)}`)]);
     }
     let html = `<div class="totals">${stats.map(([v, l, e, c, t]) =>
       `<div class="stat${c ? " " + c : ""}"><b>${v}</b>${t || ""}<span>${l}</span><em>${e}</em></div>`).join("")}</div>`;
@@ -176,17 +229,22 @@
     // the track on a month that outruns every settled period - which is
     // exactly what November 2026 was doing when this was added.
     const bars = [...periods, ...(OPEN ? [OPEN] : [])];
+    const playOf = (p) => sum(p.rows.filter((r) => r.play), (r) => r.usd);
+    const playIn = (p, k) => {
+      const g = sum(p.rows.filter((r) => r.play && keyName(r.app) === k), (r) => r.usd);
+      return g ? `, ${usd(g)} of it from Google Play` : "";
+    };
     const max = Math.max(...bars.map(totalOf));
-    html += `<div class="rv-h">Proceeds by period</div><div class="rv-bars">`;
+    html += `<div class="rv-h">Proceeds by period, App Store and Google Play</div><div class="rv-bars">`;
     for (const p of bars) {
       const t = totalOf(p);
       const byKey = {};
       for (const r of p.rows) byKey[keyName(r.app)] = (byKey[keyName(r.app)] || 0) + (r.usd || 0);
       const segs = Object.entries(byKey).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
         `<i style="width:${(v / max) * 100}%;background:${k === "Other" ? COLORS[COLORS.length - 1] : colorOf(k)}"
-            title="${esc(k)}: ${usd(v)}"></i>`).join("");
+            title="${esc(k)}: ${usd(v)}${playIn(p, k)}"></i>`).join("");
       const tip = p.open
-        ? `Not settled yet: Apple's daily sales reports, ${day(p.start)} – ${day(p.end)}`
+        ? openTip
         : `${fyLabel(p)}, ${day(p.start)} – ${day(p.end)}`;
       html += `<div class="rv-bar${p.open ? " open" : ""}" title="${esc(tip)}">
         <span>${nameOf(p)}</span><div class="track">${segs}</div><b>${approx(p)}${usd(t)}</b></div>`;
@@ -215,7 +273,7 @@
     const cols = `--lg:minmax(0,1.6fr) repeat(${appCols.length + 1},minmax(0,1fr));` +
       `--sm:minmax(0,1.6fr) repeat(${appCols.filter((_, i) => keepApp(i)).length + 1},minmax(0,1fr))`;
     const appHead = (p, i) => (p.open
-      ? `<span class="${acls(p, i)}" title="Not settled yet: Apple's daily sales reports, ${day(p.start)} – ${day(p.end)}">${nameOf(p)}</span>`
+      ? `<span class="${acls(p, i)}" title="${openTip}">${nameOf(p)}</span>`
       : `<span class="${acls(p, i)}" title="${fyLabel(p)}, ${day(p.start)} – ${day(p.end)}">${monthName(p).slice(0, 3)} ${monthName(p).slice(-2)}</span>`);
     // Rows come from the settled ranking plus anything that has only ever sold
     // in the open days - a newly launched app would otherwise be missing from
@@ -228,13 +286,16 @@
       const cells = appCols.map((p, i) => {
         const rs = p.rows.filter((r) => r.app === a);
         const v = sum(rs, (r) => r.usd);
-        const mark = rs.some((r) => r.currency !== "USD") ? "≈" : "";
-        return `<span class="${acls(p, i)}" title="${esc(native(rs) || "none")}">${v ? mark + usd(v) : "—"}</span>`;
+        return `<span class="${acls(p, i)}" title="${esc(native(rs) || "none")}">${v ? mark(rs) + usd(v) : "—"}</span>`;
       });
       html += `<div class="rv-grid m" style="${cols}"><span>${esc(a)}</span>${cells.join("")}<b>${usd(appTotals[a] || 0)}</b></div>`;
     }
     html += `<div class="rv-grid total m" style="${cols}"><span>Total</span>${appCols.map((p, i) =>
-      `<span class="${acls(p, i)}">${approx(p)}${usd(totalOf(p))}</span>`).join("")}<span>${usd(all)}</span></div></div>`;
+      `<span class="${acls(p, i)}">${approx(p)}${usd(totalOf(p))}</span>`).join("")}<span>${usd(all)}</span></div>`;
+    if (G.length) html += `<div class="rv-grid m" style="${cols}"><span>Google Play share<small>included above</small></span>${
+      appCols.map((p, i) => `<span class="${acls(p, i)}">${playOf(p)
+        ? mark(p.rows.filter((r) => r.play)) + usd(playOf(p)) : "—"}</span>`).join("")}<b>${usd(sum(periods, playOf))}</b></div>`;
+    html += `</div>`;
 
     /* ---- purchase x period table ---- */
     // Every purchase ever bought, a column per settled period, the open days
@@ -253,7 +314,7 @@
     const mcols = `--lg:minmax(0,1.9fr) repeat(${buyCols.length},minmax(0,1fr)) minmax(0,.6fr) minmax(0,1fr);` +
       `--sm:minmax(0,1.7fr) repeat(${buyCols.filter((_, i) => keepSm(i)).length},minmax(0,1fr)) minmax(0,1fr)`;
     const head = (p, i) => (p.open
-      ? `<span class="${cls(p, i)}" title="Not settled yet: Apple's daily sales reports, ${day(p.start)} – ${day(p.end)}">${nameOf(p)}</span>`
+      ? `<span class="${cls(p, i)}" title="${openTip}">${nameOf(p)}</span>`
       : `<span class="${cls(p, i)}" title="${fyLabel(p)}, ${day(p.start)} – ${day(p.end)}">${monthName(p).slice(0, 3)} ${monthName(p).slice(-2)}</span>`);
     html += `<div class="rv-h">By purchase</div><div class="months">
       <div class="rv-grid head m" style="${mcols}"><span>Purchase</span>${buyCols.map(head).join("")}
@@ -265,8 +326,7 @@
       const cells = buyCols.map((p, i) => {
         const rs = (p.open ? b.open : b.settled.filter((r) => p.rows.includes(r)));
         const tip = rs.length ? `${sum(rs, (r) => r.units)} sold · ${native(rs)}${shortBy(rs)}` : "none";
-        const mark = rs.some((r) => r.currency !== "USD") ? "≈" : "";
-        return `<span class="${cls(p, i)}" title="${esc(tip)}">${rs.length ? mark + usd(sum(rs, (r) => r.usd)) : "—"}</span>`;
+        return `<span class="${cls(p, i)}" title="${esc(tip)}">${rs.length ? mark(rs) + usd(sum(rs, (r) => r.usd)) : "—"}</span>`;
       });
       html += `<div class="rv-grid m" style="${mcols}">
         <span>${esc(b.product)}<small>${esc(b.app)}${per}</small></span>${cells.join("")}
@@ -293,7 +353,7 @@
         <span class="rv-hide-sm">${pick.open ? "Earned in" : "Settled in"}</span><span>USD</span></div>`;
     for (const rs of prods) {
       const v = sum(rs, (r) => r.usd);
-      const foreign = rs.some((r) => r.currency !== "USD");
+      const foreign = rs.some(soft);
       const share = pt ? v / pt : 0;
       html += `<div class="rv-grid m" style="${pcols}">
         <span>${esc(rs[0].product)}<small>${esc(rs[0].app)} · ${(share * 100).toFixed(1)}%</small>
@@ -310,81 +370,6 @@
       <span>${sum(pick.rows, (r) => r.units)}</span>
       <span class="rv-hide-sm"></span><span>${approx(pick)}${usd(pt)}</span></div></div>`;
 
-    /* ---- Google Play, by product ---- */
-    // Deliberately its own section rather than a column in the tables above.
-    // Apple settles by fiscal period and Google by calendar month, so a
-    // shared column would set Play's October against Apple's 27 Sep - 31 Oct
-    // and misattribute both. These figures are already net of Google's fee
-    // and already in the merchant currency, so no conversion is applied and
-    // no approximation mark is earned.
-    const PLAY = DATA.play && (DATA.play.products || []).length ? DATA.play : null;
-    if (PLAY) {
-      // Google settles in the merchant currency, which for this account is
-      // dollars - but "normally one currency" is not "always one currency",
-      // and a plain sum over r.currency would add pounds to dollars and look
-      // entirely convincing doing it. Convert like everything else here, and
-      // say so when a day has no rate rather than quietly dropping it.
-      const playNet = (r) => {
-        let usd = 0;
-        const short = [];
-        for (const [cur, days] of Object.entries(r.currency))
-          for (const [d, v] of Object.entries(days)) {
-            if (cur === "USD") { usd += v; continue; }
-            const rate = (DATA.fx[d] || {})[cur];
-            if (rate === undefined) { if (!short.includes(cur)) short.push(cur); continue; }
-            usd += v * rate;
-          }
-        return {usd, short,
-                foreign: Object.keys(r.currency).some((c) => c !== "USD")};
-      };
-      const amt = (r) => playNet(r).usd;
-      const ptot = sum(PLAY.products, amt);
-      const pshort = [...new Set(PLAY.products.flatMap((r) => playNet(r).short))];
-      const gcols = "--lg:minmax(0,2fr) minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr);" +
-        "--sm:minmax(0,2fr) minmax(0,.7fr) minmax(0,1fr)";
-      html += `<div class="rv-h">Google Play</div><div class="months">
-        <div class="rv-grid head m" style="${gcols}"><span>Product</span><span>Units</span>
-          <span class="rv-hide-sm">Days</span><span>Net</span></div>`;
-      for (const r of PLAY.products) {
-        const net = playNet(r);
-        // A row whose every currency failed to convert has an unknown value,
-        // not a zero value. Printing "$0.00" against real money is the same
-        // lie the hardcoded Play zero told; a dash with the native amount on
-        // hover says what is actually known.
-        const unknown = net.usd === 0 && net.short.length;
-        const days = Object.values(r.currency)
-          .flatMap((d) => Object.keys(d)).sort();
-        const when = days.length
-          ? (days[0] === days[days.length - 1] ? day(days[0])
-             : `${day(days[0])} – ${day(days[days.length - 1])}`)
-          : "—";
-        html += `<div class="rv-grid m" style="${gcols}">
-          <span>${esc(r.title || r.sku)}<small>${esc(r.app)}${
-            r.kind ? ` · ${esc(r.kind)}` : ""}</small></span>
-          <span>${r.units || "—"}</span>
-          <span class="rv-hide-sm" style="font-size:12px;color:var(--soft)">${esc(when)}</span>
-          <b title="${esc(native(Object.entries(r.currency).flatMap(([c, d]) =>
-            Object.values(d).map((v) => ({currency: c, amount: v}))))
-            + (net.short.length
-               ? ` (${net.short.join(", ")} not converted: no ECB rate)` : ""))
-            }">${unknown ? "—"
-                 : (net.foreign ? "≈" : "") + usd(net.usd)}</b></div>`;
-      }
-      html += `<div class="rv-grid total m" style="${gcols}"><span>Total</span>
-        <span>${sum(PLAY.products, (r) => r.units || 0)}</span>
-        <span class="rv-hide-sm"></span><span>${
-          PLAY.products.some((r) => playNet(r).foreign) ? "≈" : ""}${usd(ptot)}</span></div></div>`;
-      html += `<div class="caveat">Google Play earnings, net of Google's fee,
-        in the currency Google settled them in${pshort.length
-          ? ` — and ${pshort.join(", ")} could not be converted, for want of
-        an ECB rate on the day, so ${pshort.length > 1 ? "those are" : "that is"}
-        left out of the total` : ""}.
-        Filed monthly and in arrears: this covers through
-        <b>${esc(PLAY.through || "—")}</b>, and the current month will not
-        appear until Google publishes it. Apple's periods above are fiscal and
-        Google's are calendar months, so the two are not set side by side.</div>`;
-    }
-
     html += `<div class="caveat">From Apple's financial reports: what Apple settled for each
       fiscal period, net of its commission, before tax and banking. Apple's fiscal months run
       Sunday to Saturday, so “${monthName(latest)}” is ${day(latest.start)} – ${day(latest.end)}.
@@ -392,10 +377,13 @@
       marked ≈ include foreign currency at the European Central Bank rate on the period's last
       day and will differ from the deposit by a few dollars; hover a cell for the native amounts.
       A region's sales can land a period late, because they appear only in the period Apple settles
-      them. AdMob is not included. Updated ${esc((DATA.generated || "").slice(0, 10))}.${OPEN ? `
+      them. AdMob is not included.
+      ${G.length ? `<br><br>Google Play sales sit in the period that contains the day of sale, after Google's fee.${
+        (DATA.play || {}).through ? ` They come from its monthly report through ${day(DATA.play.through)};` : ""} later days are its daily
+      sales less the ${PLAY_FEE * 100}% fee, marked ≈, until the next monthly report replaces them.` : ""} Updated ${esc((DATA.generated || "").slice(0, 10))}.${OPEN ? `
       <br><br><i>${range(OPEN.start, OPEN.end)}</i>, in italics, is not settled yet: it is read from
-      Apple's daily sales reports (Pacific days), converted at each day's ECB rate, and moves into a
-      fiscal period when Apple's next financial report closes. Treat it as an estimate.${
+      daily sales reports (App Store${appleEnd ? ` through ${day(appleEnd)}` : " not in yet"}${playEnd ? `, Google Play through ${day(playEnd)}` : ""}), converted at
+      each day's ECB rate, and moves into a fiscal period when Apple's next financial report closes. Treat it as an estimate.${
       OPEN.missing.length ? ` No report yet for ${OPEN.missing.map(day).join(", ")}, so it is short those days.` : ""}` : ""}</div>`;
 
     host.innerHTML = html;
@@ -403,9 +391,17 @@
       b.addEventListener("click", () => { PICK = b.dataset.label; render(); }));
   }
 
-  fetch("data/revenue.json", {cache: "no-cache"})
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d) => { DATA = d; render(); })
+  // portfolio.json only for its exchange rates: it holds the days Google sold
+  // on, which revenue.json's own table need not.
+  const get = (u) => fetch(u, {cache: "no-cache"}).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  Promise.all([get("data/revenue.json"), get("data/portfolio.json").catch(() => ({}))])
+    .then(([d, port]) => {
+      const fx = {...(d.fx || {})};
+      for (const [k, v] of Object.entries(port.fx || {})) fx[k] = {...(fx[k] || {}), ...v};
+      d.google = playRows(d.play, fx);
+      DATA = d;
+      render();
+    })
     .catch(() => {
       host.innerHTML = `<p class="caveat">Revenue data could not be loaded.</p>`;
     });
