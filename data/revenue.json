@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T02:33:03Z",
+ "generated": "2026-12-30T19:30:49Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -927,7 +927,7 @@
  ],
  "open": {
   "start": "2026-11-29",
-  "through": "2026-12-28",
+  "through": "2026-12-29",
   "missing": [],
   "days": {
    "2026-11-29": [
@@ -1926,6 +1926,58 @@
      "units": 1,
      "amount": 4.28,
      "usd": 4.57
+    }
+   ],
+   "2026-12-29": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Huge",
+     "sku": "com.centricfiber.cosmica.shards_pack_huge",
+     "currency": "USD",
+     "units": 2,
+     "amount": 25.48,
+     "usd": 25.48
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 11.04,
+     "usd": 11.04
+    },
+    {
+     "appId": "6844750655",
+     "app": "Fiber Tycoon",
+     "product": "Remove Ads",
+     "sku": "com.compofelice.fibertycoon.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "USD",
+     "units": 4,
+     "amount": 16.96,
+     "usd": 16.96
     }
    ]
   }
