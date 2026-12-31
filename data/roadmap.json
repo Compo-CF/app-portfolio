@@ -1,6 +1,6 @@
 {
  "_doc": "Pipeline tab roadmap. Maintained by the Store Ops hub (~/.claude/portfolio/roadmap.md is the private source; this is the PUBLIC subset: no people's names, client details or budgets). who: auto = automation does it, you = Anthony, apple/google = waiting on review. status: todo | done | blocked.",
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "ci": {
   "6784340038": {
    "ios": true,
@@ -1610,6 +1610,27 @@
    "title": "4.1.4 live: ad-removal wording clarified",
    "who": "auto",
    "status": "done"
+  },
+  {
+   "app": "6848838570",
+   "date": "2026-12-31",
+   "title": "Farebox 1.0.2 (ad install measurement) submitted, waiting for Apple",
+   "who": "apple",
+   "status": "todo"
+  },
+  {
+   "app": "6844774332",
+   "date": "2026-12-31",
+   "title": "Hyperscale Android: Play listing, content forms and 9 purchases set up",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6844774332",
+   "date": "2027-01-15",
+   "title": "Hyperscale Android: closed test with 12 testers for 14 days, not started",
+   "who": "you",
+   "status": "todo"
   }
  ],
  "playNotes": {
