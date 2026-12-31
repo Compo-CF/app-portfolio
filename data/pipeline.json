@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T14:20:25+00:00",
+ "generated": "2026-12-31T15:06:36+00:00",
  "play": {
   "6832097718": {
    "package": "com.compofelice.neatly",
@@ -125,15 +125,15 @@
    "package": "com.compofelice.goodshepherd",
    "tracks": {
     "production": {
-     "name": "1.3.1",
+     "name": "1.4.0",
      "status": "completed",
-     "versionCode": "21",
+     "versionCode": "22",
      "fraction": null
     },
     "alpha": {
-     "name": "1.3.1",
+     "name": "1.4.0",
      "status": "completed",
-     "versionCode": "21",
+     "versionCode": "22",
      "fraction": null
     },
     "internal": {
