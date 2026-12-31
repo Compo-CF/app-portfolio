@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T14:20:14Z",
+ "generated": "2026-12-31T16:09:35Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -35,6 +35,10 @@
   "2026-12-28": {
    "GBP": 1.278102,
    "EUR": 1.067703
+  },
+  "2026-12-30": {
+   "EUR": 1.059704,
+   "GBP": 1.26989
   }
  },
  "periods": [
@@ -1233,7 +1237,7 @@
  ],
  "open": {
   "start": "2026-12-27",
-  "through": "2026-12-29",
+  "through": "2026-12-30",
   "missing": [],
   "days": {
    "2026-12-27": [
@@ -1460,6 +1464,98 @@
      "units": 4,
      "amount": 16.96,
      "usd": 16.96
+    }
+   ],
+   "2026-12-30": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 3.52,
+     "usd": 4.47
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Cosmica Everything Bundle",
+     "sku": "com.centricfiber.cosmica.everything_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 2.11,
+     "usd": 2.68
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 10.53,
+     "usd": 11.16
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "GBP",
+     "units": 1,
+     "amount": 9.17,
+     "usd": 11.64
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Ultimate Bundle",
+     "sku": "com.centricfiber.cosmica.ultimate_bundle",
+     "currency": "USD",
+     "units": 1,
+     "amount": 11.04,
+     "usd": 11.04
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "EUR",
+     "units": 1,
+     "amount": 4.21,
+     "usd": 4.46
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "USD",
+     "units": 2,
+     "amount": 8.48,
+     "usd": 8.48
     }
    ]
   }
