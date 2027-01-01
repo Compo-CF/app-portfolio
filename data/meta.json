@@ -1,388 +1,419 @@
 {
-  "_about": "Meta (Facebook/Instagram) ad readings, copied by hand from Ads Manager: no Meta ads token is wired. Update the campaign in place at every readout, set read, and keep the matching line in data/paid.json in step. days = per-day delivery in the ad account's time zone; they must add up to the totals (partial = still running, late = started mid-day). If a test is paused early, add stopped (date). A null result means Meta reported none. Keep account and campaign ids out: this page is public.",
-  "targets": {
-    "scaleUnder": 0.5,
-    "stopOver": 0.8
-  },
-  "campaigns": [
+ "_about": "Meta (Facebook/Instagram) ad readings, copied by hand from Ads Manager: no Meta ads token is wired. Update the campaign in place at every readout, set read, and keep the matching line in data/paid.json in step. days = per-day delivery in the ad account's time zone; they must add up to the totals (partial = still running, late = started mid-day). If a test is paused early, add stopped (date). A null result means Meta reported none. Keep account and campaign ids out: this page is public.",
+ "targets": {
+  "scaleUnder": 0.5,
+  "stopOver": 0.8
+ },
+ "campaigns": [
+  {
+   "app": "6784340038",
+   "name": "Cosmica app-installs test",
+   "start": "2026-12-21",
+   "end": "2027-01-04",
+   "status": "Running",
+   "read": "2027-01-01T11:17:16-06:00",
+   "goal": "installs",
+   "budget": 140,
+   "country": "US",
+   "spend": 106.88,
+   "impressions": 13254,
+   "clicks": 387,
+   "installs": 213,
+   "installsFrom": "Meta",
+   "days": [
     {
-      "app": "6784340038",
-      "name": "Cosmica app-installs test",
-      "start": "2026-12-21",
-      "end": "2027-01-04",
-      "status": "Running",
-      "read": "2026-12-29T12:28:00-06:00",
-      "goal": "installs",
-      "budget": 140,
-      "country": "US",
-      "spend": 80.92,
-      "impressions": 9622,
-      "clicks": 316,
-      "installs": 176,
-      "installsFrom": "Meta",
-      "days": [
-        {
-          "day": "2026-12-21",
-          "spend": 8.84,
-          "impressions": 720,
-          "clicks": 48,
-          "installs": 22
-        },
-        {
-          "day": "2026-12-22",
-          "spend": 11.36,
-          "impressions": 1103,
-          "clicks": 55,
-          "installs": 35
-        },
-        {
-          "day": "2026-12-23",
-          "spend": 8.75,
-          "impressions": 984,
-          "clicks": 33,
-          "installs": 17
-        },
-        {
-          "day": "2026-12-24",
-          "spend": 9.01,
-          "impressions": 1080,
-          "clicks": 33,
-          "installs": 23
-        },
-        {
-          "day": "2026-12-25",
-          "spend": 11.39,
-          "impressions": 1443,
-          "clicks": 43,
-          "installs": 21
-        },
-        {
-          "day": "2026-12-26",
-          "spend": 9.52,
-          "impressions": 1304,
-          "clicks": 29,
-          "installs": 15
-        },
-        {
-          "day": "2026-12-27",
-          "spend": 9.65,
-          "impressions": 1306,
-          "clicks": 42,
-          "installs": 24
-        },
-        {
-          "day": "2026-12-28",
-          "spend": 9.94,
-          "impressions": 1334,
-          "clicks": 27,
-          "installs": 17
-        },
-        {
-          "day": "2026-12-29",
-          "spend": 2.46,
-          "impressions": 348,
-          "clicks": 6,
-          "installs": 2,
-          "partial": true
-        }
-      ],
-      "platform": [
-        {
-          "name": "Facebook",
-          "spend": 43.45,
-          "results": 93
-        },
-        {
-          "name": "Instagram",
-          "spend": 37.45,
-          "results": 83
-        },
-        {
-          "name": "Audience Network",
-          "spend": 0.02,
-          "results": null
-        }
-      ],
-      "age": [
-        {
-          "name": "18–24",
-          "spend": 14.32,
-          "results": 27
-        },
-        {
-          "name": "25–34",
-          "spend": 30.23,
-          "results": 69
-        },
-        {
-          "name": "35–44",
-          "spend": 23.77,
-          "results": 67
-        },
-        {
-          "name": "45–54",
-          "spend": 9.25,
-          "results": 9
-        },
-        {
-          "name": "55–64",
-          "spend": 2.62,
-          "results": 3
-        },
-        {
-          "name": "65+",
-          "spend": 0.73,
-          "results": 1
-        }
-      ],
-      "gender": [
-        {
-          "name": "Men",
-          "spend": 73.58,
-          "results": 169
-        },
-        {
-          "name": "Women",
-          "spend": 6.45,
-          "results": 6
-        },
-        {
-          "name": "Not known",
-          "spend": 0.89,
-          "results": 1
-        }
-      ]
+     "day": "2026-12-21",
+     "spend": 8.84,
+     "impressions": 720,
+     "clicks": 48,
+     "installs": 22
     },
     {
-      "app": "6784340038",
-      "name": "Cosmica traffic test",
-      "start": "2026-12-01",
-      "end": "2026-12-07",
-      "status": "Finished",
-      "read": "2026-12-23T10:45:00-06:00",
-      "goal": "clicks",
-      "budget": 70,
-      "country": "US",
-      "spend": 69.59,
-      "impressions": 8108,
-      "clicks": 358,
-      "installs": 53,
-      "installsFrom": "Apple's campaign link",
-      "days": [
-        {
-          "day": "2026-12-01",
-          "spend": 8.74,
-          "impressions": 802,
-          "clicks": 42
-        },
-        {
-          "day": "2026-12-02",
-          "spend": 14.3,
-          "impressions": 1342,
-          "clicks": 68
-        },
-        {
-          "day": "2026-12-03",
-          "spend": 10.96,
-          "impressions": 1304,
-          "clicks": 47
-        },
-        {
-          "day": "2026-12-04",
-          "spend": 11.27,
-          "impressions": 1273,
-          "clicks": 81
-        },
-        {
-          "day": "2026-12-05",
-          "spend": 10.01,
-          "impressions": 1367,
-          "clicks": 54
-        },
-        {
-          "day": "2026-12-06",
-          "spend": 10.25,
-          "impressions": 1413,
-          "clicks": 49
-        },
-        {
-          "day": "2026-12-07",
-          "spend": 4.06,
-          "impressions": 607,
-          "clicks": 17
-        }
-      ],
-      "platform": [
-        {
-          "name": "Facebook",
-          "spend": 26.64,
-          "results": 158
-        },
-        {
-          "name": "Audience Network",
-          "spend": 30.61,
-          "results": 135
-        },
-        {
-          "name": "Instagram",
-          "spend": 11.31,
-          "results": 63
-        },
-        {
-          "name": "Threads",
-          "spend": 0.97,
-          "results": 2
-        },
-        {
-          "name": "Other",
-          "spend": 0.06,
-          "results": null
-        }
-      ],
-      "age": [
-        {
-          "name": "18–24",
-          "spend": 8.29,
-          "results": 50
-        },
-        {
-          "name": "25–34",
-          "spend": 14.2,
-          "results": 76
-        },
-        {
-          "name": "35–44",
-          "spend": 10.93,
-          "results": 42
-        },
-        {
-          "name": "45–54",
-          "spend": 8.32,
-          "results": 36
-        },
-        {
-          "name": "55–64",
-          "spend": 9.77,
-          "results": 58
-        },
-        {
-          "name": "65+",
-          "spend": 18.08,
-          "results": 96
-        }
-      ],
-      "gender": [
-        {
-          "name": "Men",
-          "spend": 37.31,
-          "results": 196
-        },
-        {
-          "name": "Women",
-          "spend": 31.22,
-          "results": 157
-        },
-        {
-          "name": "Not known",
-          "spend": 1.06,
-          "results": 5
-        }
-      ]
+     "day": "2026-12-22",
+     "spend": 11.36,
+     "impressions": 1103,
+     "clicks": 55,
+     "installs": 35
     },
     {
-      "app": "6844774332",
-      "name": "Hyperscale app-installs test",
-      "start": "2026-12-28",
-      "end": "2027-01-04",
-      "status": "Running",
-      "read": "2026-12-29T12:28:00-06:00",
-      "goal": "installs",
-      "budget": 35,
-      "country": "US",
-      "spend": 5.09,
-      "impressions": 606,
-      "clicks": 47,
-      "installs": 31,
-      "installsFrom": "Meta",
-      "days": [
-        {
-          "day": "2026-12-28",
-          "spend": 3.89,
-          "impressions": 435,
-          "clicks": 34,
-          "installs": 20,
-          "late": true
-        },
-        {
-          "day": "2026-12-29",
-          "spend": 1.2,
-          "impressions": 171,
-          "clicks": 13,
-          "installs": 11,
-          "partial": true
-        }
-      ],
-      "platform": [
-        {
-          "name": "Facebook",
-          "spend": 3.5,
-          "results": 19
-        },
-        {
-          "name": "Instagram",
-          "spend": 1.59,
-          "results": 12
-        }
-      ],
-      "age": [
-        {
-          "name": "18–24",
-          "spend": 0.81,
-          "results": 7
-        },
-        {
-          "name": "25–34",
-          "spend": 2.27,
-          "results": 14
-        },
-        {
-          "name": "35–44",
-          "spend": 1.55,
-          "results": 9
-        },
-        {
-          "name": "45–54",
-          "spend": 0.32,
-          "results": 1
-        },
-        {
-          "name": "55–64",
-          "spend": 0.07,
-          "results": null
-        },
-        {
-          "name": "65+",
-          "spend": 0.07,
-          "results": null
-        }
-      ],
-      "gender": [
-        {
-          "name": "Men",
-          "spend": 4.84,
-          "results": 30
-        },
-        {
-          "name": "Women",
-          "spend": 0.23,
-          "results": null
-        },
-        {
-          "name": "Not known",
-          "spend": 0.02,
-          "results": 1
-        }
-      ]
+     "day": "2026-12-23",
+     "spend": 8.75,
+     "impressions": 984,
+     "clicks": 33,
+     "installs": 17
+    },
+    {
+     "day": "2026-12-24",
+     "spend": 9.01,
+     "impressions": 1080,
+     "clicks": 33,
+     "installs": 23
+    },
+    {
+     "day": "2026-12-25",
+     "spend": 11.39,
+     "impressions": 1443,
+     "clicks": 43,
+     "installs": 21
+    },
+    {
+     "day": "2026-12-26",
+     "spend": 9.52,
+     "impressions": 1304,
+     "clicks": 29,
+     "installs": 15
+    },
+    {
+     "day": "2026-12-27",
+     "spend": 9.65,
+     "impressions": 1306,
+     "clicks": 42,
+     "installs": 24
+    },
+    {
+     "day": "2026-12-28",
+     "spend": 9.94,
+     "impressions": 1337,
+     "clicks": 27,
+     "installs": 17
+    },
+    {
+     "day": "2026-12-29",
+     "spend": 8.92,
+     "impressions": 1294,
+     "clicks": 24,
+     "installs": 11
+    },
+    {
+     "day": "2026-12-30",
+     "spend": 9.24,
+     "impressions": 1240,
+     "clicks": 21,
+     "installs": 14
+    },
+    {
+     "day": "2026-12-31",
+     "spend": 10.26,
+     "impressions": 1443,
+     "clicks": 32,
+     "installs": 14
     }
-  ]
+   ],
+   "platform": [
+    {
+     "name": "Facebook",
+     "spend": 53.52,
+     "results": 105
+    },
+    {
+     "name": "Instagram",
+     "spend": 53.33,
+     "results": 108
+    },
+    {
+     "name": "Audience Network",
+     "spend": 0.03,
+     "results": null
+    }
+   ],
+   "age": [
+    {
+     "name": "18–24",
+     "spend": 20.05,
+     "results": 41
+    },
+    {
+     "name": "25–34",
+     "spend": 39.52,
+     "results": 80
+    },
+    {
+     "name": "35–44",
+     "spend": 30.3,
+     "results": 74
+    },
+    {
+     "name": "45–54",
+     "spend": 12.47,
+     "results": 14
+    },
+    {
+     "name": "55–64",
+     "spend": 3.37,
+     "results": 3
+    },
+    {
+     "name": "65+",
+     "spend": 1.17,
+     "results": 1
+    }
+   ],
+   "gender": [
+    {
+     "name": "Men",
+     "spend": 96.97,
+     "results": 205
+    },
+    {
+     "name": "Women",
+     "spend": 8.74,
+     "results": 7
+    },
+    {
+     "name": "Not known",
+     "spend": 1.17,
+     "results": 1
+    }
+   ]
+  },
+  {
+   "app": "6784340038",
+   "name": "Cosmica traffic test",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "status": "Finished",
+   "read": "2026-12-23T10:45:00-06:00",
+   "goal": "clicks",
+   "budget": 70,
+   "country": "US",
+   "spend": 69.59,
+   "impressions": 8108,
+   "clicks": 358,
+   "installs": 53,
+   "installsFrom": "Apple's campaign link",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "spend": 8.74,
+     "impressions": 802,
+     "clicks": 42
+    },
+    {
+     "day": "2026-12-02",
+     "spend": 14.3,
+     "impressions": 1342,
+     "clicks": 68
+    },
+    {
+     "day": "2026-12-03",
+     "spend": 10.96,
+     "impressions": 1304,
+     "clicks": 47
+    },
+    {
+     "day": "2026-12-04",
+     "spend": 11.27,
+     "impressions": 1273,
+     "clicks": 81
+    },
+    {
+     "day": "2026-12-05",
+     "spend": 10.01,
+     "impressions": 1367,
+     "clicks": 54
+    },
+    {
+     "day": "2026-12-06",
+     "spend": 10.25,
+     "impressions": 1413,
+     "clicks": 49
+    },
+    {
+     "day": "2026-12-07",
+     "spend": 4.06,
+     "impressions": 607,
+     "clicks": 17
+    }
+   ],
+   "platform": [
+    {
+     "name": "Facebook",
+     "spend": 26.64,
+     "results": 158
+    },
+    {
+     "name": "Audience Network",
+     "spend": 30.61,
+     "results": 135
+    },
+    {
+     "name": "Instagram",
+     "spend": 11.31,
+     "results": 63
+    },
+    {
+     "name": "Threads",
+     "spend": 0.97,
+     "results": 2
+    },
+    {
+     "name": "Other",
+     "spend": 0.06,
+     "results": null
+    }
+   ],
+   "age": [
+    {
+     "name": "18–24",
+     "spend": 8.29,
+     "results": 50
+    },
+    {
+     "name": "25–34",
+     "spend": 14.2,
+     "results": 76
+    },
+    {
+     "name": "35–44",
+     "spend": 10.93,
+     "results": 42
+    },
+    {
+     "name": "45–54",
+     "spend": 8.32,
+     "results": 36
+    },
+    {
+     "name": "55–64",
+     "spend": 9.77,
+     "results": 58
+    },
+    {
+     "name": "65+",
+     "spend": 18.08,
+     "results": 96
+    }
+   ],
+   "gender": [
+    {
+     "name": "Men",
+     "spend": 37.31,
+     "results": 196
+    },
+    {
+     "name": "Women",
+     "spend": 31.22,
+     "results": 157
+    },
+    {
+     "name": "Not known",
+     "spend": 1.06,
+     "results": 5
+    }
+   ]
+  },
+  {
+   "app": "6844774332",
+   "name": "Hyperscale app-installs test",
+   "start": "2026-12-28",
+   "end": "2027-01-04",
+   "status": "Running",
+   "read": "2027-01-01T11:17:16-06:00",
+   "goal": "installs",
+   "budget": 35,
+   "country": "US",
+   "spend": 18.11,
+   "impressions": 2411,
+   "clicks": 131,
+   "installs": 76,
+   "installsFrom": "Meta",
+   "days": [
+    {
+     "day": "2026-12-28",
+     "spend": 3.89,
+     "impressions": 435,
+     "clicks": 34,
+     "installs": 20,
+     "late": true
+    },
+    {
+     "day": "2026-12-29",
+     "spend": 5.02,
+     "impressions": 680,
+     "clicks": 47,
+     "installs": 28
+    },
+    {
+     "day": "2026-12-30",
+     "spend": 4.77,
+     "impressions": 656,
+     "clicks": 29,
+     "installs": 17
+    },
+    {
+     "day": "2026-12-31",
+     "spend": 4.43,
+     "impressions": 640,
+     "clicks": 21,
+     "installs": 11
+    }
+   ],
+   "platform": [
+    {
+     "name": "Facebook",
+     "spend": 11.65,
+     "results": 49
+    },
+    {
+     "name": "Instagram",
+     "spend": 6.45,
+     "results": 27
+    },
+    {
+     "name": "Other",
+     "spend": 0.01,
+     "results": null
+    }
+   ],
+   "age": [
+    {
+     "name": "18–24",
+     "spend": 3.09,
+     "results": 14
+    },
+    {
+     "name": "25–34",
+     "spend": 8.0,
+     "results": 41
+    },
+    {
+     "name": "35–44",
+     "spend": 5.28,
+     "results": 18
+    },
+    {
+     "name": "45–54",
+     "spend": 1.23,
+     "results": 2
+    },
+    {
+     "name": "55–64",
+     "spend": 0.29,
+     "results": 1
+    },
+    {
+     "name": "65+",
+     "spend": 0.22,
+     "results": null
+    }
+   ],
+   "gender": [
+    {
+     "name": "Men",
+     "spend": 17.24,
+     "results": 75
+    },
+    {
+     "name": "Women",
+     "spend": 0.71,
+     "results": null
+    },
+    {
+     "name": "Not known",
+     "spend": 0.16,
+     "results": 1
+    }
+   ]
+  }
+ ]
 }
