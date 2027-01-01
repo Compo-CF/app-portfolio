@@ -106,10 +106,10 @@
       "channel": "Google Ads",
       "name": "Cosmica Android install test",
       "start": "2026-12-28",
-      "end": "2026-12-31",
-      "spend": 17.57,
-      "installs": 71,
-      "note": "Android installs, US + Canada, runs through Jan 1. Readout Dec 31, midday CT: $17.57, 71 installs, $0.25 each by Google's count (still learning, Google-reported)."
+      "end": "2027-01-01",
+      "spend": 22.64,
+      "installs": 124,
+      "note": "Android installs, US + Canada, runs through Jan 1. Readout Jan 1, midday CT: $22.64, 124 installs, $0.18 each by Google's count (Google-reported, final day still accruing)."
     }
   ]
 }
