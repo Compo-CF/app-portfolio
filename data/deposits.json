@@ -30,6 +30,12 @@
    "period": null,
    "covers": "AdMob first payout: all earnings Jun 2026 - Nov 30 2026 (est. $128.20); crossed the $100 threshold in Nov, paid ~21st of the following month",
    "coversThrough": "2026-11-30"
+  },
+  {
+   "date": "2027-01-01",
+   "payer": "apple",
+   "amount": 686.49,
+   "period": "2027-02"
   }
  ]
 }
