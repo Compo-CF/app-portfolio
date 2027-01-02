@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T14:25:01Z",
+ "generated": "2027-01-02T18:53:34Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -42,6 +42,9 @@
   },
   "2026-12-31": {
    "EUR": 1.058503
+  },
+  "2027-01-01": {
+   "BRL": 0.174895
   }
  },
  "periods": [
@@ -1240,7 +1243,7 @@
  ],
  "open": {
   "start": "2026-12-27",
-  "through": "2026-12-31",
+  "through": "2027-01-01",
   "missing": [],
   "days": {
    "2026-12-27": [
@@ -1581,6 +1584,78 @@
      "units": 2,
      "amount": 22.08,
      "usd": 22.08
+    }
+   ],
+   "2027-01-01": [
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "2x Boost 24h",
+     "sku": "com.centricfiber.cosmica.boost_2x_24hr",
+     "currency": "USD",
+     "units": 1,
+     "amount": 1.69,
+     "usd": 1.69
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Remove Ads",
+     "sku": "com.centricfiber.cosmica.removeads",
+     "currency": "USD",
+     "units": 1,
+     "amount": 2.54,
+     "usd": 2.54
+    },
+    {
+     "appId": "6784340038",
+     "app": "Cosmica",
+     "product": "Shards Large",
+     "sku": "com.centricfiber.cosmica.shards_pack_large",
+     "currency": "USD",
+     "units": 1,
+     "amount": 8.49,
+     "usd": 8.49
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Breakthroughs Large",
+     "sku": "com.compofelice.hyperscale.breakthroughs_large",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Full Stack Bundle",
+     "sku": "com.compofelice.hyperscale.fullstack_bundle",
+     "currency": "USD",
+     "units": 3,
+     "amount": 12.72,
+     "usd": 12.72
+    },
+    {
+     "appId": "6844774332",
+     "app": "Hyperscale",
+     "product": "Time Warp 24h",
+     "sku": "com.compofelice.hyperscale.timewarp_24h",
+     "currency": "USD",
+     "units": 1,
+     "amount": 4.24,
+     "usd": 4.24
+    },
+    {
+     "appId": "6836989068",
+     "app": "Tong Shu",
+     "product": "Tong Shu Plus",
+     "sku": "com.centricfiber.tongshu.plus",
+     "currency": "BRL",
+     "units": 1,
+     "amount": 22.21,
+     "usd": 3.88
     }
    ]
   }
