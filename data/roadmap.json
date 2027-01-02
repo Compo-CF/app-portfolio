@@ -1613,9 +1613,16 @@
   },
   {
    "app": "6848838570",
-   "date": "2026-12-31",
-   "title": "Farebox 1.0.2 (ad install measurement) submitted, waiting for Apple",
-   "who": "apple",
+   "date": "2027-01-01",
+   "title": "Farebox 1.0.2 (ad install measurement) is live",
+   "who": "auto",
+   "status": "done"
+  },
+  {
+   "app": "6848838570",
+   "date": "2027-01-09",
+   "title": "Farebox Meta install test running, ends Jan 9",
+   "who": "auto",
    "status": "todo"
   },
   {
