@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T15:41:10Z",
+ "generated": "2027-01-02T14:25:01Z",
  "fx": {
   "2026-10-31": {
    "CAD": 0.715871,
@@ -1608,7 +1608,7 @@
    }
   ],
   "recentGross": {
-   "through": "2027-01-01",
+   "through": "2027-01-02",
    "products": [
     {
      "sku": "stier_plus_monthly",
@@ -1654,17 +1654,21 @@
      "sku": "removeads",
      "title": "Remove Ads (Cosmica: Idle Universe)",
      "kind": "One-time product",
-     "units": 2,
+     "units": 3,
      "currency": {
       "JPY": {
        "2026-12-29": 473.0
       },
       "EUR": {
        "2026-12-29": 2.72
+      },
+      "USD": {
+       "2027-01-01": 2.99
       }
      },
      "byDay": {
-      "2026-12-29": 2
+      "2026-12-29": 2,
+      "2027-01-01": 1
      },
      "appId": "6784340038",
      "app": "Cosmica"
@@ -1673,14 +1677,14 @@
      "sku": "shards_pack_huge",
      "title": "Huge Cosmic Shard Pack (Cosmica: Idle Universe)",
      "kind": "One-time product",
-     "units": 1,
+     "units": 4,
      "currency": {
       "USD": {
-       "2027-01-01": 14.99
+       "2027-01-01": 59.96
       }
      },
      "byDay": {
-      "2027-01-01": 1
+      "2027-01-01": 4
      },
      "appId": "6784340038",
      "app": "Cosmica"
